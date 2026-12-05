@@ -31,7 +31,15 @@ Every theorem formalized in `formal/Holdout623/` must satisfy:
 
 | Theorem ID | Lean Name | File | Build Status | Transitive Axioms (`#print axioms`) |
 |---|---|---|---|---|
-| *(queued)* `THM-PARITY-A` | `Holdout623.highLevel_reachable_a_even` | `formal/Holdout623/Parity.lean` | Pending | Pending |
-| *(queued)* `THM-EVEN-REDUCTION` | `Holdout623.is_valid_even_acceleration` | `formal/Holdout623/EvenReduction.lean` | Pending | Pending |
-| *(queued)* `THM-DRAINB-SHIELD` | `Holdout623.drainB_ne_none_of_lt_shield` | `formal/Holdout623/Shield.lean` | Pending | Pending |
-| *(queued)* `THM-STRICT-LYAPUNOV` | `Holdout623.highLevelNext_mass_strict_mono` | `formal/Holdout623/Lyapunov.lean` | Pending | Pending |
+| `THM-STATE-INV` | `Holdout623.stateInv_reachable` | `formal/Holdout623/StateInvariant.lean` | **Verified** (`lake build` exit 0) | `propext`, `Classical.choice`, `Quot.sound` |
+| `THM-H-ODD` | `Holdout623.reachable_H_odd` | `formal/Holdout623/StateInvariant.lean` | **Verified** (`lake build` exit 0) | `propext`, `Classical.choice`, `Quot.sound` |
+| `THM-MACHINE-HALT-ODD-A_REM` | `Holdout623.isHalt_target_iff_reaches_odd_A_rem` | `formal/Holdout623/StateInvariant.lean` | **Verified** (`lake build` exit 0) | `propext`, `Classical.choice`, `Quot.sound` |
+| `THM-MACHINE-NONHALT-ODD-A_REM` | `Holdout623.isDoesNotHalt_target_iff_forall_odd_A_rem` | `formal/Holdout623/StateInvariant.lean` | **Verified** (`lake build` exit 0) | `propext`, `Classical.choice`, `Quot.sound` |
+| `THM-PARITY-A` | `Holdout623.highLevel_reachable_a_even` | `formal/Holdout623/Parity.lean` | **Verified** (`lake build` exit 0) | `propext`, `Classical.choice`, `Quot.sound` |
+| `THM-EVEN-REDUCTION` | `Holdout623.is_valid_even_acceleration` | `formal/Holdout623/Parity.lean` | **Verified** (`lake build` exit 0) | `propext`, `Classical.choice`, `Quot.sound` |
+| `THM-EVEN-NONHALT-IFF` | `Holdout623.isDoesNotHalt_iff_even_acceleration` | `formal/Holdout623/Parity.lean` | **Verified** (`lake build` exit 0) | `propext`, `Classical.choice`, `Quot.sound` |
+| `THM-EVALA-HALT-IFF` | `Holdout623.evalA_eq_none_iff` | `formal/Holdout623/Shield.lean` | **Verified** (`lake build` exit 0) | `propext`, `Quot.sound` |
+| `THM-DRAINB-SHIELD` | `Holdout623.drainB_ne_none_of_shield` | `formal/Holdout623/Shield.lean` | **Verified** (`lake build` exit 0) | `propext`, `Classical.choice`, `Quot.sound` |
+| `THM-HALT1-CORRIDOR` | `Holdout623.highLevelNext_eq_none_corridor` | `formal/Holdout623/Shield.lean` | **Verified** (`lake build` exit 0) | `propext`, `Classical.choice`, `Quot.sound` |
+| `THM-STRICT-LYAPUNOV` | `Holdout623.highLevelNext_mass_strict_mono` | `formal/Holdout623/Lyapunov.lean` | **Verified** (`lake build` exit 0) | `propext`, `Classical.choice`, `Quot.sound` |
+| `COR-NO-PERIODIC-CYCLES` | `Holdout623.highLevelNext_acyclic` | `formal/Holdout623/Lyapunov.lean` | **Verified** (`lake build` exit 0) | `propext`, `Classical.choice`, `Quot.sound` |

@@ -1,11 +1,18 @@
-import BusyBeaver.Calculi.Excursion
-import BusyBeaver.BB6.Accelerations.FixedArityReduction.M_1RB0LE_0RC1RC_0RD1LA_1LD0LA_1LF1LC_HHH0LA
+import Holdout623.StateInvariant
+import Holdout623.Parity
+import Holdout623.Shield
+import Holdout623.Lyapunov
 
-namespace Holdout623
-
-open BusyBeaver
-open BusyBeaver.M_1RB0LE_0RC1RC_0RD1LA_1LD0LA_1LF1LC_HHH0LA
-
-#check is_valid_highLevel_acceleration
-
-end Holdout623
+#print axioms Holdout623.stateInv_reachable
+#print axioms Holdout623.reachable_H_odd
+#print axioms Holdout623.isHalt_target_iff_reaches_odd_A_rem
+#print axioms Holdout623.isDoesNotHalt_target_iff_forall_odd_A_rem
+#print axioms Holdout623.highLevel_reachable_a_even
+#print axioms Holdout623.is_valid_even_acceleration
+#print axioms Holdout623.isHalt_iff_even_acceleration
+#print axioms Holdout623.isDoesNotHalt_iff_even_acceleration
+#print axioms Holdout623.evalA_eq_none_iff
+#print axioms Holdout623.drainB_ne_none_of_shield
+#print axioms Holdout623.highLevelNext_eq_none_corridor
+#print axioms Holdout623.highLevelNext_mass_strict_mono
+#print axioms Holdout623.highLevelNext_acyclic
