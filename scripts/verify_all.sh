@@ -63,8 +63,8 @@ nix develop "$REPO_ROOT" --command bash -c '
 
 AXIOM_LINES="$(grep "depends on axioms:" "$BUILD_LOG" || true)"
 AXIOM_COUNT="$(printf "%s\n" "$AXIOM_LINES" | grep -c "depends on axioms:" || true)"
-if [[ "$AXIOM_COUNT" -lt 105 ]]; then
-  echo "ERROR: Expected >= 105 #print axioms lines, got $AXIOM_COUNT" >&2
+if [[ "$AXIOM_COUNT" -lt 120 ]]; then
+  echo "ERROR: Expected >= 120 #print axioms lines, got $AXIOM_COUNT" >&2
   exit 1
 fi
 if printf "%s\n" "$AXIOM_LINES" | grep -E 'sorryAx'; then
@@ -77,8 +77,8 @@ import re, sys
 text = open(sys.argv[1]).read()
 allowed = {"propext", "Classical.choice", "Quot.sound"}
 matches = re.findall(r"'\''([^'\'']+)'\'' depends on axioms: \[([^\]]*)\]", text, re.S)
-if len(matches) < 105:
-    print(f"Expected >=105 matches, found {len(matches)}")
+if len(matches) < 120:
+    print(f"Expected >=120 matches, found {len(matches)}")
     sys.exit(1)
 for thm, axs in matches:
     items = {a.strip() for a in axs.replace("\n", " ").split(",") if a.strip()}
@@ -106,17 +106,20 @@ else
                Holdout623.Lyapunov Holdout623.Sibling568 Holdout623.Cascade \
                Holdout623.Transducer Holdout623.RelatedCryptids \
                Holdout623.SingleLayer Holdout623.Underflow Holdout623.Era \
-               Holdout623.Valuation Holdout623.GrowthAndAutomata Holdout623; do
+               Holdout623.Valuation Holdout623.GrowthAndAutomata \
+               Holdout623.RecoveryAndBackward Holdout623; do
       lake env leanchecker "$mod"
     done
   '
-  echo "  OK: leanchecker passed on all 14 Holdout623 modules."
+  echo "  OK: leanchecker passed on all 15 Holdout623 modules."
 fi
 
 echo "[6/6] Running independent Python cross-check & transducer/era/automata verification..."
 nix develop "$REPO_ROOT" --command python3 "$REPO_ROOT/experiments/transducer_decomposition_probe.py" >/dev/null
 nix develop "$REPO_ROOT" --command python3 "$REPO_ROOT/experiments/era_and_underflow_probe.py" >/dev/null
 nix develop "$REPO_ROOT" --command python3 "$REPO_ROOT/experiments/msb_and_close_approach_probe.py" >/dev/null
+nix develop "$REPO_ROOT" --command python3 "$REPO_ROOT/experiments/backward_tree_and_psi_probe.py" >/dev/null
+nix develop "$REPO_ROOT" --command python3 "$REPO_ROOT/experiments/era_halting_fiber_probe.py" >/dev/null
 echo "  OK: Independent Python cross-checks passed."
 
 echo "=================================================================="

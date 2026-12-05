@@ -1,11 +1,11 @@
 # Mathematical Investigation of BB(6) Holdout #623 (`1RB0LE_0RC1RC_0RD1LA_1LD0LA_1LF1LC_---0LA`)
 
-> **Research Status Summary**: **Holdout #623 remains OPEN** (`IsDoesNotHalt` / `IsHalt` from the blank tape is not yet unconditionally resolved). This repository contains a reproducible Nix + Lean 4 (`v4.35.0-rc4`) formalization (`formal/Holdout623/`, **13 library modules, 105 `#print axioms`-audited theorems**, zero `sorry`, zero `native_decide`, replay-checked with `leanchecker --fresh`) and computational testbed (`experiments/`) establishing:
-> 1. Complete elimination of Halt Type I, 5-branch `EvenState` reduction, fuel-free turnaround-to-turnaround **Era-Return acceleration** (`eraNext`), and **sharp universal 2-era exponential growth** ($3M_0 + 15 \le 2M_2$, even under harmless underflows);
-> 2. Global single-layer `{-1, +1, +3}`-ternary elimination of `evalA` (`drainBSingle`), sharp double-extremal digit-sum bounds (`3b ≤ psi b ≤ 3b + 4m`), and an index-8 2-adic sublattice law;
-> 3. **Exact $v_3(b+1)$ harmless-underflow trichotomy**, **post-underflow self-healing** into $6x_1 + 6 \le d_1$ (ruling out consecutive underflows and proving **zero harmless underflows inside any halting era**), an invariant criterion permitting harmless underflows, and an **infinite sequence of global Garden-of-Eden halting states**;
+> **Research Status Summary**: **Holdout #623 remains OPEN** (`IsDoesNotHalt` / `IsHalt` from the blank tape is not yet unconditionally resolved). This repository contains a reproducible Nix + Lean 4 (`v4.35.0-rc4`) formalization (`formal/Holdout623/`, **14 library modules, 120 `#print axioms`-audited theorems**, zero `sorry`, zero `native_decide`, replay-checked with `leanchecker --fresh`) and computational testbed (`experiments/`) establishing:
+> 1. Complete elimination of Halt Type I, 5-branch `EvenState` reduction, division-free **pure base-3 sector coordinates** (`highLevelNext_even_pure_base3`), fuel-free turnaround-to-turnaround **Era-Return acceleration** (`eraNext`), and **sharp universal 2-era exponential growth** ($3M_0 + 15 \le 2M_2$, even under harmless underflows);
+> 2. Global single-layer `{-1, +1, +3}`-ternary elimination of `evalA` (`drainBSingle`), sharp double-extremal digit-sum bounds (`3b ≤ psi b ≤ 3b + 4m`), exact zero-underflow mass-increment identities, and an index-8 2-adic sublattice law;
+> 3. **Exact $v_3(b+1)$ harmless-underflow trichotomy**, **exponential post-underflow self-healing** into $3^{2x_1 + 2} + 3 \le 2d_1$ with **arbitrary-horizon $(k+1)$-step safe cascade towers** (`post_underflow_multi_step_safe_tower`, $k = \Theta(x_1)$), global in-degree $\le 2$ outside that logarithmic strip, zero harmless underflows inside any halting era, an invariant criterion permitting harmless underflows, and an **infinite sequence of global Garden-of-Eden halting states**;
 > 4. Exact resolution of the **ternary-Möbius vs Gauss continued-fraction dynamics** (exact Perron–Frobenius invariance of $\frac{1}{1+w}$ with exponential $\Theta(3^{-r})$ era cylinders rather than Euclidean $\Theta(r^{-2})$ tails);
-> 5. **Universal 2D modular surjectivity & halting density** (`evenNext_surjective_mod2D`, `halt1_dense_mod2D`) and **unconditional impossibility of Two-DFA regular CTL certificates** (`ctlCheck_target_eq_false`, `ctlCheck_target568_eq_false`) of any finite state count $(n_L, n_R) \in \mathbb{N}^2$ for `#623` and `#568`;
+> 5. **Universal 2D modular surjectivity & halting density** (`evenNext_surjective_mod2D`, `halt1_dense_mod2D`), **unconditional impossibility of Two-DFA regular CTL certificates** (`ctlCheck_target_eq_false`, `ctlCheck_target568_eq_false`) of any finite state count $(n_L, n_R) \in \mathbb{N}^2$ for `#623` and `#568`, and empirical $9^p$ Myhill–Nerode blowup of coupled synchronous base-3 regular languages (`FAIL-009`);
 > 6. Full blank-tape equivalence and acceleration for sibling **Holdout #568**, certified non-halting below mass $10^{100}$ in Lean, and exact exponential/base-4 halting-target theorems for sibling cascade **Holdouts #746 and #644**.
 
 ---
@@ -40,7 +40,7 @@
 
 ## 3. Lean 4 Formalization Overview (`formal/Holdout623/`)
 
-All 13 library modules + root `Holdout623.lean` compile cleanly on `leanprover/lean4:v4.35.0-rc4` with zero `sorry`, zero `native_decide`, zero custom axioms, `#print axioms` $\subseteq \{\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}\}$ on all **105 audited theorems**, and standalone kernel replay via `leanchecker --fresh Holdout623`:
+All 14 library modules + root `Holdout623.lean` compile cleanly on `leanprover/lean4:v4.35.0-rc4` with zero `sorry`, zero `native_decide`, zero custom axioms, `#print axioms` $\subseteq \{\texttt{propext}, \texttt{Classical.choice}, \texttt{Quot.sound}\}$ on all **120 audited theorems**, and standalone kernel replay via `leanchecker --fresh Holdout623`:
 
 | Module | Key Verified Theorems |
 |---|---|
@@ -57,6 +57,7 @@ All 13 library modules + root `Holdout623.lean` compile cleanly on `leanprover/l
 | `formal/Holdout623/Era.lean` | `evenNext_*_mass_law`, `evenNext_*_projective_bound`, `is_valid_era_acceleration`, `eraNext_turnaround_parity_flip`, `ternaryMobius_perron_frobenius_gauss`, `eraCylinder_gaussRatio_excess`, `eraCylinder_telescoping_limit_gap` |
 | `formal/Holdout623/Valuation.lean` | `theta_mod_four_law`, `predecessor_no_underflow_of_lt_cone`, `evenNext_unique_predecessor_per_cone_of_lt`, `psi_surjective_mod`, `evenNext_surjective_mod2D` |
 | `formal/Holdout623/GrowthAndAutomata.lean` | `drainB_zero_pow3_trichotomy`, `eraNext_eq_none_imp_noUnderflowAt`, `evenStart_unique_predecessor`, `eraNext_two_step_exponential_growth`, `halt1_dense_mod2D`, `ctlCheck_target_eq_false`, `ctlCheck_target568_eq_false` |
+| `formal/Holdout623/RecoveryAndBackward.lean` | `highLevelNext_even_pure_base3`, `evenNext_cascade_mass_eq`, `evenNext_underflow_exp_bound`, `evenNext_unique_predecessor_per_cone_of_lt_pow3`, `cascade_safe_tower`, `post_underflow_multi_step_safe_tower` |
 
 To reproduce all checks from a clean build:
 ```bash
@@ -74,9 +75,9 @@ To reproduce all checks from a clean build:
   - `CONJ-010`, `CONJ-011` & `CONJ-014`: Discrete orbit equidistribution of $w_t = d_t / (4x_t + d_t)$ under the proved ternary-Möbius invariant Gauss measure $\frac{dw}{(1+w)\ln 2}$, reciprocal-linear close-approach separation $|2x_t - d_t| \gtrsim M_t / O(t)$, and backward `eraNext` basin contraction ($\approx (1/2)^k$ per era depth $k$).
 - **Falsified Approaches & Proved Obstructions (`journal/failed_approaches.md`)**:
   - `FAIL-001` & `FAIL-006`: Pure modular / profinite congruence invariants on `EvenState` — **unconditionally ruled out** by `evenNext_surjective_mod2D` (`Valuation.lean`).
-  - `FAIL-002`: Uniformly bounded backward extinction depth on $\mathcal{H}_1$ (`.D 0 345` halts in 30 steps).
+  - `FAIL-002`: Uniformly bounded backward extinction depth on $\mathcal{H}_1$ (`.D 0 345` halts in 30 steps; `.D 82 325` halts in 38 steps).
   - `FAIL-003`: Linear cone gap $|2x - d| \ge \delta(4x + d)$ (reaches $1.394 \times 10^{-5}$ at step $6901$).
-  - `FAIL-004` & `FAIL-008`: Fixed-window LSB/MSB digit invariants, digit-sum congruences, and **arbitrary-size Two-DFA regular closed tape language certificates (`ctlCheck`)** — Two-DFA CTL is **unconditionally proved impossible** for `#623` and `#568` in `GrowthAndAutomata.lean`.
+  - `FAIL-004`, `FAIL-008` & `FAIL-009`: Fixed-window LSB/MSB digit invariants, digit-sum congruences, **arbitrary-size Two-DFA regular closed tape language certificates (`ctlCheck`)** (unconditionally proved impossible in `GrowthAndAutomata.lean`), and coupled synchronous base-3 regular languages ($9^p$ Myhill–Nerode blowup on $\mathrm{EvenState} \setminus \mathcal{B}_\infty$ and orbit trit pumping).
   - `FAIL-005`: Bounded-sublevel polynomial invariants *(proved via `evenNext_mass_strict_mono`; general unbounded algebraic curves remain open since finite-orbit agreement with Gauss density does not prove topological or Zariski density)*.
   - `FAIL-007`: Direct identification of `eraNext` with Euclidean Gauss continued fractions *(proved in `Era.lean` to be a 2-branch ternary-Möbius map with $\Theta(3^{-r})$ cylinder decay)*.
 

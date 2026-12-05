@@ -11,6 +11,7 @@ import Holdout623.Underflow
 import Holdout623.Era
 import Holdout623.Valuation
 import Holdout623.GrowthAndAutomata
+import Holdout623.RecoveryAndBackward
 
 -- Session 1 core theorems (43)
 #print axioms Holdout623.stateInv_reachable
@@ -128,3 +129,20 @@ import Holdout623.GrowthAndAutomata
 #print axioms Holdout623.orbit_reaches_large_both_of_nonhalt
 #print axioms Holdout623.ctlCheck_target_eq_false
 #print axioms Holdout623.ctlCheck_target568_eq_false
+
+-- Session 6: RecoveryAndBackward — Pure Base-3 Sector, Exponential Underflow Strip & Safe Cascade Towers (15)
+#print axioms Holdout623.highLevelNext_even_pure_base3
+#print axioms Holdout623.two_deltaA_add_theta_eq
+#print axioms Holdout623.evenNext_cascade_mass_eq
+#print axioms Holdout623.evenNext_turnaround_mass_eq
+#print axioms Holdout623.drainB_underflow_exp_bound
+#print axioms Holdout623.evenNext_underflow_exp_bound
+#print axioms Holdout623.predecessor_no_underflow_of_lt_pow3
+#print axioms Holdout623.evenNext_unique_predecessor_per_cone_of_lt_pow3
+#print axioms Holdout623.theta_le_add_four
+#print axioms Holdout623.psi_le_four_mul_add_four
+#print axioms Holdout623.minA_le_self
+#print axioms Holdout623.deltaA_linear_bounds
+#print axioms Holdout623.evenNextSteps_ne_none_of_safe
+#print axioms Holdout623.cascade_safe_tower
+#print axioms Holdout623.post_underflow_multi_step_safe_tower
