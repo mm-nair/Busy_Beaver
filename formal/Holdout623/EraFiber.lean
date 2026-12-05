@@ -176,14 +176,14 @@ theorem casBase2X_disjoint_lt {k₁ k₂ : ℕ} (hlt : k₁ < k₂) (d : ℕ) :
       have h2 := casBase2X_strict_gap k₂ d
       omega
 
-private theorem evenNext_cascade_eq_drainBEven {x d : ℕ}
+theorem evenNext_cascade_eq_drainBEven {x d : ℕ}
     (hcas : casOffset d ≤ 2 * x) :
     evenNext (.D x d) = drainBEven (2 * x - casOffset d) (casBeta d) (casDeltaInit d) := by
   dsimp [evenNext, casOffset, casBeta, casDeltaInit] at hcas ⊢
   split_ifs at hcas ⊢ <;> try (exfalso; omega)
   all_goals rfl
 
-private theorem noUnderflowAt_cascade_iff {x d : ℕ}
+theorem noUnderflowAt_cascade_iff {x d : ℕ}
     (hcas : casOffset d ≤ 2 * x) :
     NoUnderflowAt (.D x d) ↔ minA (casBeta d) ≤ 2 * x - casOffset d := by
   unfold NoUnderflowAt
@@ -191,14 +191,14 @@ private theorem noUnderflowAt_cascade_iff {x d : ℕ}
   split_ifs at hcas ⊢ <;> try (exfalso; omega)
   all_goals rfl
 
-private theorem drainBEven_eq_none_iff_zero {α β δ : ℕ} :
+theorem drainBEven_eq_none_iff_zero {α β δ : ℕ} :
     drainBEven α β δ = none ↔ drainB α β 0 = none := by
   unfold drainBEven
   rcases hdr : drainB α β δ with _ | ⟨a', d'⟩
   · simp [← drainB_eq_none_iff_zero α β δ, hdr]
   · simp [← drainB_eq_none_iff_zero α β δ, hdr]
 
-private theorem cascade_step_zero_underflow_eval {x d : ℕ}
+theorem cascade_step_zero_underflow_eval {x d : ℕ}
     (hcas : casOffset d ≤ 2 * x)
     (hno : minA (casBeta d) ≤ 2 * x - casOffset d) :
     ∃ x' : ℕ,
@@ -314,7 +314,7 @@ def eraFiberBase (x₀ p k : ℕ) : ℕ :=
 def eraFiberBeta (x₀ p k : ℕ) : ℕ :=
   casBeta (tauCasIter k (turnInitD x₀ p))
 
-private theorem turn_odd_pos_margin (x₀ k : ℕ) :
+theorem turn_odd_pos_margin (x₀ k : ℕ) :
     (minA (2 * x₀ - 1) : ℤ) + 4 ≤
       (casBase2X k (psi (2 * x₀ - 1) + 3) : ℤ) - deltaA (2 * x₀ - 1) := by
   have h1 := casBase2X_ge_offset k (psi (2 * x₀ - 1) + 3)
@@ -324,7 +324,7 @@ private theorem turn_odd_pos_margin (x₀ k : ℕ) :
   have h5 := (deltaA_linear_bounds (2 * x₀ - 1)).2
   omega
 
-private theorem turn_even_pos_margin (x₀ k : ℕ) :
+theorem turn_even_pos_margin (x₀ k : ℕ) :
     (minA (2 * x₀ + 1) : ℤ) + 2 ≤
       (casBase2X k (psi (2 * x₀ + 1)) : ℤ) - deltaA (2 * x₀ + 1) := by
   have h1 := casBase2X_ge_offset k (psi (2 * x₀ + 1))

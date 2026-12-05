@@ -13,6 +13,7 @@ import Holdout623.Valuation
 import Holdout623.GrowthAndAutomata
 import Holdout623.RecoveryAndBackward
 import Holdout623.EraFiber
+import Holdout623.EraReturnMap
 
 -- Session 1 core theorems (43)
 #print axioms Holdout623.stateInv_reachable
@@ -161,3 +162,17 @@ import Holdout623.EraFiber
 #print axioms Holdout623.eraNext_d_eq_tauCasIter_of_lt_pow3
 #print axioms Holdout623.isDoesNotHalt_target_iff_avoids_era_fibers
 #print axioms Holdout623.isDoesNotHalt_568_iff_avoids_era_fibers
+
+-- Phase 7A closed-form Era-Return Map & backward reconstruction theorems (12)
+#print axioms Holdout623.turnInitD_mod_two
+#print axioms Holdout623.turnInitD_injective
+#print axioms Holdout623.casBase2X_succ_sub
+#print axioms Holdout623.eraFiberBase_succ_sub
+#print axioms Holdout623.eraFiberBase_mod_two
+#print axioms Holdout623.eraFiberBase_partition
+#print axioms Holdout623.cascadeRun_closed_form_zero
+#print axioms Holdout623.cascadeRun_closed_form_succ
+#print axioms Holdout623.eraNext_closed_form_zero
+#print axioms Holdout623.eraNext_closed_form_succ
+#print axioms Holdout623.eraNext_backward_reconstruction
+#print axioms Holdout623.eraNext_unique_preimage_of_r
