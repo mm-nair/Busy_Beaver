@@ -18,3 +18,12 @@
    - Exact backward inverter verified on `97,347` states; complete backward DAG on `20,054` $\mathcal{H}_1$ states (`M ≤ 25,000`) has `58,192` states, `26,455` Garden-of-Eden leaves (`45.23%` height `0`), max height `21`, `0` hits on `(0, 7)`.
    - Coupled synchronous base-3 suffix classes exhibit `9/9`, `81/81`, `713/729` ($9^p$) Myhill–Nerode blowup (`FAIL-009`).
    - Discovered and verified with **0 mismatches across `2,042,397` Turnaround states** the exact parametric 1-era halting fiber formula `d₀ ∈ Base(x₀, d₀ % 2, r) + HaltAlpha(β_r)`.
+
+## Phase 6B Formalization (`formal/Holdout623/EraFiber.lean`, 12 New Audited Theorems → 132 Total)
+1. **Global Injectivity of `tauCas` (`tauCas_ge_three_mul`, `tauCas_injective`, `tauCasIter_injective`)**:
+   - Proved that `tauCas : ℕ → ℕ` is globally injective across all of `ℕ` (always evaluating `psi` on the even parity sector and preserving `d % 2`).
+2. **Exact Pairwise-Disjoint Parametric Cascade & Era Halting Fibers (`casBase2X_sub_deltaA_ge_minA`, `casBase2X_strict_gap`, `casBase2X_disjoint_lt`, `cascadeRun_eq_none_iff_fiber`, `eraFiberBase_disjoint_lt`, `eraNext_eq_none_iff_fiber`, `isDoesNotHalt_target_iff_avoids_era_fibers`, `isDoesNotHalt_568_iff_avoids_era_fibers`)**:
+   - Proved that `casBase2X k d₁ ≤ 2 * x₁` and `eraFiberBase x₀ p k ≤ d₀` automatically imply zero preceding underflows throughout the entire cascade/era run, decomposing `eraNext (.D x₀ d₀) = none` into strictly disjoint parametric fibers and lifting directly to `IsDoesNotHalt target` and `IsDoesNotHalt target568`.
+3. **Era Garden-of-Eden Preimage Law (`eraNext_d_eq_tauCasIter_of_lt_pow3`) & Multi-Era Backward Basin (`experiments/multi_era_backward_and_invariants_probe.py`)**:
+   - Proved that every Turnaround state `.D x₁ d₁` outside `3^(2x₁+2) + 3 ≤ 2d₁` reached in one era must satisfy `d₁ = tauCasIter k (turnInitD x₀ (d₀ % 2))`.
+   - Verified exact $O((\log d)^2)$ backward `eraNext` inversion (`0` mismatches on `121,200` targets / `271,800` sources): `1,700 / 2,934` (`57.94%`) of 1-era halting Turnaround states in `x₀ < 500, d₀ ≤ 6000` are Era Garden-of-Eden, backward tree depths contract by `≈ 0.45×` per era (max depth `10`), and `(0, 7)` is absent.

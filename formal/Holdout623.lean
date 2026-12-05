@@ -12,6 +12,7 @@ import Holdout623.Era
 import Holdout623.Valuation
 import Holdout623.GrowthAndAutomata
 import Holdout623.RecoveryAndBackward
+import Holdout623.EraFiber
 
 -- Session 1 core theorems (43)
 #print axioms Holdout623.stateInv_reachable
@@ -146,3 +147,17 @@ import Holdout623.RecoveryAndBackward
 #print axioms Holdout623.evenNextSteps_ne_none_of_safe
 #print axioms Holdout623.cascade_safe_tower
 #print axioms Holdout623.post_underflow_multi_step_safe_tower
+
+-- Session 6B: EraFiber — Global tauCas Injectivity, Exact Parametric Era Halting Fibers & Era Garden-of-Eden Law (12)
+#print axioms Holdout623.tauCas_ge_three_mul
+#print axioms Holdout623.tauCas_injective
+#print axioms Holdout623.tauCasIter_injective
+#print axioms Holdout623.casBase2X_sub_deltaA_ge_minA
+#print axioms Holdout623.casBase2X_strict_gap
+#print axioms Holdout623.casBase2X_disjoint_lt
+#print axioms Holdout623.cascadeRun_eq_none_iff_fiber
+#print axioms Holdout623.eraFiberBase_disjoint_lt
+#print axioms Holdout623.eraNext_eq_none_iff_fiber
+#print axioms Holdout623.eraNext_d_eq_tauCasIter_of_lt_pow3
+#print axioms Holdout623.isDoesNotHalt_target_iff_avoids_era_fibers
+#print axioms Holdout623.isDoesNotHalt_568_iff_avoids_era_fibers
