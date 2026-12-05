@@ -1,0 +1,11 @@
+.lake/
+**/target/
+**/__pycache__/
+*.pyc
+.direnv/
+result
+result-*
+references/arxiv_2610.22603.tar.gz
+references/arxiv_2610.22603/
+references/busycoq_BB6/
+scratch/

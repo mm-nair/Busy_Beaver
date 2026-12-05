@@ -1,0 +1,11 @@
+import BusyBeaver.Calculi.Excursion
+import BusyBeaver.BB6.Accelerations.FixedArityReduction.M_1RB0LE_0RC1RC_0RD1LA_1LD0LA_1LF1LC_HHH0LA
+
+namespace Holdout623
+
+open BusyBeaver
+open BusyBeaver.M_1RB0LE_0RC1RC_0RD1LA_1LD0LA_1LF1LC_HHH0LA
+
+#check is_valid_highLevel_acceleration
+
+end Holdout623

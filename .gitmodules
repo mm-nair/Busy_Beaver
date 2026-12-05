@@ -1,0 +1,3 @@
+[submodule "upstream/cryptids"]
+	path = upstream/cryptids
+	url = https://github.com/google-deepmind/cryptids.git

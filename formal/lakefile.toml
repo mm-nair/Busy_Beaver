@@ -1,0 +1,17 @@
+name = "Holdout623"
+version = "0.1.0"
+defaultTargets = ["Holdout623"]
+packagesDir = "../upstream/cryptids/.lake/packages"
+
+[leanOptions]
+pp.unicode.fun = true
+relaxedAutoImplicit = false
+autoImplicit = false
+maxSynthPendingDepth = 3
+
+[[require]]
+name = "Cryptids"
+path = "../upstream/cryptids"
+
+[[lean_lib]]
+name = "Holdout623"
