@@ -79,17 +79,39 @@ For $s = \mathrm{.D}\ a\ d$, the branches (in priority order) are:
 - **B7** ($a$ even, $d$ odd, $2 \le a \le d + 3$): $\mathrm{drainB}(d + 4 - a, a - 1, 3)$.
 - **B8** ($a$ even, $d$ even, $2 \le a \le d$): $\mathrm{evalA}(d + 1 - a, a, 2a + 5) \gg\!= \mathrm{drainB}$.
 
+### 3.4 Canonical 5-Branch `EvenState` Reduction (`[LEAN-MACHINE-THEOREM]`, `Parity.lean`)
+Because every state reachable from `.D 0 7` satisfies `a % 2 = 0` (`highLevel_reachable_a_even`), we quotient onto `EvenState.D x d` (representing `HighLevelState.D (2 * x) d`, initial state `evenStart = .D 0 7`), completely eliminating Halt Type I (`B5`), collapsing `B1` (`drainB (d + 1) 2 2 = some (.D (d - 1) 14)`), and absorbing `B6` (`2x = d + 2`) into `B4`. The resulting certified acceleration `evenNext` (`evenNext_eq_exec`) has a clean 5-branch form:
+$$\mathrm{evenNext}(x, d) = \begin{cases}
+  \mathrm{some}(d/2,\ 7) & \text{if } x = 0,\ d \text{ even}, \\
+  \mathrm{some}((d-1)/2,\ 14) & \text{if } x = 0,\ d \text{ odd}, \\
+  \mathrm{evenOfHigh}(\mathrm{drainB}(2x - d - 2,\ d + 2,\ 2)) & \text{if } x \ge 1,\ d \text{ even},\ 2x \ge d + 2, \\
+  \mathrm{evenOfHigh}(\mathrm{drainB}(2x - d - 5,\ d + 3,\ 5)) & \text{if } x \ge 1,\ d \text{ odd},\ 2x \ge d + 4, \\
+  \mathrm{evenOfHigh}(\mathrm{evalA}(d + 1 - 2x,\ 2x,\ 4x + 5) \gg\!= \mathrm{drainB}) & \text{if } x \ge 1,\ d \text{ even},\ 2x \le d, \\
+  \mathrm{evenOfHigh}(\mathrm{drainB}(d + 4 - 2x,\ 2x - 1,\ 3)) & \text{if } x \ge 1,\ d \text{ odd},\ 2x \le d + 3.
+\end{cases}$$
+Furthermore, in `Sibling568.lean`, we prove via a 22-state guarded two-DFA invariant (`isDoesNotHalt_568_iff_623`) that Holdout #568 (`1RB0LE_0RC1RC_0RD1LA_1LD0LA_1LF1LC_---1LC`) enters the **exact same** `EvenState` trajectory at `D(3, 14)` (`x = 3, d = 14`) and therefore shares the identical `evenNext` accelerated dynamics (`is_valid_even_acceleration_568`).
+
 ---
 
-## 4. Halting Routes and the Core Mathematical Obstacle
+## 4. Skew-Linear Transducer Structure (`[LEAN-LEMMA]`, `Transducer.lean`)
 
-1. **Halt Type I (`B5`, odd $a < d + 3$)**: Completely eliminated by `THM-PARITY-A` (every reachable `.D a d` from `.D 0 7` has even $a$). Note that upstream `cryptids` stated this only heuristically in `Hardness.lean` (`756/756 entries`) without a formal proof; we prove it unconditionally and verify it in Lean 4.
+Away from the logarithmic boundary $2b > 3^{a+1}$, `drainB(a, b, d)` decouples completely into an affine translation in $d$ and an $a$-independent 1-variable ternary transducer $\psi(b)$:
+1. **Universal $d$-Translation Covariance (`drainB_d_add`, `drainB_eq_none_iff_zero`)**: For *all* $(a, b, d_1, d_2) \in \mathbb{N}^4$ (including halting and underflow regimes), `drainB a b (d₁ + d₂)` shifts the output `d'` of `drainB a b d₁` by `+ d₂`, and `drainB a b d = none ↔ drainB a b 0 = none`.
+2. **Autonomous $a$-Shift Decomposition (`drainB_shift_a`)**: Whenever $a \equiv b \pmod 2$ and $2b \le 3^{a+1}$, there exist unique $a', d' \in \mathbb{N}$ (determined by `(a, b, d)` with $d'$ independent of $s$) such that for **every** $s \in \mathbb{N}$:
+   $$\mathrm{drainB}(a + s,\ b,\ d) = \mathrm{some}(\mathrm{.D}\ (a' + s)\ d'), \quad 2a' + d' = 2a + 3b + d + 2L(b), \quad a' \equiv 0 \pmod 2,\quad d' \equiv b + d \pmod 2.$$
+   Consequently:
+   - During **cascade steps** ($2x \ge d + 2$ or $2x \ge d + 4$ outside the logarithmic strip), $d \mapsto d'$ evolves as an **autonomous 1-variable recurrence** independent of $x$, preserving $d \bmod 2$ (`evenNext_cascade_even_shift`, `evenNext_cascade_odd_shift`).
+   - During **turnaround steps** ($2x \le d$ or $2x \le d + 3$ outside the logarithmic strip), $d'$ depends only on $(x, d \bmod 2)$ and **flips** $d \bmod 2$ (`evenNext_turnaround_even_shift`, `evenNext_turnaround_odd_shift`).
+
+---
+
+## 5. Halting Routes and the Core Mathematical Obstacle
+
+1. **Halt Type I (`B5`, odd $a < d + 3$)**: Completely eliminated (`[LEAN-MACHINE-THEOREM]`, `highLevel_reachable_a_even`, `reachable_H_odd`, `isDoesNotHalt_target_iff_forall_odd_A_rem`). Note that upstream `cryptids` stated this only heuristically in `Hardness.lean` (`756/756 entries`) without formal proof; we prove it unconditionally at both the 6-family `State` level and `HighLevelState` level.
 2. **Halt Type II (`evalA` hitting $a_t = 0, r_t = 0$, i.e. $A_{\mathrm{rem}}(0, 1, q, m) \to 0^\infty {<}\mathrm{F}\ 10 (110)^q 0 1^m 0^\infty$)**:
-   - This is the **sole genuine halting mechanism** reachable in principle on even-$a$ configurations.
-   - Indeed, even-$a$ halting configurations DO exist (e.g., `.D 4 2` halts in 1 step; `.D 0 12` halts in 2 steps; `.D 0 8` halts in 14 steps; `.D 0 345` halts in 30 steps).
-   - By `THM-DRAINB-SHIELD` and `THM-HALT1-CORRIDOR`, a 1-step halt from `.D a d` ($a$ even) can ONLY occur inside the narrow logarithmic diagonal corridor:
-     $$-4 - \log_3\!\left(\frac{2a+1}{7}\right) \le a - d \le 5 + \log_3\!\left(\frac{2d+5}{7}\right).$$
-   - Meanwhile, away from underflow, `highLevelNext` acts as a perturbed Euclidean-cascade map:
-     $$(a, d) \mapsto \begin{cases} (a - d + O(\log d),\ 3d + O(\log d)) & \text{if } a > d, \\ (d - a + O(\log a),\ 3a + O(\log a)) & \text{if } a \le d, \end{cases}$$
-     causing $2a + d$ to grow strictly (`THM-STRICT-LYAPUNOV`: $M(s') \ge M(s) + 5$) and exponentially ($\sim 2^{0.307 t}$), while mixing $(a \bmod M, d \bmod M)$ across all even-$a$ residue classes (`FAIL-MOD-RESIDUE`).
-   - **Core Open Question**: Does the specific trajectory starting at `.D 0 7` ever enter the logarithmic halting subset $\mathcal{H}_1$, and if not, what global non-periodic structure (or alternative characterization) certifies non-intersection?
+   - This is the **sole genuine halting mechanism** reachable in principle on `EvenState`.
+   - Even-$a$ halting configurations exist (`evenNext (.D 2 2) = none`; `.D 0 12` halts in 2 steps; `.D 0 8` halts in 14 steps; `.D 0 345` halts in 30 steps), though infinitely many 1-step halting states have empty preimage (`garden_of_eden_ten_halting_states`).
+   - By `THM-DRAINB-SHIELD` (`drainB_ne_none_of_shield`) and `THM-HALT1-CORRIDOR` (`highLevelNext_eq_none_corridor`), a 1-step halt from `.D (2x) d` can ONLY occur inside the narrow logarithmic diagonal corridor:
+     $$-4 - \log_3\!\left(\frac{4x+1}{7}\right) \le 2x - d \le 5 + \log_3\!\left(\frac{2d+5}{7}\right).$$
+   - Projectively, in mass-ratio coordinates $u = d / M \in (0, 1)$ where $M = 4x + d = 2a + d$, an era of $r = \lfloor \frac{1}{2u} \rfloor$ cascade steps followed by 1 turnaround induces the **Gauss continued-fraction map** $u \mapsto \{1 / (2u)\}$ (or $\{1/u\}$ in $(d/2x)$ coordinates), with invariant density $\rho(u) = \frac{1}{(1+u)\ln 2}$ and Lyapunov growth $\frac{1}{\ln 2}\int_0^1 \frac{\ln(1+2u)}{1+u}\,du \approx 0.306425$ bits/step (empirically `0.306722` over 18,000 exact steps, reaching $M \approx 2^{5521} \approx 10^{1661}$ with **zero** underflows, and certified unconditionally past $M \ge 10^{100}$ in Lean via `no_halt_below_googol`).
+   - **Core Open Question**: Certify unconditionally that the deterministic orbit from `evenStart = .D 0 7` never enters the logarithmic halting strip $\mathcal{H}_1$ despite topological mixing across residue classes (`FAIL-001`) and synchronous digit $k$-grams (`FAIL-004`).

@@ -49,8 +49,14 @@
       - #568 (`F1 = 1LC`): writes `1`, moves L onto `0` in `C` -> `[0]_C 1 r` -> `C0 = 0RD` -> `0 [1]_D r` -> `D1 = 0LA` -> `[0]_A 0 r` -> `A0 = 1RB` -> `1 [0]_B r` -> `B0 = 0RC` -> `1 0 [r]_C`!!
     - **Both `0 [1]_F r` transitions reach the EXACT SAME configuration `1 0 [r]_C` (in 3 steps for #623 vs 5 steps for #568)!**
   - Furthermore, the existence of this 74-state DFA invariant in `Eqv_RegularPairs.v` is itself a structural clue: `F1` is ALWAYS preceded on the left by `0`!
-- In `upstream/cryptids` commit `8d8c93e` (2026-12-03), DeepMind removed the duplicate #568 module *"while proof work continues"*, leaving #623 as the canonical representative.
+- In `upstream/cryptids` commit `8d8c93e` (2026-12-03), DeepMind removed the duplicate #568 module *"while proof work continues"*, leaving #623 as the canonical representative. In this research session (`formal/Holdout623/Sibling568.lean`), we formalize a compact 22-state guarded two-DFA bisimulation in Lean 4 proving `IsHalt target568 ↔ IsHalt target` and `IsDoesNotHalt target568 ↔ IsDoesNotHalt target`, and establish `IsClosedPatternSet`, `IsCryptid`, and `IsValidAcceleration` onto `evenNext` for `#568` directly.
 
 ## 4. `arXiv:2610.22603` (*At the Limits of Computability*)
 
 - Checked full LaTeX source (`references/arxiv_2610.22603/arxiv.tex`, Oct 19, 2026): #623 was not among the initial 11 machines in the October preprint; it was added in the subsequent expansion of `google-deepmind/cryptids` (commits `c86f158`, `30d3f61`, `5b3b6d7`, `8d8c93e`).
+
+## 5. Sibling Single-Base Exponential Cascades in `BusyBeaver/BB6/Hardness.lean`
+
+Upstream `Hardness.lean` groups 10 unresolved BB(6) machines under **Shielded Single-Base Exponential Cascades** (`#208`?, `#623`, `#644`, `#746`, `#153`, `#464`, `#614`, `#688`, `#693`, etc.), providing certified `highLevelNext` accelerations and 3-line halting-witness lemmas in `HardnessEvidence.lean`, while leaving their parity shields and exponential halting target sets as informal prose commentary:
+- **Holdout #746 (`1RB0LF_1LC1RA_0RE0RD_---1LE_1LF1RC_1LC1LA`)**: Upstream `Hardness.lean` (line 407) and `M_1RB0LF...lean` state heuristically that halting occurs iff the reload section hits $\{4 \cdot 2^n - n - 6\}$. Our formalization (`RelatedCryptids.lean`) proves the even-`b` parity shield and establishes that the exact 0-indexed halting reload set is $\{4 \cdot 2^n - n - 4 \mid n \in \mathbb{N}\} = \{0, 3, 10, 25, 56, \dots\}$ (correcting the `- 6` constant to `- 4`).
+- **Holdout #644 (`1RB1LE_1RC1RA_0LD1RB_1LE1LD_1RF0LA_---0RE`)**: Upstream `Hardness.lean` (line 387) notes an informal $2^{k+3} - 2k - 5$ cascade condition alongside an even-$c$ parity shield. Our analysis reveals a further $\bmod 4$ congruence obstruction (`4b + 6 ≡ 2 (mod 4)`) that eliminates all odd $k$ and proves secondary `rem = 1` reloads never halt, reducing halting to the pure **base-4** family $E(4 \cdot 4^r - r - 5,\ 8 \cdot 4^r - 2r - 9)$ ($r \ge 1$).

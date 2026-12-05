@@ -1,14 +1,31 @@
-# Promising Next Steps
+# Promising Next Steps (For Subsequent Research Sessions)
 
-1. **Formalize & Kernel-Verify Phase 1 Foundation in `formal/Holdout623/`**:
-   - Prove `THM-PARITY-A` (`evalA_parity`, `drainB_even`, `highLevel_reachable_a_even`).
-   - Construct the simplified single-exit-gate system `EvenState` (`D(2x, d)`) with `B1` simplified to `some (.D ((d-1)/2) 14)` and Halt Type I completely deleted, proving `is_valid_even_acceleration : IsValidAcceleration target evenStart evenEncode evenNext` and lifting Halt-Type-I unreachability directly to `target` (`1RB0LE_0RC1RC_0RD1LA_1LD0LA_1LF1LC_---0LA`).
-   - Prove `THM-EVALA-HALT-IFF`, `COR-SIZE-BOUND`, `THM-DRAINB-SHIELD` ($2b_0 \le 7 \cdot 3^{a_0} \implies \mathrm{drainB}(a_0,b_0,d_0) \ne \mathrm{none}$), and `THM-HALT1-CORRIDOR`.
-   - Prove `THM-MASS-CONSERVATION` and `THM-STRICT-LYAPUNOV` ($2a' + d' \ge 2a + d + 5$, hence universal acyclicity / no periodic loops).
-   - Run `#print axioms` audit on every theorem and commit Git Checkpoint 2.
+Holdouts **#623** (`1RB0LE_0RC1RC_0RD1LA_1LD0LA_1LF1LC_---0LA`), **#568** (`..._---1LC`), **#746** (`1RB0LF_1LC1RA_0RE0RD_---1LE_1LF1RC_1LC1LA`), and **#644** (`1RB1LE_1RC1RA_0LD1RB_1LE1LD_1RF0LA_---0RE`) now have kernel-verified single-exit / sparse-portal reductions in `formal/Holdout623/`. In particular, for `#623` and `#568`, Halt Type I is unconditionally eliminated (`Parity.lean`, `StateInvariant.lean`), periodic loops are impossible (`Lyapunov.lean`), halting below mass $10^{100}$ is unconditionally excluded (`Cascade.lean`), and the inner transducer decouples skew-linearly outside the logarithmic strip (`Transducer.lean`).
 
-2. **Investigate Non-Periodic Global Structures on `EvenState` (`D(2x, d)`)**:
-   - **Base-3 / Synchronous Digit Automaton Test**: Since `drainB` acts as a base-3 transducer reading $2b - 1$ from LSB to MSB, test computationally whether the joint MSB/LSB base-3 (or base-2, or $(a, d, 2a+d)$) automaton state graph of `.D 0 7` stabilizes to a proper regular/context-free language disjoint from $\mathcal{H}_1$, OR prove that digit states also mix completely.
-   - **Exact Cascade Macro-Acceleration (Collapsing Entire $3^r$ Runs)**: Notice that when $a \gg d$, iterating `B3`/`B4` $r$ times multiplies $d$ by $\sim 3^r$ and subtracts $\sim \frac{3^r - 1}{2} d$ from $a$! Can we collapse an entire $3^r$ cascade from turnaround (`B7`/`B8`) to the next turnaround into a single macro-step, and analyze the return map on turnaround states?
-   - **Backward Tree / Preimage Structure of $\mathcal{H}_1$**: Analyze why `.D 0 8`, `.D 0 73`, `.D 0 345` land in $\mathcal{H}_1$ while `.D 0 7` avoids it, and characterize exact 1-step and 2-step preimages of $\mathcal{H}_1$.
-   - **Generalization to Sibling Cascade Holdouts**: Check whether `THM-PARITY-A` and `THM-DRAINB-SHIELD` apply verbatim to `#568` (`1RB0LE_0RC1RC_0RD1LA_1LD0LA_1LF1LC_---1LC`, which shares the exact `D(6, 14)` orbit!) and inspect the other 8 unresolved BB(6) cascade holdouts in `BusyBeaver/BB6/Hardness.lean`!
+Below are the strongest concrete mathematical directions to pursue next, ordered by leverage toward an unconditional proof of `IsDoesNotHalt`:
+
+---
+
+## 1. Era-Level Renormalization & Partial-Sum Avoidance (`CONJ-008`, `CONJ-011`)
+
+By `evenNext_cascade_even_shift` and `evenNext_cascade_odd_shift` (`Transducer.lean`), as long as $2x - d$ remains above $\log_3(2d + 5)$, each cascade step transforms $d \mapsto \tau(d) = 3d + 2L(d + 2 + (d \bmod 2)) + c_{d \bmod 2}$ **independently of $x$**, while subtracting $\Delta(d) = \frac{\tau(d) - d - \text{const}}{2}$ from $x$:
+- Collapse an entire cascade era of $r_k = \max\{r : 2x_k \ge \sum_{j=0}^{r-1} 2\Delta(\tau^j(d_k)) + d_{\text{thresh}}\}$ steps into a single era-return map $(x_k, d_k) \mapsto (x_{k+1}, d_{k+1})$ on the turnaround strip!
+- Notice that `CONJ-008` (exact zero-underflow $U = 0$ for all $t \ge 1$, empirically $18,000 / 18,000$ steps with $\alpha_t \ge 75$ for $t \ge 10$) is **strictly sufficient** for `IsDoesNotHalt target` by `drainB_shift_a`!
+- Specifically, underflow or Halt Type II at the end of era $k$ requires $2x_k$ to land within $O(\log d_{k, r})$ of a specific partial sum $\sum_{j=0}^{r-1} 2\Delta(\tau^j(d_k))$. Studying the 3-adic / 2-adic valuation or continued-fraction discrepancy of $\frac{2x_k}{\tau^r(d_k)}$ across consecutive eras is the sharpest direct route to `CONJ-008` / `CONJ-011`.
+
+## 2. Formalizing the Era-Return Acceleration in Lean 4
+
+Even before resolving `CONJ-008`, formalizing the multi-step cascade macro-transition $\mathrm{cascadeEra}(x, d)$ on `EvenState` (collapsing $r$ consecutive cascade steps into 1 macro-step whenever $2x$ exceeds the cumulative cascade threshold) would:
+- Provide a certified **Gauss-era acceleration** (`IsValidAcceleration target eraStart eraEncode eraNext`) directly mirroring the continued-fraction dynamics studied in `experiments/gauss_diophantine_probe.py`.
+- Enable much faster kernel `decide` horizon bounds (potentially pushing the certified Lean horizon from $10^{100}$ to $10^{1000}+$).
+
+## 3. Extending the Cross-Cryptid Cascade Reductions (`Hardness.lean` Family)
+
+Our `RelatedCryptids.lean` reductions on **#746** (fixing upstream's `- 6` to `- 4` in $\{4 \cdot 2^n - n - 4\}$) and **#644** (strengthening upstream's $2^{k+3}$ condition to the pure base-4 set $\{4 \cdot 4^{r+1} - r - 6\}$ and proving secondary `rem = 1` reloads are dead ends) suggest a uniform template for the remaining BB(6) *Shielded Single-Base Exponential Cascades* in `Hardness.lean`:
+- **`#153`** (`1RB1LD_1RC0RA_1LA1RE_0LA0LB_0RB1RF_---1RD`): exact $d_j = b_j + 2$ portal theorem.
+- **`#614`** (`1RB1RF_1LC---_1LE1RD_1RA0RC_0LF0LA_0LD0RB`): formalizing the `P_2(a, 0, 2)` turnaround shield.
+- **`#693`** (`1RB1RC_1LC1LC_1RE0LD_1LB1RF_---1RA_0RD1RD`): diagonal-drain parity-hub reduction (structurally closest to `#623`'s Euclidean cascade!).
+
+## 4. Non-Synchronous / Transducer-Aligned Prefix Invariants
+
+While `FAIL-004` falsified *synchronous* LSB finite-automaton invariants on $(x, d)$ in bases $2, 3, 6$, notice that `drainB` consumes $2b - 1$ in base $3$ (`\lfloor \log_3 b \rfloor` digits) while $a$ changes by bounded steps $\pm 1$. An *asynchronous* (2-tape rational relation or pushdown) invariant comparing $a$ against $\log_3 b$ is not ruled out by `FAIL-004` — indeed, `THM-DRAINB-SHIELD` ($2b \le 7 \cdot 3^a$) is itself an asynchronous inequality between unary $a$ and base-3 length $\log_3 b$. Investigating whether reachability from `D(0, 7)` preserves a global convex-hull or tropical (piecewise-linear in $(\log_3 d, a)$) invariant at turnarounds remains open.

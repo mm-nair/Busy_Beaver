@@ -4,6 +4,8 @@ import Holdout623.Shield
 import Holdout623.Lyapunov
 import Holdout623.Sibling568
 import Holdout623.Cascade
+import Holdout623.Transducer
+import Holdout623.RelatedCryptids
 
 #print axioms Holdout623.stateInv_reachable
 #print axioms Holdout623.reachable_H_odd
@@ -30,3 +32,21 @@ import Holdout623.Cascade
 #print axioms Holdout623.evenNext_mass_strict_mono
 #print axioms Holdout623.garden_of_eden_ten_halting_states
 #print axioms Holdout623.no_halt_below_googol
+#print axioms Holdout623.evenNext_reachesIn_mass_bound
+#print axioms Holdout623.exact_backward_basin_le_100
+#print axioms Holdout623.drainB_d_add
+#print axioms Holdout623.drainB_eq_none_iff_zero
+#print axioms Holdout623.drainB_shift_a
+#print axioms Holdout623.evenNext_cascade_even_shift
+#print axioms Holdout623.evenNext_cascade_odd_shift
+#print axioms Holdout623.evenNext_turnaround_even_shift
+#print axioms Holdout623.evenNext_turnaround_odd_shift
+#print axioms Holdout623.RelatedCryptids.isCryptid_746
+#print axioms Holdout623.RelatedCryptids.even_b_step_746
+#print axioms Holdout623.RelatedCryptids.isHalt_746_iff_reaches_expTarget
+#print axioms Holdout623.RelatedCryptids.isDoesNotHalt_746_iff_avoids_expTarget
+#print axioms Holdout623.RelatedCryptids.isCryptid_644
+#print axioms Holdout623.RelatedCryptids.odd_d_step_644
+#print axioms Holdout623.RelatedCryptids.reload_safe_644
+#print axioms Holdout623.RelatedCryptids.isHalt_644_iff_reaches_base4Target
+#print axioms Holdout623.RelatedCryptids.isDoesNotHalt_644_iff_avoids_base4Target
