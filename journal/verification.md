@@ -6,8 +6,8 @@
 - **Lean Toolchain**: `leanprover/lean4:v4.35.0-rc4` (`commit c29b6dda4f7c20e3eeaa717c4e565663c5cfa364`, exact match with `upstream/cryptids/lean-toolchain`).
 - **Upstream Commit**: `https://github.com/google-deepmind/cryptids` at `ab67d842db2f8a93efec9419fcdcb9ed19f495df` (`git -C upstream/cryptids status --porcelain` empty, 100% unmodified).
 - **Automated Verification Suite**:
-  - Commands: `./scripts/verify_all.sh --clean` (clean Lake rebuild + 90-theorem `#print axioms` audit + module-level `leanchecker` + Python cross-checks) and `./scripts/verify_all.sh --fresh-checker` (full transitive Mathlib + Cryptids + Holdout623 `.olean` replay, verified with exit code `0`).
-  - Audited targets: **13 Lean targets** (`12` library modules in `formal/Holdout623/` + root `formal/Holdout623.lean`), **90 `#print axioms` checks**, zero `sorry`/`admit`/`sorryAx`/`axiom`/`native_decide`/`unsafe`, `leanchecker` replay on all 13 modules + `leanchecker --fresh Holdout623`, and independent Python cross-check suites (`transducer_decomposition_probe.py` and `era_and_underflow_probe.py`).
+  - Commands: `./scripts/verify_all.sh --clean` (clean Lake rebuild + 105-theorem `#print axioms` audit + module-level `leanchecker` + Python cross-checks) and `./scripts/verify_all.sh --fresh-checker` (full transitive Mathlib + Cryptids + Holdout623 `.olean` replay, verified with exit code `0`).
+  - Audited targets: **14 Lean targets** (`13` library modules in `formal/Holdout623/` + root `formal/Holdout623.lean`), **105 `#print axioms` checks**, zero `sorry`/`admit`/`sorryAx`/`axiom`/`native_decide`/`unsafe`, `leanchecker` replay on all 14 targets + `leanchecker --fresh Holdout623`, and independent Python cross-check suites (`transducer_decomposition_probe.py`, `era_and_underflow_probe.py`, `automata_and_basin_probe.py`, `msb_and_close_approach_probe.py`).
 
 ---
 
@@ -21,12 +21,14 @@
    - Cross-checked $O(1)$-per-bit-run `evalA_fast` against `evalA_slow` across $10,000$ inputs (100% exact match) and executed $18,000$ exact `evenNext` steps (`5,521` bits $\approx 10^{1661}$, exit code `0`).
 4. **`experiments/era_and_underflow_probe.py`** *(Session 2)*:
    - Cross-checked `drainBSingle == drainB`, sharp `psi` bounds + extremal families, `(theta + 2b + 2*roundsL) % 4 == 0`, two-parameter `harmlessB` survival beyond `2b < 7 * 3^a`, 97 post-underflow resets into `6x₁ + 6 ≤ d₁` with zero consecutive underflows, mod-54 Garden-of-Eden windows, universal turnaround `d % 2` alternation across 243 eras (`400` steps from `evenStart = .D 0 7`), exact ternary-Möbius Gauss cylinder excess `4 * 3^r / (3^(r+1) + 1)^2` and telescoping gap `3 / (3^(N+1) + 3)`, and 2D modular surjectivity + backward halting-tree contraction.
+5. **`experiments/automata_and_basin_probe.py` & `experiments/msb_and_close_approach_probe.py`** *(Session 4)*:
+   - Exhaustively verified universal 2-era growth `2 * M₂ ≥ 3 * M₀ + 15` across `521,102` turnaround states (`M₀ ≤ 2500`), zero harmless underflows inside any halting era across `M ≤ 8000`, exact backward `eraNext` basin density (`9,954 / 5,341,333` turnaround states up to `M ≤ 8000`), 2D halting density `halt1_dense_mod2D` across `M = 1..29`, and `4,000`-step specific-orbit MSB-prefix, digit-sum, 2-adic valuation, and close-approach scaling (`t * |2x_t - d_t| / M_t ≥ 0.097`).
 
 ---
 
 ## 3. Lean 4 Theorem & Transitive Axiom Audit Table (`formal/Holdout623.lean`)
 
-Every exported theorem in `formal/Holdout623/` (90 audited theorems) uses **only** a subset of Lean 4's three standard foundational axioms `{propext, Classical.choice, Quot.sound}` (`7` theorems use purely constructive `{propext, Quot.sound}`).
+Every exported theorem in `formal/Holdout623/` (105 audited theorems) uses **only** a subset of Lean 4's three standard foundational axioms `{propext, Classical.choice, Quot.sound}` (`7` theorems use purely constructive `{propext, Quot.sound}`).
 
 | # | Lean Theorem Name | Module | `#print axioms` Closure |
 |---|---|---|---|
@@ -120,6 +122,21 @@ Every exported theorem in `formal/Holdout623/` (90 audited theorems) uses **only
 | 88 | `Holdout623.psi_surjective_mod` | `Valuation.lean` | `propext`, `Classical.choice`, `Quot.sound` |
 | 89 | `Holdout623.tauCas_surjective_mod` | `Valuation.lean` | `propext`, `Classical.choice`, `Quot.sound` |
 | 90 | `Holdout623.evenNext_surjective_mod2D` | `Valuation.lean` | `propext`, `Classical.choice`, `Quot.sound` |
+| 91 | `Holdout623.drainB_zero_pow3_trichotomy` | `GrowthAndAutomata.lean` | `propext`, `Classical.choice`, `Quot.sound` |
+| 92 | `Holdout623.eraNext_eq_some_of_harmless_underflow` | `GrowthAndAutomata.lean` | `propext`, `Classical.choice`, `Quot.sound` |
+| 93 | `Holdout623.cascadeRun_eq_none_imp_pure_zero_underflow` | `GrowthAndAutomata.lean` | `propext`, `Classical.choice`, `Quot.sound` |
+| 94 | `Holdout623.eraNext_eq_none_imp_noUnderflowAt` | `GrowthAndAutomata.lean` | `propext`, `Classical.choice`, `Quot.sound` |
+| 95 | `Holdout623.garden_of_eden_zero_zero` | `GrowthAndAutomata.lean` | `propext`, `Classical.choice`, `Quot.sound` |
+| 96 | `Holdout623.evenStart_unique_predecessor` | `GrowthAndAutomata.lean` | `propext`, `Classical.choice`, `Quot.sound` |
+| 97 | `Holdout623.drainB_two_a_add_d_ge` | `GrowthAndAutomata.lean` | `propext`, `Classical.choice`, `Quot.sound` |
+| 98 | `Holdout623.eraNext_turnaround_bounds` | `GrowthAndAutomata.lean` | `propext`, `Classical.choice`, `Quot.sound` |
+| 99 | `Holdout623.eraNext_two_step_exponential_growth` | `GrowthAndAutomata.lean` | `propext`, `Classical.choice`, `Quot.sound` |
+| 100 | `Holdout623.era_even_steps_exp_growth` | `GrowthAndAutomata.lean` | `propext`, `Classical.choice`, `Quot.sound` |
+| 101 | `Holdout623.exists_halt_mod_pow3` | `GrowthAndAutomata.lean` | `propext`, `Classical.choice`, `Quot.sound` |
+| 102 | `Holdout623.halt1_dense_mod2D` | `GrowthAndAutomata.lean` | `propext`, `Classical.choice`, `Quot.sound` |
+| 103 | `Holdout623.orbit_reaches_large_both_of_nonhalt` | `GrowthAndAutomata.lean` | `propext`, `Classical.choice`, `Quot.sound` |
+| 104 | `Holdout623.ctlCheck_target_eq_false` | `GrowthAndAutomata.lean` | `propext`, `Classical.choice`, `Quot.sound` |
+| 105 | `Holdout623.ctlCheck_target568_eq_false` | `GrowthAndAutomata.lean` | `propext`, `Classical.choice`, `Quot.sound` |
 
 ---
 

@@ -10,6 +10,7 @@ import Holdout623.SingleLayer
 import Holdout623.Underflow
 import Holdout623.Era
 import Holdout623.Valuation
+import Holdout623.GrowthAndAutomata
 
 -- Session 1 core theorems (43)
 #print axioms Holdout623.stateInv_reachable
@@ -110,3 +111,20 @@ import Holdout623.Valuation
 #print axioms Holdout623.psi_surjective_mod
 #print axioms Holdout623.tauCas_surjective_mod
 #print axioms Holdout623.evenNext_surjective_mod2D
+
+-- Session 4: GrowthAndAutomata — Harmless-Underflow Trichotomy, 2-Era Growth & CTL Impossibility (15)
+#print axioms Holdout623.drainB_zero_pow3_trichotomy
+#print axioms Holdout623.eraNext_eq_some_of_harmless_underflow
+#print axioms Holdout623.cascadeRun_eq_none_imp_pure_zero_underflow
+#print axioms Holdout623.eraNext_eq_none_imp_noUnderflowAt
+#print axioms Holdout623.garden_of_eden_zero_zero
+#print axioms Holdout623.evenStart_unique_predecessor
+#print axioms Holdout623.drainB_two_a_add_d_ge
+#print axioms Holdout623.eraNext_turnaround_bounds
+#print axioms Holdout623.eraNext_two_step_exponential_growth
+#print axioms Holdout623.era_even_steps_exp_growth
+#print axioms Holdout623.exists_halt_mod_pow3
+#print axioms Holdout623.halt1_dense_mod2D
+#print axioms Holdout623.orbit_reaches_large_both_of_nonhalt
+#print axioms Holdout623.ctlCheck_target_eq_false
+#print axioms Holdout623.ctlCheck_target568_eq_false

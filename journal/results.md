@@ -104,3 +104,18 @@ All theorems marked `[LEAN-LEMMA]` or `[LEAN-MACHINE-THEOREM]` below (90 `#print
 ### 11. 18,000-Step Exact Compressed Trajectory (`[OBSERVATION]`)
 - **`OBS-ZERO-UNDERFLOW-18000` (`experiments/gauss_diophantine_probe.py`)**:
   Over $18,000$ exact `evenNext` transitions from `evenStart = .D 0 7` (reaching $5,521$-bit integers, $4x + d \approx 10^{1661}$), **zero underflows ($U = 0$)** occur ($\alpha_t \ge 75$ for all $10 \le t \le 18000$), turnaround $d$-parity alternates $0, 1, 0, 1, \dots$ universally, and empirical deciles of $w_t = d_t / (4x_t + d_t)$ match the ternary-Möbius invariant Gauss measure $\frac{dw}{(1+w)\ln 2}$ within $\pm 0.0032$ (motivating `CONJ-008` and `CONJ-010`).
+
+### 12. $v_3(b+1)$ Underflow Trichotomy, Sharp Universal 2-Era Growth & Unconditional CTL Impossibility (`GrowthAndAutomata.lean`) — `[LEAN-LEMMA]` / `[LEAN-MACHINE-THEOREM]`
+- **`drainB_zero_pow3_mul_reduce`, `drainB_zero_pow3_trichotomy` (`GrowthAndAutomata.lean`)**:
+  Classifies `drainB 0 b d` at $a = 0$ via the 3-adic valuation $b + 1 = 3^m u$ ($u \ge 1, 3 \nmid u$):
+  1. $u = 1$ ($b = 3^m - 1$): harmless completion at $a' = 0$ (`some (.D 0 (d + 3^m + 2m - 1))`);
+  2. $u \equiv 2 \pmod 3$: fatal halt (`none`);
+  3. $u \equiv 1 \pmod 3, u \ge 4$: immediate bounce-back recovery to `drainB 1 q d''` ($q = (u - 4)/3$).
+- **`eraNext_eq_some_of_harmless_underflow`, `cascadeRun_eq_none_imp_pure_zero_underflow`, `eraNext_eq_none_imp_noUnderflowAt` (`GrowthAndAutomata.lean`)**:
+  Proves that any harmless underflow immediately lands in the Turnaround cone (`IsCascadeState = false`), terminating the era safely; hence **zero harmless underflows can ever occur anywhere inside a halting era**. Also proves `.D 0 0` is a global Garden-of-Eden state (`garden_of_eden_zero_zero`) and the unique predecessor of `evenStart = .D 0 7` (`evenStart_unique_predecessor`).
+- **`drainB_two_a_add_d_ge`, `eraNext_turnaround_bounds`, `eraNext_two_step_exponential_growth`, `era_even_steps_exp_growth` (`GrowthAndAutomata.lean`)**:
+  Establishes universal monotonicity of $Q(a, b, d) = 2a + 3b + d$ across **all** micro-steps (including harmless underflows), yielding the **sharp universal 2-era exponential growth theorem** across all Turnaround states:
+  $$3\,\mathrm{evenMass}(s_0) + 15 \le 2\,\mathrm{evenMass}(s_2), \qquad 3^k\,\mathrm{evenMass}(s_0) \le 2^k\,\mathrm{evenMass}(s_{2k}),$$
+  bounding backward era depth logarithmically by $O(\log_{3/2} M)$ (cross-checked exhaustively across `521,102` turnaround states in `experiments/automata_and_basin_probe.py`, with exact backward `eraNext` basin density `9,954 / 5,341,333 = 0.186%` up to $M \le 8000$).
+- **`exists_halt_mod_pow3`, `halt1_dense_mod2D`, `orbit_reaches_large_both_of_nonhalt`, `ctlCheck_target_eq_false`, `ctlCheck_target568_eq_false` (`GrowthAndAutomata.lean`)**:
+  Proves 1-step halting states occur arbitrarily far out ($x \ge N, d \ge N$) in **every** 2D residue class $(r_x \bmod M, r_d \bmod M)$ for all $M \ge 1$, and combines this with finite-DFA pumping along `orbit_reaches_large_both_of_nonhalt` to prove **unconditionally** that no Two-DFA regular closed tape language certificate (`BusyBeaver.CtlCert.ctlCheck`) of any finite state count $(n_L, n_R) \in \mathbb{N}^2$ exists for either `#623` or `#568` (`FAIL-008`).
