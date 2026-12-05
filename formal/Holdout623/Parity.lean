@@ -188,18 +188,49 @@ def evenEncode (s : EvenState) : Cfg (Fin 2) (Fin 6) :=
 def drainBEven (a b d : ℕ) : Option EvenState :=
   (drainB a b d).map fun | .D a' d' => .D (a' / 2) d'
 
-/-- Simplified high-level transition function on `EvenState`:
-- `x = 0` is given in exact closed form without calling `drainB`.
+/-- Canonical 5-branch high-level transition function on `EvenState`:
+- Base odd boundary (`x = 0, d` odd): `(0, 2k + 1) ↦ (k, 14)`.
+- Four uniform `drainBEven` cones (2 cascades with even `(α, β)` and 2 turnarounds with odd `(α, β)`),
+  covering `x = 0` for even `d` automatically via `drainBEven (d + 1) 1 0 = some (.D (d / 2) 7)`.
 - Halt Type I (`a % 2 = 1`) is completely eliminated. -/
 def evenNext : EvenState → Option EvenState
   | .D x d =>
-    if x = 0 then
-      if d % 2 = 1 then some (.D ((d - 1) / 2) 14) else some (.D (d / 2) 7)
-    else if d % 2 = 1 ∧ 2 * x ≥ d + 5 then drainBEven (2 * x - d - 5) (d + 3) 5
-    else if d % 2 = 0 ∧ 2 * x ≥ d + 4 then drainBEven (2 * x - d - 2) (d + 2) 2
-    else if 2 * x = d + 2 then drainBEven 0 (2 * x) 2
-    else if d % 2 = 1 then drainBEven (d + 4 - 2 * x) (2 * x - 1) 3
-    else (evalA (d + 1 - 2 * x) (2 * x) (4 * x + 5)).bind fun p => drainBEven p.1 p.2.1 p.2.2
+    if x = 0 ∧ d % 2 = 1 then
+      some (.D ((d - 1) / 2) 14)
+    else if d % 2 = 1 ∧ 2 * x ≥ d + 5 then
+      drainBEven (2 * x - d - 5) (d + 3) 5
+    else if d % 2 = 1 then
+      drainBEven (d + 4 - 2 * x) (2 * x - 1) 3
+    else if 2 * x ≥ d + 2 then
+      drainBEven (2 * x - d - 2) (d + 2) 2
+    else
+      drainBEven (d + 1 - 2 * x) (2 * x + 1) 0
+
+/-- Clean unfolding equation for `drainB a (b + 1) d`, eliminating the internal termination guard
+via `evalA_b_le_div3`. -/
+theorem drainB_succ (a b d : ℕ) :
+    drainB a (b + 1) d =
+      (evalA a b (d + 2 * b + 5)).bind fun p => drainB p.1 p.2.1 p.2.2 := by
+  rw [drainB]
+  simp only [Nat.add_eq_zero_iff, one_ne_zero, and_false, ↓reduceIte, Nat.add_sub_cancel]
+  have hmul : d + 2 * (b + 1) + 3 = d + 2 * b + 5 := by omega
+  rw [hmul]
+  rcases hev : evalA a b (d + 2 * b + 5) with _ | ⟨a₁, b₁, d₁⟩
+  · rfl
+  · simp only [Option.bind_some]
+    have hle := evalA_b_le_div3 a b (d + 2 * b + 5) a₁ b₁ d₁ hev
+    have hlt : b₁ < b + 1 := by omega
+    simp only [hlt, ↓reduceIte]
+
+/-- Explicit closed form of `drainB (d + 1) 1 0` (used at `x = 0` for even `d`). -/
+theorem drainB_succ_one_zero (d : ℕ) :
+    drainB (d + 1) 1 0 = some (.D d 7) := by
+  rw [drainB_succ (d + 1) 0 0]
+  have hev : evalA (d + 1) 0 (0 + 2 * 0 + 5) = some (d, 0, 7) := by
+    rw [evalA]
+    simp
+  rw [hev, Option.bind_some, drainB]
+  simp
 
 private theorem drainBEven_map_evenToHigh {a b d : ℕ} (hpar : a % 2 = b % 2) :
     (drainBEven a b d).map evenToHigh = drainB a b d := by
@@ -216,42 +247,23 @@ theorem evenNext_commutes (s : EvenState) :
     (evenNext s).map evenToHigh = highLevelNext (evenToHigh s) := by
   rcases s with ⟨x, d⟩
   dsimp [evenNext, highLevelNext, evenToHigh]
-  by_cases hx : x = 0
-  · subst hx
-    simp only [Nat.mul_zero, ↓reduceIte]
-    split_ifs with hd
-    · rw [drainB_odd_two hd]
-      simp only [Option.map_some, evenToHigh]
-      congr 2
-      omega
-    · simp only [Option.map_some, evenToHigh]
-      congr 2
-      omega
-  · have hx2 : 2 * x ≠ 0 := by omega
-    have hx_even : ¬ ((2 * x) % 2 = 1) := by omega
-    simp only [hx, hx2, hx_even, ↓reduceIte]
-    by_cases h1 : d % 2 = 1 ∧ 2 * x ≥ d + 5
-    · simp only [h1, ↓reduceIte]
-      exact drainBEven_map_evenToHigh (by omega)
-    · simp only [h1, ↓reduceIte]
-      have h2_iff : (d % 2 = 0 ∧ 2 * x ≥ d + 4) ↔ (d % 2 = 0 ∧ 2 * x ≥ d + 3) := by omega
-      by_cases h2 : d % 2 = 0 ∧ 2 * x ≥ d + 4
-      · have h2' : d % 2 = 0 ∧ 2 * x ≥ d + 3 := h2_iff.mp h2
-        simp only [h2, h2', ite_true]
-        exact drainBEven_map_evenToHigh (by omega)
-      · have h2' : ¬ (d % 2 = 0 ∧ 2 * x ≥ d + 3) := fun hc => h2 (h2_iff.mpr hc)
-        simp only [h2, h2', ite_false]
-        split_ifs with h3 h4
-        · exact drainBEven_map_evenToHigh (by omega)
-        · exact drainBEven_map_evenToHigh (by omega)
-        · rcases hev : evalA (d + 1 - 2 * x) (2 * x) (2 * (2 * x) + 5) with _ | ⟨a₁, b₁, d₁⟩
-          · have hmul : 4 * x + 5 = 2 * (2 * x) + 5 := by omega
-            rw [hmul, hev]
-            rfl
-          · have hmul : 4 * x + 5 = 2 * (2 * x) + 5 := by omega
-            rw [hmul, hev, Option.bind_some, Option.bind_some]
-            have hp_par := evalA_parity (d + 1 - 2 * x) (2 * x) (2 * (2 * x) + 5) a₁ b₁ d₁ (by omega) hev
-            exact drainBEven_map_evenToHigh hp_par
+  split_ifs <;> try (exfalso; omega)
+  · rw [drainB_odd_two (by omega)]
+    simp only [Option.map_some, evenToHigh]
+    congr 2
+    omega
+  · exact drainBEven_map_evenToHigh (by omega)
+  · exact drainBEven_map_evenToHigh (by omega)
+  · exact drainBEven_map_evenToHigh (by omega)
+  · rw [drainBEven_map_evenToHigh (by omega)]
+    congr 1 <;> omega
+  · rw [drainBEven_map_evenToHigh (by omega)]
+    have hx0 : 2 * x = 0 := by omega
+    rw [hx0]
+    exact drainB_succ_one_zero d
+  · rw [drainBEven_map_evenToHigh (by omega), drainB_succ]
+    congr 2
+    omega
 
 /-- **Theorem (`THM-EVEN-REDUCTION`)**:
 `evenStart`, `evenEncode`, and `evenNext` form a valid, single-exit-gate Collatz-like acceleration
@@ -277,5 +289,91 @@ theorem isHalt_iff_even_acceleration :
 theorem isDoesNotHalt_iff_even_acceleration :
     IsDoesNotHalt target ↔ ¬ CollatzHalts evenNext evenStart :=
   IsValidAcceleration.isDoesNotHalt_iff is_valid_even_acceleration
+
+/-! ## Kernel-Reducible Structural Evaluator for `evenNext` -/
+
+/-- Structurally recursive version of `evalA` (avoids `WellFounded.fix` so the Lean kernel can
+reduce concrete evaluations via `decide`). -/
+def evalAStruct : ℕ → ℕ → ℕ → Option (ℕ × ℕ × ℕ)
+  | 0, k, m =>
+    if k % 3 = 2 then some (1, k / 3, m)
+    else if k % 3 = 0 then none
+    else some (0, k / 3, m)
+  | a + 1, k, m =>
+    if k % 3 = 2 then some (a + 2, k / 3, m)
+    else if k % 3 = 0 then some (a, k / 3, m + 2)
+    else evalAStruct a (k / 3) (m + 2 * (k / 3) + 3)
+
+theorem evalAStruct_eq_evalA : ∀ a k m, evalAStruct a k m = evalA a k m
+  | 0, k, m => by
+    rw [evalAStruct, evalA]
+    simp
+  | a + 1, k, m => by
+    rw [evalAStruct, evalA]
+    simp only [Nat.add_eq_zero_iff, one_ne_zero, and_false, ↓reduceIte, Nat.add_sub_cancel]
+    split_ifs <;> simp [evalAStruct_eq_evalA a]
+
+/-- Fuel-bounded structurally recursive version of `drainB`. Since `b` strictly decreases at each
+step, `fuel = b` always suffices. -/
+def drainBFuel : ℕ → ℕ → ℕ → ℕ → Option HighLevelState
+  | 0, a, _, d => some (.D a d)
+  | fuel + 1, a, b, d =>
+    match b with
+    | 0 => some (.D a d)
+    | b' + 1 =>
+      match evalAStruct a b' (d + 2 * b' + 5) with
+      | none => none
+      | some (a₁, b₁, d₁) => drainBFuel fuel a₁ b₁ d₁
+
+theorem drainBFuel_eq_drainB : ∀ fuel a b d, b ≤ fuel → drainBFuel fuel a b d = drainB a b d
+  | 0, a, b, d, hle => by
+    have hb0 : b = 0 := by omega
+    subst hb0
+    rw [drainBFuel, drainB]
+    simp
+  | fuel + 1, a, 0, d, _ => by
+    rw [drainBFuel, drainB]
+    simp
+  | fuel + 1, a, b' + 1, d, hle => by
+    rw [drainBFuel, drainB_succ, evalAStruct_eq_evalA]
+    rcases hev : evalA a b' (d + 2 * b' + 5) with _ | ⟨a₁, b₁, d₁⟩
+    · rfl
+    · simp only [Option.bind_some]
+      have hdiv := evalA_b_le_div3 a b' (d + 2 * b' + 5) a₁ b₁ d₁ hev
+      exact drainBFuel_eq_drainB fuel a₁ b₁ d₁ (by omega)
+
+/-- Structurally recursive `drainBEven` for kernel evaluation. -/
+def drainBEvenExec (a b d : ℕ) : Option EvenState :=
+  (drainBFuel b a b d).map fun | .D a' d' => .D (a' / 2) d'
+
+theorem drainBEvenExec_eq (a b d : ℕ) : drainBEvenExec a b d = drainBEven a b d := by
+  unfold drainBEvenExec drainBEven
+  rw [drainBFuel_eq_drainB b a b d (Nat.le_refl b)]
+
+/-- Kernel-reducible twin of `evenNext` (definitionally free of `WellFounded.fix`). -/
+def evenNextExec : EvenState → Option EvenState
+  | .D x d =>
+    if x = 0 ∧ d % 2 = 1 then
+      some (.D ((d - 1) / 2) 14)
+    else if d % 2 = 1 ∧ 2 * x ≥ d + 5 then
+      drainBEvenExec (2 * x - d - 5) (d + 3) 5
+    else if d % 2 = 1 then
+      drainBEvenExec (d + 4 - 2 * x) (2 * x - 1) 3
+    else if 2 * x ≥ d + 2 then
+      drainBEvenExec (2 * x - d - 2) (d + 2) 2
+    else
+      drainBEvenExec (d + 1 - 2 * x) (2 * x + 1) 0
+
+theorem evenNextExec_eq (s : EvenState) : evenNextExec s = evenNext s := by
+  rcases s with ⟨x, d⟩
+  dsimp [evenNextExec, evenNext]
+  split_ifs <;> simp [drainBEvenExec_eq]
+
+/-- Explicit genuine even-sector 2-step halting witness `.D 0 12` (`D(0, 12) → D(12, 7) → Halt`),
+contrasting with the unreachable odd-`a` witnesses in upstream `HardnessEvidence.lean`. -/
+theorem evenNext_halt_two_steps_witness :
+    evenNext (.D 0 12) = some (.D 6 7) ∧ evenNext (.D 6 7) = none := by
+  rw [← evenNextExec_eq (.D 0 12), ← evenNextExec_eq (.D 6 7)]
+  decide
 
 end Holdout623

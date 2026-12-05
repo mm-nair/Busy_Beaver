@@ -2,6 +2,8 @@ import Holdout623.StateInvariant
 import Holdout623.Parity
 import Holdout623.Shield
 import Holdout623.Lyapunov
+import Holdout623.Sibling568
+import Holdout623.Cascade
 
 #print axioms Holdout623.stateInv_reachable
 #print axioms Holdout623.reachable_H_odd
@@ -11,8 +13,20 @@ import Holdout623.Lyapunov
 #print axioms Holdout623.is_valid_even_acceleration
 #print axioms Holdout623.isHalt_iff_even_acceleration
 #print axioms Holdout623.isDoesNotHalt_iff_even_acceleration
+#print axioms Holdout623.evenNext_halt_two_steps_witness
 #print axioms Holdout623.evalA_eq_none_iff
 #print axioms Holdout623.drainB_ne_none_of_shield
 #print axioms Holdout623.highLevelNext_eq_none_corridor
 #print axioms Holdout623.highLevelNext_mass_strict_mono
 #print axioms Holdout623.highLevelNext_acyclic
+#print axioms Holdout623.isCryptid_623
+#print axioms Holdout623.isHalt_568_iff_623
+#print axioms Holdout623.isDoesNotHalt_568_iff_623
+#print axioms Holdout623.is_closed_pattern_set_568
+#print axioms Holdout623.has_collatz_reduction_568
+#print axioms Holdout623.isCryptid_568
+#print axioms Holdout623.is_valid_highLevel_acceleration_568
+#print axioms Holdout623.is_valid_even_acceleration_568
+#print axioms Holdout623.evenNext_mass_strict_mono
+#print axioms Holdout623.garden_of_eden_ten_halting_states
+#print axioms Holdout623.no_halt_below_googol
