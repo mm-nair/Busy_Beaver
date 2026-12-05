@@ -6,7 +6,12 @@ import Holdout623.Sibling568
 import Holdout623.Cascade
 import Holdout623.Transducer
 import Holdout623.RelatedCryptids
+import Holdout623.SingleLayer
+import Holdout623.Underflow
+import Holdout623.Era
+import Holdout623.Valuation
 
+-- Session 1 core theorems (43)
 #print axioms Holdout623.stateInv_reachable
 #print axioms Holdout623.reachable_H_odd
 #print axioms Holdout623.isHalt_target_iff_reaches_odd_A_rem
@@ -50,3 +55,58 @@ import Holdout623.RelatedCryptids
 #print axioms Holdout623.RelatedCryptids.reload_safe_644
 #print axioms Holdout623.RelatedCryptids.isHalt_644_iff_reaches_base4Target
 #print axioms Holdout623.RelatedCryptids.isDoesNotHalt_644_iff_avoids_base4Target
+
+-- Session 2: SingleLayer (11)
+#print axioms Holdout623.drainBSingle_eq_drainB
+#print axioms Holdout623.drainB_d_ge_three_mul
+#print axioms Holdout623.drainB_a_lt_add_b
+#print axioms Holdout623.theta_eq_two_roundsL_sub_deltaA
+#print axioms Holdout623.drainB_eq_of_ge_minA
+#print axioms Holdout623.minA_le_of_parity_pow3
+#print axioms Holdout623.theta_and_roundsL_le_of_pow3
+#print axioms Holdout623.psi_sharp_sandwich
+#print axioms Holdout623.psi_extremal_low
+#print axioms Holdout623.psi_extremal_high
+#print axioms Holdout623.psi_injective_of_parity
+
+-- Session 2: Underflow & Garden-of-Eden (11)
+#print axioms Holdout623.drainB_zero_pow3_sub_one
+#print axioms Holdout623.drainB_harmlessB
+#print axioms Holdout623.drainB_zero_six_mul_recovery
+#print axioms Holdout623.drainB_underflow_a_le
+#print axioms Holdout623.drainBEven_post_underflow_safe
+#print axioms Holdout623.evenNext_no_consecutive_underflows
+#print axioms Holdout623.predecessor_of_halt1_no_underflow
+#print axioms Holdout623.halt1_unique_predecessor_per_cone
+#print axioms Holdout623.isDoesNotHalt_of_invariant_allowing_underflow
+#print axioms Holdout623.unbounded_garden_of_eden_halting_states
+#print axioms Holdout623.infinite_garden_of_eden_halting_sequence
+
+-- Session 2: Era Return Map, Mass-Shear Coordinates & Ternary-Möbius vs Gauss (19)
+#print axioms Holdout623.evenNext_even_cascade_mass_law
+#print axioms Holdout623.evenNext_odd_cascade_mass_law
+#print axioms Holdout623.evenNext_even_turnaround_mass_law
+#print axioms Holdout623.evenNext_odd_turnaround_mass_law
+#print axioms Holdout623.evenNext_cascade_projective_bound
+#print axioms Holdout623.evenNext_turnaround_projective_bound
+#print axioms Holdout623.evenNext_cascade_x_lt
+#print axioms Holdout623.is_valid_era_acceleration
+#print axioms Holdout623.isHalt_iff_era_acceleration
+#print axioms Holdout623.isDoesNotHalt_iff_era_acceleration
+#print axioms Holdout623.cascadeIter_shift_x
+#print axioms Holdout623.eraNext_turnaround_parity_flip
+#print axioms Holdout623.ternaryMobius_maps_unit_interval
+#print axioms Holdout623.ternaryMobius_perron_frobenius_gauss
+#print axioms Holdout623.ternaryMobius_preserves_gauss_ratio
+#print axioms Holdout623.eraBoundary_strict_mono
+#print axioms Holdout623.eraBranch_uniform_expansion
+#print axioms Holdout623.eraCylinder_gaussRatio_excess
+#print axioms Holdout623.eraCylinder_telescoping_limit_gap
+
+-- Session 2: Valuation, Backward Cone Uniqueness & Universal 2D Modular Surjectivity (6)
+#print axioms Holdout623.theta_mod_four_law
+#print axioms Holdout623.predecessor_no_underflow_of_lt_cone
+#print axioms Holdout623.evenNext_unique_predecessor_per_cone_of_lt
+#print axioms Holdout623.psi_surjective_mod
+#print axioms Holdout623.tauCas_surjective_mod
+#print axioms Holdout623.evenNext_surjective_mod2D

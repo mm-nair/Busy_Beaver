@@ -4,15 +4,15 @@
 At upstream `google-deepmind/cryptids` commit `ab67d842db2f8a93efec9419fcdcb9ed19f495df`:
 - `is_closed_pattern_set` / `has_collatz_reduction`: $D_{\mathrm{cfg}}(a,b,c,d)$ ($c \le 1$) is a closed pattern set for Holdout #623 (`1RB0LE_0RC1RC_0RD1LA_1LD0LA_1LF1LC_---0LA`).
 - `is_valid_acceleration` / `is_valid_highLevel_acceleration`: `next` on `State` (`start = .D0 0 0 4`) and `highLevelNext` on `HighLevelState` (`highLevelStart = .D 0 7`, reached at raw TM step 66) are sound and complete Collatz-like accelerations (`IsHalt target ↔ CollatzHalts highLevelNext highLevelStart`, `IsDoesNotHalt target ↔ ¬ CollatzHalts highLevelNext highLevelStart`).
-- `BusyBeaver/BB6/HardnessEvidence.lean`: Proves only `halting_state_witness` (`.D 1 0`) and `halting_residue_class` (odd $a < d + 3$ halts in 1 step). Upstream **did not** formally prove the even-$a$ parity shield, conditional 3-adic shields, Lyapunov acyclicity, `#568` bisimulation/acceleration, or exact exponential target sets on `#746` / `#644`.
+- `BusyBeaver/BB6/HardnessEvidence.lean`: Proves only `halting_state_witness` (`.D 1 0`) and `halting_residue_class` (odd $a < d + 3$ halts in 1 step). Upstream **did not** formally prove the even-$a$ parity shield, conditional 3-adic shields, Lyapunov acyclicity, `#568` bisimulation/acceleration, single-layer transducer reduction, harmless-underflow recovery, era-return acceleration, or exact exponential target sets on `#746` / `#644`.
 
 ---
 
-## Original Contributions of This Research Session
+## Original Contributions Across Research Sessions 1 & 2
 
-All theorems marked `[LEAN-LEMMA]` or `[LEAN-MACHINE-THEOREM]` below are compiled and kernel-checked in Lean 4 (`v4.35.0-rc4`) inside `formal/Holdout623/` with **zero `sorry`**, **zero `native_decide`**, **zero custom axioms**, and audited via both `#print axioms` (`⊆ {propext, Classical.choice, Quot.sound}`) and `leanchecker`.
+All theorems marked `[LEAN-LEMMA]` or `[LEAN-MACHINE-THEOREM]` below (90 `#print axioms`-audited theorems across 12 modules) are compiled and kernel-checked in Lean 4 (`v4.35.0-rc4`) inside `formal/Holdout623/` with **zero `sorry`**, **zero `native_decide`**, **zero custom axioms**, and audited via both `#print axioms` (`⊆ {propext, Classical.choice, Quot.sound}`) and `leanchecker`.
 
-### 1. Universal Parity Shields & Canonical 5-Branch Reduction (`THM-STATE-INV`, `THM-PARITY-A`, `THM-EVEN-REDUCTION`) — `[LEAN-MACHINE-THEOREM]`
+### 1. Universal Parity Shields & Canonical 5-Branch Reduction (`StateInvariant.lean`, `Parity.lean`) — `[LEAN-MACHINE-THEOREM]`
 - **`stateInv_reachable`, `reachable_H_odd` (`StateInvariant.lean`)**:
   Across the full 6-family `State` space (`D0`, `D1`, `H`, `B`, `A_pos`, `A_zero`), every state reachable from `start = .D0 0 0 4` satisfies a synchronized coupled parity invariant. In particular, every reachable `H a b m` has **odd $a$**, eliminating all `H 0 b m` and `B 1 1 0 d` halting routes.
 - **`isHalt_target_iff_reaches_odd_A_rem`, `isDoesNotHalt_target_iff_forall_odd_A_rem` (`StateInvariant.lean`)**:
@@ -20,7 +20,7 @@ All theorems marked `[LEAN-LEMMA]` or `[LEAN-MACHINE-THEOREM]` below are compile
 - **`highLevel_reachable_a_even`, `is_valid_even_acceleration`, `isDoesNotHalt_iff_even_acceleration` (`Parity.lean`)**:
   Every state `.D a d` reachable from `highLevelStart = .D 0 7` satisfies `a % 2 = 0`, completely eliminating Halt Type I (`B5`). Quotienting onto `EvenState.D x d` (representing `.D (2*x) d`, start `evenStart = .D 0 7`) collapses upstream's 8-branch `highLevelNext` into a canonical 5-branch map `evenNext` (`evenNext_eq_exec`) with a single halting mechanism (`evalA` hitting $a = 0, r = 0$).
 
-### 2. Exact 3-adic Halting Criterion & Sharp Exponential Shield (`THM-EVALA-HALT-IFF`, `THM-DRAINB-SHIELD`, `THM-HALT1-CORRIDOR`) — `[LEAN-LEMMA]`
+### 2. Exact 3-adic Halting Criterion & Sharp Exponential Shield (`Shield.lean`) — `[LEAN-LEMMA]`
 - **`evalA_eq_none_iff` (`Shield.lean`, constructive: `{propext, Quot.sound}`)**:
   $$\mathrm{evalA}(a, k, m) = \mathrm{none} \iff \exists q \in \mathbb{N},\ 2k + 1 = 3^a (6q + 1).$$
 - **`drainB_ne_none_of_shield` (`Shield.lean`)**:
@@ -29,16 +29,11 @@ All theorems marked `[LEAN-LEMMA]` or `[LEAN-MACHINE-THEOREM]` below are compile
   For even $a = 2x$, `highLevelNext (.D a d) = none` forces $a \ge 4$ and confines $(a, d)$ to the narrow logarithmic diagonal strip:
   $$-4 - \log_3\!\left(\frac{2a+1}{7}\right) \le a - d \le 5 + \log_3\!\left(\frac{2d+5}{7}\right).$$
 
-### 3. Skew-Linear Transducer Decomposition (`THM-D-COVARIANCE`, `THM-SKEW-LINEAR-DECOMPOSITION`) — `[LEAN-LEMMA]`
+### 3. Skew-Linear Transducer Decomposition (`Transducer.lean`) — `[LEAN-LEMMA]`
 - **`evalA_m_add`, `drainB_d_add`, `drainB_eq_none_iff_zero` (`Transducer.lean`)**:
   Universal affine covariance in $d$ across all $(a, b, d_1, d_2) \in \mathbb{N}^4$ (including halting and underflow regimes): `drainB a b (d₁ + d₂)` shifts the output `d'` of `drainB a b d₁` by `+ d₂`, and `drainB a b d = none ↔ drainB a b 0 = none`.
-- **`evalA_shift_a`, `drainB_shift_a` (`Transducer.lean`)**:
-  Whenever $a \equiv b \pmod 2$ and $2b \le 3^{a + 1}$, `drainB a b d` experiences **zero underflows** (`U = 0`), produces exact mass conservation $2a' + d' = 2a + 3b + d + 2L(b)$ with $a'$ even and $d' \equiv b + d \pmod 2$, and satisfies for **every** $s \in \mathbb{N}$:
-  $$\mathrm{drainB}(a + s,\ b,\ d) = \mathrm{some}(\mathrm{.D}\ (a' + s)\ d').$$
-- **`evenNext_cascade_even_shift`, `evenNext_cascade_odd_shift`, `evenNext_turnaround_even_shift`, `evenNext_turnaround_odd_shift` (`Transducer.lean`)**:
-  Proves that outside the logarithmic strip $2b > 3^{a+1}$:
-  1. During **cascade steps**, $d \mapsto d'$ evolves as an **autonomous 1-variable recurrence** independent of $x$ and preserves $d \bmod 2$.
-  2. During **turnaround steps**, $d'$ depends only on $(x, d \bmod 2)$ and **flips** $d \bmod 2$.
+- **`evalA_shift_a`, `drainB_shift_a`, `evenNext_cascade_*_shift`, `evenNext_turnaround_*_shift` (`Transducer.lean`)**:
+  Whenever $a \equiv b \pmod 2$ and $2b \le 3^{a + 1}$, `drainB a b d` experiences **zero underflows** (`U = 0`) and satisfies $\mathrm{drainB}(a + s, b, d) = \mathrm{some}(\mathrm{.D}\ (a' + s)\ d')$ for every $s \in \mathbb{N}$. Outside $2b > 3^{a+1}$, cascade steps evolve $d \mapsto d'$ autonomously preserving $d \bmod 2$, while turnaround steps determine $d'$ from $(x, d \bmod 2)$ and flip $d \bmod 2$.
 
 ### 4. Mass Conservation, Strict Lyapunov Acyclicity, Finite Ancestor Trees & Googol Horizon (`Lyapunov.lean`, `Cascade.lean`) — `[LEAN-LEMMA]` / `[LEAN-MACHINE-THEOREM]`
 - **`highLevelNext_mass_strict_mono`, `evenNext_mass_strict_mono`, `highLevelNext_acyclic` (`Lyapunov.lean`, `Cascade.lean`)**:
@@ -46,29 +41,66 @@ All theorems marked `[LEAN-LEMMA]` or `[LEAN-MACHINE-THEOREM]` below are compile
 - **`evenNext_reachesIn_mass_bound` (`Cascade.lean`)**:
   Every $n$-step trajectory `s₀ →^n s₁` satisfies `evenMass s₀ + 5 * n ≤ evenMass s₁`; hence **every** configuration `s₁ : EvenState` has a strictly finite backward ancestor forest in $\mathbb{N}^2$ of depth $\le \lfloor \mathrm{evenMass}(s_1) / 5 \rfloor$.
 - **`garden_of_eden_ten_halting_states` (`Cascade.lean`)**:
-  Certifies 10 explicit 1-step halting states in `EvenState` (`D(2,2)`, `D(3,1)`, `D(5,10)`, `D(6,7)`, `D(6,9)`, `D(7,12)`, `D(8,14)`, `D(9,13)`, `D(12,19)`, `D(14,28)`) that have **zero predecessors** anywhere in $\mathbb{N}^2$.
+  Certifies 10 explicit 1-step halting states in `EvenState` (`D(2,2)`, `D(3,1)`, `D(5,8)`, `D(7,11)`, `D(8,11)`, `D(9,13)`, `D(11,20)`, `D(12,19)`, `D(15,30)`, `D(16,29)`) that have **zero predecessors** anywhere in $\mathbb{N}^2$.
 - **`exact_backward_basin_le_100` (`Cascade.lean`)**:
   Exact global `iff` theorem over all of $\mathbb{N}^2$: a state `s : EvenState` reaches a halting configuration `sh` with `evenMass sh ≤ 100` **if and only if** `s ∈ backwardBasinLe100` (41 states total out of $\mathbb{N}^2$: 24 immediate halting states and 17 strict ancestors, terminating completely at backward depth `4`).
 - **`no_halt_below_googol`, `isCryptid_623` (`Cascade.lean`)**:
-  Formal `IsCryptid target` certificate (`ps.length = 2 ≤ 16`) and kernel-verified certificate (via pure `decide` on `stepEvenExec`) proving that `evenStart = .D 0 7` executes $\ge 1,100$ accelerated steps without halting, reaches mass $4x + d \ge 10^{100}$ (one googol), and never reaches any halting configuration of mass $< 10^{100}$ over all infinite time.
+  Formal `IsCryptid target` certificate (`ps.length = 2 ≤ 16`) and kernel-verified certificate proving that `evenStart = .D 0 7` executes $\ge 1,100$ accelerated steps without halting, reaches mass $4x + d \ge 10^{100}$ (one googol), and never reaches any halting configuration of mass $< 10^{100}$ over all infinite time.
 
 ### 5. Complete Guarded Two-DFA Bisimulation & Acceleration of Sibling Holdout #568 (`Sibling568.lean`) — `[LEAN-MACHINE-THEOREM]`
-- **`isHalt_568_iff_623`, `isDoesNotHalt_568_iff_623` (`Sibling568.lean`)**:
-  Formalizes a compact **22-state guarded two-DFA** $(14 \text{ left states} \times 8 \text{ right states})$ invariant proving directly in Lean 4 that every configuration reachable from `init []` on `#623` has symbol `0` immediately to the left whenever head `F` scans `1`, whence `#623` (`F1 = 0LA`) and `#568` (`1RB0LE_0RC1RC_0RD1LA_1LD0LA_1LF1LC_---1LC`, excluded upstream while proof work continued) synchronize in 3 vs 5 steps to the identical configuration `1 0 [r]_C` and are halting-equivalent on the blank tape.
-- **`is_closed_pattern_set_568`, `has_collatz_reduction_568`, `isCryptid_568`, `is_valid_highLevel_acceleration_568`, `is_valid_even_acceleration_568` (`Sibling568.lean`)**:
-  Establishes full `IsClosedPatternSet`, `IsCryptid`, and `IsValidAcceleration` directly for `#568`, joining `#623`'s exact trajectory at `.D 6 14` (`evenD3_14 = .D 3 14`).
+- **`isHalt_568_iff_623`, `isDoesNotHalt_568_iff_623`, `is_closed_pattern_set_568`, `isCryptid_568`, `is_valid_even_acceleration_568` (`Sibling568.lean`)**:
+  Formalizes a compact **22-state guarded two-DFA** $(14 \times 8)$ invariant proving directly in Lean 4 that Holdout #568 (`1RB0LE_0RC1RC_0RD1LA_1LD0LA_1LF1LC_---1LC`) is halting-equivalent to `#623` on the blank tape and shares the identical `evenNext` trajectory starting at `evenD3_14 = .D 3 14`.
 
 ### 6. Cross-Cryptid Cascade Generalizations on Holdouts #746 and #644 (`RelatedCryptids.lean`) — `[LEAN-MACHINE-THEOREM]`
-- **Holdout #746 (`1RB0LF_1LC1RA_0RE0RD_---1LE_1LF1RC_1LC1LA`)**:
-  - `isCryptid_746`, `even_b_step_746`, `expTarget746_halts`, `isHalt_746_iff_reaches_expTarget`, `isDoesNotHalt_746_iff_avoids_expTarget`:
-    Proves the even-`b` parity shield and establishes that `#746` halts from the blank tape **if and only if** `highLevelNext` reaches `.C (4 * 2^n - n - 4) 0` for some $n \in \mathbb{N}$ ($\{0, 3, 10, 25, 56, \dots\}$), **correcting** the informal `- 6` constant in upstream `Hardness.lean` (line 407) to `- 4`.
-- **Holdout #644 (`1RB1LE_1RC1RA_0LD1RB_1LE1LD_1RF0LA_---0RE`)**:
-  - `isCryptid_644`, `odd_d_step_644`, `reload_safe_644`, `portal_eq_halt_iff_base4_644`, `isHalt_644_iff_reaches_base4Target`, `isDoesNotHalt_644_iff_avoids_base4Target`:
-    Proves the odd-`d` parity shield, proves that secondary `rem = 1` reloads `.E 0 (16 * 2^k - 12)` ($k \ge 1$) **never** halt or re-reload (`reload_safe_644`), and proves a `mod 4` congruence obstruction eliminating all odd cascade depths $k$, **strengthening** upstream `Hardness.lean`'s $2^{k+3}$ condition to the pure **base-4** portal sequence:
-    $$b = 4 \cdot 4^{r+1} - r - 6 \in \{10, 57, 248, 1015, 4086, \dots\}, \qquad d = 2b + 1.$$
+- **Holdout #746**: `isCryptid_746`, `even_b_step_746`, `isHalt_746_iff_reaches_expTarget`, `isDoesNotHalt_746_iff_avoids_expTarget` — proves `#746` halts iff `highLevelNext` reaches `.C (4 * 2^n - n - 4) 0`, **correcting** upstream `Hardness.lean`'s `- 6` constant to `- 4`.
+- **Holdout #644**: `isCryptid_644`, `odd_d_step_644`, `reload_safe_644`, `isHalt_644_iff_reaches_base4Target`, `isDoesNotHalt_644_iff_avoids_base4Target` — proves secondary `rem = 1` reloads never halt and refines upstream's $2^{k+3}$ condition to the pure **base-4** portal sequence $b = 4 \cdot 4^{r+1} - r - 6$, $d = 2b + 1$.
 
-### 7. Exact 18,000-Step Compressed Simulation, Zero-Underflow Observation & Gauss Continued-Fraction Law — `[OBSERVATION]` / `[INFORMAL-PROOF]`
+### 7. Global Single-Layer `{-1, +1, +3}`-Ternary Reduction, Sharp Digit-Sum Sandwich & Sector Injectivity (`SingleLayer.lean`) — `[LEAN-LEMMA]`
+- **`drainBSingle_eq_drainB` (`SingleLayer.lean`)**:
+  Eliminates the inner `evalA` loop **globally** across all $(a, b, d) \in \mathbb{N}^3$ (including halting and underflow regimes), collapsing `drainB` to a single-layer 3-branch recurrence in the canonical `{-1, +1, +3}`-ternary system (`3j + 1`, `3j + 2 = 3(j+1) - 1`, `3j + 3`).
+- **`drainB_d_ge_three_mul`, `drainB_a_lt_add_b` (`SingleLayer.lean`)**:
+  Universal bounds holding across **all** regimes (including arbitrary harmless underflows): whenever `drainB a b d = some (.D a' d')`, $d + 3b \le d'$ and (for $b \ge 1$) $a' < a + b$.
+- **`drainB_eq_of_ge_minA`, `minA_le_of_parity_pow3`, `theta_eq_two_roundsL_sub_deltaA` (`SingleLayer.lean`)**:
+  Defines the exact minimum non-underflowing reserve `minA b` and canonical 1-variable functions `theta`, `psi`, `deltaA`, `roundsL` satisfying $\theta(b) = 2\,\mathrm{roundsL}(b) - 2\,\mathrm{deltaA}(b)$ and `drainB a b d = some (.D ((a : ℤ) + deltaA b).toNat (psi b + d))` whenever $a \ge \mathrm{minA}(b)$ (which holds whenever $a \equiv b \pmod 2$ and $2b \le 3^{a+1}$).
+- **`theta_and_roundsL_le_of_pow3`, `psi_sharp_sandwich`, `psi_extremal_low`, `psi_extremal_high` (`SingleLayer.lean`)**:
+  Whenever $2b \le 3^m$, $\mathrm{roundsL}(b) \le m$ and
+  $$3b \le \psi(b) \le 3b + 4m,$$
+  with **both** bounds attained with exact equality infinitely often: $\psi\!\left(\frac{3^{m+1}-3}{2}\right) = 3 \cdot \frac{3^{m+1}-3}{2}$ ($\theta = 0$) and $\psi\!\left(\frac{3^m - 1}{2}\right) = 3 \cdot \frac{3^m - 1}{2} + 4m$ ($\theta = 4m$).
+- **`psi_step_two_ge`, `psi_injective_of_parity` (`SingleLayer.lean`)**:
+  $\psi(b) + 2 \le \psi(b + 2)$ for all $b \in \mathbb{N}$; hence $\psi$ is strictly increasing and injective on each parity sector ($b_1 \equiv b_2 \pmod 2$).
+
+### 8. Harmless-Underflow Survival, Post-Underflow Self-Healing & Infinite Mod-54 Garden-of-Eden Sequence (`Underflow.lean`) — `[LEAN-LEMMA]` / `[LEAN-MACHINE-THEOREM]`
+- **`drainB_zero_pow3_sub_one`, `drainB_harmlessB`, `drainB_zero_six_mul_recovery` (`Underflow.lean`)**:
+  Proves that zero-underflow (`CONJ-008`) is **not necessary** for survival: constructs the explicit two-parameter parity-matched family `harmlessB a m` ($a \equiv \mathrm{harmlessB}(a, m) \pmod 2$, $2\,\mathrm{harmlessB}(a, m) \ge 8 \cdot 3^a + 1$ and $\ge 3^m$, arbitrarily far beyond the $2b \le 7 \cdot 3^a$ shield) experiencing genuine underflow ($a < \mathrm{minA}(b)$) while never halting, alongside exact `a = 0` recovery on $b = 6q$ (`drainB 0 (6*q) d = drainB 1 (2*q - 1) (d + 12*q + 3)`).
+- **`drainB_underflow_a_le`, `drainBEven_post_underflow_safe`, `evenNext_no_consecutive_underflows` (`Underflow.lean`)**:
+  **Post-underflow self-healing reset**: whenever any parity-matched transition experiences a harmless underflow ($\alpha_0 < \mathrm{minA}(\beta_0)$) and survives to `s₁ = .D x₁ d₁`, its output is crushed into the deep turnaround zone $6x_1 + 6 \le d_1$, guaranteeing `NoUnderflowAt s₁` (zero underflows on the next step) and `evenNext s₁ ≠ none` (**two consecutive underflowing steps can never occur**).
+- **`isDoesNotHalt_of_invariant_allowing_underflow` (`Underflow.lean`)**:
+  Machine-level proof criterion establishing `IsDoesNotHalt target` from any forward-closed predicate $I$ permitting arbitrary harmless underflows (`SafeStepAllowingUnderflow`).
+- **`predecessor_of_halt1_no_underflow`, `halt1_unique_predecessor_per_cone`, `unbounded_garden_of_eden_halting_states`, `infinite_garden_of_eden_halting_sequence` (`Underflow.lean`)**:
+  Proves that no underflowing step can ever land in $\mathcal{H}_1$ (`6x_1 + 6 \le d_1` vs halting corridor), each halting state has $\le 1$ Cascade and $\le 1$ Turnaround predecessor, and by **Archimedean density separation modulo 54** (19 explicit 1-step halting families `halt54ByIdx` per period of 54 vs at most 18 values of $\psi(b)$ via $\psi(b) \ge 3b$), constructs a strictly increasing infinite sequence $g : \mathbb{N} \to \mathrm{EvenState}$ of global **Garden-of-Eden 1-step halting states** with zero predecessors anywhere in $\mathbb{N}^2$.
+
+### 9. Exact Fuel-Free Era-Return Map, Mass-Shear Coordinates & Ternary-Möbius vs Gauss Dynamics (`Era.lean`) — `[LEAN-LEMMA]` / `[LEAN-MACHINE-THEOREM]`
+- **`evenNext_even_cascade_mass_law`, `evenNext_odd_cascade_mass_law`, `evenNext_even_turnaround_mass_law`, `evenNext_odd_turnaround_mass_law`, `evenNext_cascade_projective_bound`, `evenNext_turnaround_projective_bound` (`Era.lean`)**:
+  In mass-shear coordinates $(M, d) = (4x + d, d)$, proves the exact zero-underflow laws:
+  - Cascade: $M' = M + 2\,\mathrm{roundsL}(b) + c_M$, $d' = 3d + \theta(b) + c_d$, so $|d' - 3d| \le 4m + 14$ whenever $2(d+3) \le 3^m$ (projectively $w' = 3w + O(\frac{\log M}{M})$ on $w = d/M < 1/3$).
+  - Turnaround: $4M' = M + 3d + 8\,\mathrm{roundsL}(b) + C_M$, $4d' = 3(M - d) + 4\theta(b) + C_d$, so $|(M + 3d)d' - 3(M - d)M'| \le (16m + 24)M'$ (projectively $w' = \frac{3(1-w)}{1+3w} + O(\frac{\log M}{M})$ on $w \in [1/3, 1)$).
+- **`evenNext_cascade_x_lt`, `cascadeRun`, `eraNext`, `is_valid_era_acceleration`, `isHalt_iff_era_acceleration`, `isDoesNotHalt_iff_era_acceleration` (`Era.lean`)**:
+  Proves $x' < x$ across **every** non-halting cascade step (even under harmless underflow, via `drainB_a_lt_add_b`), defines the fuel-free multi-step cascade macro-step `cascadeRun` and turnaround-to-turnaround Era-Return map `eraNext`, and proves `IsValidAcceleration target evenStart evenEncode eraNext`.
+- **`cascadeIter_shift_x`, `eraNext_turnaround_parity_flip` (`Era.lean`)**:
+  Proves multi-step cascade $x$-shift covariance across $r$ cascade steps and proves that every zero-underflow era starting at a turnaround state `.D x d` (past $x = 0, d$ odd) **strictly flips turnaround parity**: $d' \bmod 2 = 1 - (d \bmod 2)$.
+- **`ternaryMobius_maps_unit_interval`, `ternaryMobius_perron_frobenius_gauss`, `ternaryMobius_preserves_gauss_ratio`, `eraBoundary_strict_mono`, `eraBranch_uniform_expansion`, `eraCylinder_gaussRatio_excess`, `eraCylinder_telescoping_limit_gap` (`Era.lean`)**:
+  Resolves the exact relationship to Gauss continued-fraction dynamics:
+  1. The projective limit `ternaryMobius` ($w \mapsto 3w$ vs $\frac{3(1-w)}{1+3w}$) satisfies the exact **Perron–Frobenius identity** preserving the Gauss density $\rho(w) = \frac{1}{1+w}$ and interval ratios $\frac{1+b}{1+a}$.
+  2. However, the $r$-cascade turnaround partition $y_r = \frac{3^{r+1}-1}{3(3^r+1)} \uparrow 1$ (`eraBranch r y = 3^r \cdot \frac{3(1-y)}{1+3y}`) has **exponentially decaying** cylinder Gauss ratios $1 + \frac{4 \cdot 3^r}{(3^{r+1}+1)^2}$ (`eraCylinder_gaussRatio_excess`), telescoping to $\frac{3}{2} - \mathrm{gaussRatio}(y_0, y_N) = \frac{3}{3^{N+1} + 3}$ (`eraCylinder_telescoping_limit_gap`), proving that `eraNext` is a **ternary-Möbius contraction** ($\Theta(3^{-r})$ tail) rather than Euclidean continued fractions ($\Theta(r^{-2})$ tail).
+
+### 10. 2-Adic Sublattice Law, Global Cone Predecessor Uniqueness & Universal 2D Modular Surjectivity (`Valuation.lean`) — `[LEAN-LEMMA]`
+- **`theta_mod_four_law` (`Valuation.lean`)**:
+  Proves $(\theta(b) + 2b + 2\,\mathrm{roundsL}(b)) \bmod 4 = 0$ for all $b \in \mathbb{N}$. Combined with $\theta(b) = 2\,\mathrm{roundsL}(b) - 2\,\mathrm{deltaA}(b)$ and $\mathrm{deltaA}(b) \equiv b \pmod 2$, this cuts out an exact index-8 2-adic sublattice on $(\theta(b), \mathrm{roundsL}(b), \mathrm{deltaA}(b))$.
+- **`predecessor_no_underflow_of_lt_cone`, `evenNext_unique_predecessor_per_cone_of_lt` (`Valuation.lean`)**:
+  Generalizes backward predecessor uniqueness from 1-step halting states to **all** states `.D x' d'` (halting or non-halting) outside the deep turnaround cone ($d' < 6x' + 6$, $d' \ne 14$): every predecessor has zero underflows (`NoUnderflowAt`), and `.D x' d'` has at most 1 Cascade predecessor and at most 1 Turnaround predecessor globally across all of `EvenState` (global in-degree $\le 2$).
+- **`psi_surjective_mod`, `tauCas_surjective_mod`, `evenNext_surjective_mod2D` (`Valuation.lean`)**:
+  Proves via `{1, 3}`-ternary word perturbations and prime-to-3 Euler/pigeonhole periodicity that zero-underflow cascade transitions surject onto **every** $(r_1 \bmod M_1,\ r_2 \bmod M_2)$ congruence class for all $M_1, M_2 \ge 1$, formally proving the modular/profinite obstruction (`FAIL-006`).
+
+### 11. 18,000-Step Exact Compressed Trajectory (`[OBSERVATION]`)
 - **`OBS-ZERO-UNDERFLOW-18000` (`experiments/gauss_diophantine_probe.py`)**:
-  Using an $O(1)$-per-bit-run compressed 3-adic evaluator (`evalA_fast`, cross-checked 100% against recursive `evalA`), we computed $18,000$ exact `evenNext` transitions from `evenStart = .D 0 7` in $81.3\text{s}$, reaching $5,521$-bit configurations ($4x + d \approx 10^{1661}$, $> 10^{1589}\times$ beyond upstream's $1.5 \times 10^{72}$ horizon). Across **all $18,000$ steps**, **zero underflows ($U = 0$)** occur ($\alpha_t \ge 75$ for all $10 \le t \le 18000$).
-- **`OBS-GAUSS-DENSITY` (`[INFORMAL-PROOF]` of asymptotic renormalization, `[OBSERVATION]` of ergodic fit)**:
-  Projecting an era of $r = \lfloor \frac{x}{d} \rfloor$ cascade steps plus 1 turnaround onto $u = \frac{2x}{d} \in (0, 1)$ at turnarounds yields up to $O(\frac{\log M}{M})$ the **Gauss continued-fraction map** $u \mapsto \{1 / u\}$ with invariant measure $\rho(u) = \frac{1}{(1+u)\ln 2}$ (matching empirical decile frequencies over $18,000$ steps within $\pm 0.0032$) and analytic Lyapunov growth $\lambda = \approx 0.306425$ bits/step (empirical: `0.306722`).
+  Over $18,000$ exact `evenNext` transitions from `evenStart = .D 0 7` (reaching $5,521$-bit integers, $4x + d \approx 10^{1661}$), **zero underflows ($U = 0$)** occur ($\alpha_t \ge 75$ for all $10 \le t \le 18000$), turnaround $d$-parity alternates $0, 1, 0, 1, \dots$ universally, and empirical deciles of $w_t = d_t / (4x_t + d_t)$ match the ternary-Möbius invariant Gauss measure $\frac{dw}{(1+w)\ln 2}$ within $\pm 0.0032$ (motivating `CONJ-008` and `CONJ-010`).

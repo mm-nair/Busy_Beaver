@@ -6,27 +6,27 @@
 - **Lean Toolchain**: `leanprover/lean4:v4.35.0-rc4` (`commit c29b6dda4f7c20e3eeaa717c4e565663c5cfa364`, exact match with `upstream/cryptids/lean-toolchain`).
 - **Upstream Commit**: `https://github.com/google-deepmind/cryptids` at `ab67d842db2f8a93efec9419fcdcb9ed19f495df` (`git -C upstream/cryptids status --porcelain` empty, 100% unmodified).
 - **Automated Verification Suite**:
-  - Command: `./scripts/verify_all.sh --clean` (and `./scripts/verify_all.sh --clean --fresh-checker` for full transitive Mathlib + Cryptids + Holdout623 `.olean` replay).
-  - Exit status: `0` (`3282/3282` jobs built from clean `formal/.lake/build`, 0 errors, 0 warnings, 0 forbidden tokens `sorry`/`admit`/`sorryAx`/`axiom`/`native_decide`/`unsafe`, 43 `#print axioms` checks passing, `leanchecker` replay passing on all 9 modules, `leanchecker --fresh Holdout623` passing with exit code `0`).
+  - Commands: `./scripts/verify_all.sh --clean` (clean Lake rebuild + 90-theorem `#print axioms` audit + module-level `leanchecker` + Python cross-checks) and `./scripts/verify_all.sh --fresh-checker` (full transitive Mathlib + Cryptids + Holdout623 `.olean` replay, verified with exit code `0`).
+  - Audited targets: **13 Lean targets** (`12` library modules in `formal/Holdout623/` + root `formal/Holdout623.lean`), **90 `#print axioms` checks**, zero `sorry`/`admit`/`sorryAx`/`axiom`/`native_decide`/`unsafe`, `leanchecker` replay on all 13 modules + `leanchecker --fresh Holdout623`, and independent Python cross-check suites (`transducer_decomposition_probe.py` and `era_and_underflow_probe.py`).
 
 ---
 
 ## 2. Independent Simulator Cross-Checks (`experiments/`)
 1. **`experiments/sim_623.py`**:
-   - Cross-checked recursive `evalA_spec` vs closed-form 3-adic `evalA_fast` across $9,000$ inputs $(a, k, m) \in [0,14] \times [0,599] \times \{7\}$: **100% exact match**.
-   - Cross-checked raw Turing machine simulator on `1RB0LE_0RC1RC_0RD1LA_1LD0LA_1LF1LC_---0LA` over $400,000+$ raw steps from blank tape against `highLevelNext`:
-     - Raw step `66` reaches `D(0, 7)` (`highLevelStart`).
-     - Raw step `353` visits intermediate `D(10, 0)` inside `B1` en route to `D(6, 14)` at raw step `639`, followed by `D(6, 31)` at step `1954`, `D(26, 26)` at step `5841`, `D(2, 83)` at step `12472`, `D(84, 10)` at step `32989`, `D(74, 38)` at step `36707`, `D(30, 138)` at step `52895`, `D(108, 101)` at step `111720`, and `D(2, 321)` at step `203970` — matching `highLevelNext` 100% identically.
+   - Cross-checked recursive `evalA_spec` vs closed-form 3-adic `evalA_fast` across $9,000$ inputs: **100% exact match**.
+   - Cross-checked raw Turing machine execution over $400,000+$ raw steps from blank tape against `highLevelNext`: **100% exact match**.
 2. **`experiments/transducer_decomposition_probe.py`**:
    - Cross-checked exact conservation `2a' + d' = 2α + 3β + δ + 2L - U` across $10,000$ `(a, b, d)` triples, halting fiber cardinalities `|H(β)| ∈ {0..5}` across $\beta < 30,000$, and verified $U = 0$ on steps $1..8000$.
 3. **`experiments/gauss_diophantine_probe.py`**:
    - Cross-checked $O(1)$-per-bit-run `evalA_fast` against `evalA_slow` across $10,000$ inputs (100% exact match) and executed $18,000$ exact `evenNext` steps (`5,521` bits $\approx 10^{1661}$, exit code `0`).
+4. **`experiments/era_and_underflow_probe.py`** *(Session 2)*:
+   - Cross-checked `drainBSingle == drainB`, sharp `psi` bounds + extremal families, `(theta + 2b + 2*roundsL) % 4 == 0`, two-parameter `harmlessB` survival beyond `2b < 7 * 3^a`, 97 post-underflow resets into `6x₁ + 6 ≤ d₁` with zero consecutive underflows, mod-54 Garden-of-Eden windows, universal turnaround `d % 2` alternation across 243 eras (`400` steps from `evenStart = .D 0 7`), exact ternary-Möbius Gauss cylinder excess `4 * 3^r / (3^(r+1) + 1)^2` and telescoping gap `3 / (3^(N+1) + 3)`, and 2D modular surjectivity + backward halting-tree contraction.
 
 ---
 
 ## 3. Lean 4 Theorem & Transitive Axiom Audit Table (`formal/Holdout623.lean`)
 
-Every exported theorem in `formal/Holdout623/` uses **only** a subset of Lean 4's three standard foundational axioms `{propext, Classical.choice, Quot.sound}` (`Classical.choice` enters via Mathlib's `omega` / `Turing` infrastructure where used; 6 theorems are purely constructive `{propext, Quot.sound}`).
+Every exported theorem in `formal/Holdout623/` (90 audited theorems) uses **only** a subset of Lean 4's three standard foundational axioms `{propext, Classical.choice, Quot.sound}` (`7` theorems use purely constructive `{propext, Quot.sound}`).
 
 | # | Lean Theorem Name | Module | `#print axioms` Closure |
 |---|---|---|---|
@@ -73,6 +73,53 @@ Every exported theorem in `formal/Holdout623/` uses **only** a subset of Lean 4'
 | 41 | `Holdout623.RelatedCryptids.reload_safe_644` | `RelatedCryptids.lean` | `propext`, `Classical.choice`, `Quot.sound` |
 | 42 | `Holdout623.RelatedCryptids.isHalt_644_iff_reaches_base4Target` | `RelatedCryptids.lean` | `propext`, `Classical.choice`, `Quot.sound` |
 | 43 | `Holdout623.RelatedCryptids.isDoesNotHalt_644_iff_avoids_base4Target` | `RelatedCryptids.lean` | `propext`, `Classical.choice`, `Quot.sound` |
+| 44 | `Holdout623.drainBSingle_eq_drainB` | `SingleLayer.lean` | `propext`, `Classical.choice`, `Quot.sound` |
+| 45 | `Holdout623.drainB_d_ge_three_mul` | `SingleLayer.lean` | `propext`, `Classical.choice`, `Quot.sound` |
+| 46 | `Holdout623.drainB_a_lt_add_b` | `SingleLayer.lean` | `propext`, `Classical.choice`, `Quot.sound` |
+| 47 | `Holdout623.theta_eq_two_roundsL_sub_deltaA` | `SingleLayer.lean` | `propext`, `Classical.choice`, `Quot.sound` |
+| 48 | `Holdout623.drainB_eq_of_ge_minA` | `SingleLayer.lean` | `propext`, `Classical.choice`, `Quot.sound` |
+| 49 | `Holdout623.minA_le_of_parity_pow3` | `SingleLayer.lean` | `propext`, `Classical.choice`, `Quot.sound` |
+| 50 | `Holdout623.theta_and_roundsL_le_of_pow3` | `SingleLayer.lean` | `propext`, `Classical.choice`, `Quot.sound` |
+| 51 | `Holdout623.psi_sharp_sandwich` | `SingleLayer.lean` | `propext`, `Classical.choice`, `Quot.sound` |
+| 52 | `Holdout623.psi_extremal_low` | `SingleLayer.lean` | `propext`, `Classical.choice`, `Quot.sound` |
+| 53 | `Holdout623.psi_extremal_high` | `SingleLayer.lean` | `propext`, `Classical.choice`, `Quot.sound` |
+| 54 | `Holdout623.psi_injective_of_parity` | `SingleLayer.lean` | `propext`, `Classical.choice`, `Quot.sound` |
+| 55 | `Holdout623.drainB_zero_pow3_sub_one` | `Underflow.lean` | `propext`, `Classical.choice`, `Quot.sound` |
+| 56 | `Holdout623.drainB_harmlessB` | `Underflow.lean` | `propext`, `Classical.choice`, `Quot.sound` |
+| 57 | `Holdout623.drainB_zero_six_mul_recovery` | `Underflow.lean` | `propext`, `Quot.sound` |
+| 58 | `Holdout623.drainB_underflow_a_le` | `Underflow.lean` | `propext`, `Classical.choice`, `Quot.sound` |
+| 59 | `Holdout623.drainBEven_post_underflow_safe` | `Underflow.lean` | `propext`, `Classical.choice`, `Quot.sound` |
+| 60 | `Holdout623.evenNext_no_consecutive_underflows` | `Underflow.lean` | `propext`, `Classical.choice`, `Quot.sound` |
+| 61 | `Holdout623.predecessor_of_halt1_no_underflow` | `Underflow.lean` | `propext`, `Classical.choice`, `Quot.sound` |
+| 62 | `Holdout623.halt1_unique_predecessor_per_cone` | `Underflow.lean` | `propext`, `Classical.choice`, `Quot.sound` |
+| 63 | `Holdout623.isDoesNotHalt_of_invariant_allowing_underflow` | `Underflow.lean` | `propext`, `Classical.choice`, `Quot.sound` |
+| 64 | `Holdout623.unbounded_garden_of_eden_halting_states` | `Underflow.lean` | `propext`, `Classical.choice`, `Quot.sound` |
+| 65 | `Holdout623.infinite_garden_of_eden_halting_sequence` | `Underflow.lean` | `propext`, `Classical.choice`, `Quot.sound` |
+| 66 | `Holdout623.evenNext_even_cascade_mass_law` | `Era.lean` | `propext`, `Classical.choice`, `Quot.sound` |
+| 67 | `Holdout623.evenNext_odd_cascade_mass_law` | `Era.lean` | `propext`, `Classical.choice`, `Quot.sound` |
+| 68 | `Holdout623.evenNext_even_turnaround_mass_law` | `Era.lean` | `propext`, `Classical.choice`, `Quot.sound` |
+| 69 | `Holdout623.evenNext_odd_turnaround_mass_law` | `Era.lean` | `propext`, `Classical.choice`, `Quot.sound` |
+| 70 | `Holdout623.evenNext_cascade_projective_bound` | `Era.lean` | `propext`, `Classical.choice`, `Quot.sound` |
+| 71 | `Holdout623.evenNext_turnaround_projective_bound` | `Era.lean` | `propext`, `Classical.choice`, `Quot.sound` |
+| 72 | `Holdout623.evenNext_cascade_x_lt` | `Era.lean` | `propext`, `Classical.choice`, `Quot.sound` |
+| 73 | `Holdout623.is_valid_era_acceleration` | `Era.lean` | `propext`, `Classical.choice`, `Quot.sound` |
+| 74 | `Holdout623.isHalt_iff_era_acceleration` | `Era.lean` | `propext`, `Classical.choice`, `Quot.sound` |
+| 75 | `Holdout623.isDoesNotHalt_iff_era_acceleration` | `Era.lean` | `propext`, `Classical.choice`, `Quot.sound` |
+| 76 | `Holdout623.cascadeIter_shift_x` | `Era.lean` | `propext`, `Classical.choice`, `Quot.sound` |
+| 77 | `Holdout623.eraNext_turnaround_parity_flip` | `Era.lean` | `propext`, `Classical.choice`, `Quot.sound` |
+| 78 | `Holdout623.ternaryMobius_maps_unit_interval` | `Era.lean` | `propext`, `Classical.choice`, `Quot.sound` |
+| 79 | `Holdout623.ternaryMobius_perron_frobenius_gauss` | `Era.lean` | `propext`, `Classical.choice`, `Quot.sound` |
+| 80 | `Holdout623.ternaryMobius_preserves_gauss_ratio` | `Era.lean` | `propext`, `Classical.choice`, `Quot.sound` |
+| 81 | `Holdout623.eraBoundary_strict_mono` | `Era.lean` | `propext`, `Classical.choice`, `Quot.sound` |
+| 82 | `Holdout623.eraBranch_uniform_expansion` | `Era.lean` | `propext`, `Classical.choice`, `Quot.sound` |
+| 83 | `Holdout623.eraCylinder_gaussRatio_excess` | `Era.lean` | `propext`, `Classical.choice`, `Quot.sound` |
+| 84 | `Holdout623.eraCylinder_telescoping_limit_gap` | `Era.lean` | `propext`, `Classical.choice`, `Quot.sound` |
+| 85 | `Holdout623.theta_mod_four_law` | `Valuation.lean` | `propext`, `Classical.choice`, `Quot.sound` |
+| 86 | `Holdout623.predecessor_no_underflow_of_lt_cone` | `Valuation.lean` | `propext`, `Classical.choice`, `Quot.sound` |
+| 87 | `Holdout623.evenNext_unique_predecessor_per_cone_of_lt` | `Valuation.lean` | `propext`, `Classical.choice`, `Quot.sound` |
+| 88 | `Holdout623.psi_surjective_mod` | `Valuation.lean` | `propext`, `Classical.choice`, `Quot.sound` |
+| 89 | `Holdout623.tauCas_surjective_mod` | `Valuation.lean` | `propext`, `Classical.choice`, `Quot.sound` |
+| 90 | `Holdout623.evenNext_surjective_mod2D` | `Valuation.lean` | `propext`, `Classical.choice`, `Quot.sound` |
 
 ---
 
@@ -84,4 +131,4 @@ Every exported theorem in `formal/Holdout623/` uses **only** a subset of Lean 4'
    - `#746`: `BusyBeaver.M_1RB0LF_1LC1RA_0RE0RD_HHH1LE_1LF1RC_1LC1LA.target`.
    - `#644`: `BusyBeaver.M_1RB1LE_1RC1RA_0LD1RB_1LE1LD_1RF0LA_HHH0RE.target`.
 2. **Blank-Tape Initial Configuration**: All machine-level theorems refer to upstream `init []` via `IsHalt` / `IsDoesNotHalt` in `BusyBeaver/Basic.lean`.
-3. **Unbroken Verified Chain**: Every accelerated reduction theorem (`is_valid_even_acceleration`, `is_valid_even_acceleration_568`, `isDoesNotHalt_746_iff_avoids_expTarget`, `isDoesNotHalt_644_iff_avoids_base4Target`) connects directly to `IsHalt` and `IsDoesNotHalt` through `IsValidAcceleration` without modifying any upstream definition.
+3. **Unbroken Verified Chain**: Every accelerated reduction theorem (`is_valid_even_acceleration`, `is_valid_era_acceleration`, `is_valid_even_acceleration_568`, `isDoesNotHalt_of_invariant_allowing_underflow`, `isDoesNotHalt_746_iff_avoids_expTarget`, `isDoesNotHalt_644_iff_avoids_base4Target`) connects directly to `IsHalt` and `IsDoesNotHalt` through `IsValidAcceleration` without modifying any upstream definition.

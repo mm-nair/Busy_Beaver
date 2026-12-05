@@ -1,48 +1,66 @@
-# Failed Approaches & Counterexamples
+# Failed Approaches, Counterexamples & Proved Obstructions
 
-Documenting failed approaches and concrete counterexamples prevents circular exploration and clarifies why #623 resists standard Busy Beaver deciders.
-
----
-
-## `FAIL-001`: Pure Modular / Congruence Invariants on $(a, d)$
-- **Hypothesis (`CONJ-004`)**: Since parity `a % 2 = 0` eliminates Halt Type I, perhaps a finer congruence mod $M = 2^u 3^v$ on $(a, d)$ (or linear combinations such as $2a + d$, $a - d$) avoids the residue classes of Halt Type II (e.g., `.D 4 2` has $a \equiv 4, d \equiv 2 \pmod 6$).
-- **Experiment**: Computed `(a mod M, d mod M)` over steps $5..5000$ of `.D 0 7` for $M \in \{2,3,4,5,6,7,8,9,10,12,16,18,24,27,32,36\}$.
-- **Outcome**: **100% of all even-$a$ residue pairs** are visited for every tested modulus $M$.
-- **Mathematical Explanation**: Away from underflow, $d' = d_0 + 3b_0 + \psi(b_0)$ where $\psi(b_0)$ depends on the full base-3 digit expansion of $b_0$ (sum of $2s_j + 4\cdot\mathbf{1}_{[u_j\equiv 1]}$ across arbitrarily high ternary digits). High-order base-3 digits of $b_0$ feed directly into low-order residues of $a'$ and $d'$ modulo any integer $M$, destroying purely periodic mod-$M$ structure except `a % 2 = 0` (which survives because every step changes $a + b$ by $0 \pmod 2$ regardless of ternary digits!).
+Documenting failed approaches, concrete counterexamples, and formally verified structural obstructions prevents circular exploration and clarifies why Holdout #623 resists standard Busy Beaver deciders.
 
 ---
 
-## `FAIL-002`: Finite Backward-Preimage / Garden-of-Eden Closure on $\mathcal{H}_1$
-- **Hypothesis (`CONJ-005`)**: Perhaps even-$a$ 1-step halting configurations (like `.D 4 2`, `.D 6 1`, `.D 10 10`) have empty preimages or die out within $k \le 5$ backward steps under `highLevelNext`.
+## `FAIL-001` & `FAIL-006`: Pure Modular / Congruence & Profinite Invariants on `EvenState` (`[LEAN-LEMMA]` Obstruction)
+- **Hypothesis (`CONJ-004`)**: Since parity `a % 2 = 0` eliminates Halt Type I, perhaps a finer congruence mod $M$ (or a 2D modular / $p$-adic residue partition $(x \bmod M_1,\ d \bmod M_2)$ for $2$-adic, $3$-adic, or mixed moduli $M_1, M_2 \ge 1$) separates the forward orbit or zero-underflow image of `evenNext` from halting targets.
+- **Empirical Falsification (`FAIL-001`)**: Computed `(a mod M, d mod M)` over steps $5..5000$ of `.D 0 7` for $M \in \{2,3,4,5,6,7,8,9,10,12,16,18,24,27,32,36\}$: **100% of all even-$a$ residue pairs** are visited for every tested modulus $M$.
+- **Unconditional Lean-Verified Obstruction (`FAIL-006`, `Valuation.lean`)**:
+  - **`psi_surjective_mod`, `tauCas_surjective_mod`, `evenNext_surjective_mod2D`**:
+    For **every** pair of moduli $M_1 \ge 1$, $M_2 \ge 1$ and **every** residue target $(r_1, r_2) \in \mathbb{N}^2$, there exists a zero-underflow cascade state $s_0 = \mathrm{.D}\ x\ d$ (`NoUnderflowAt s₀`) such that $\mathrm{evenNext}(s_0) = \mathrm{some}(\mathrm{.D}\ x'\ d')$ with $x' \equiv r_1 \pmod{M_1}$ and $d' \equiv r_2 \pmod{M_2}$.
+  - *Mechanism*: Flipping the $i$-th digit in a $\{1, 3\}$-ternary word from `1` to `3` shifts $\psi$ by $2(3^{i+1} - 2)$ (`psi_evalWord13_flip_bit`). Writing $M_2 = 3^a Q$ with $\gcd(3, Q) = 1$ and choosing $P \ge 1$ with $3^P \equiv 1 \pmod Q$, digit flips at positions $i_s = (a + 1 + s)P$ shift $\psi$ by $2\delta \pmod{2M_2}$ where $\delta \equiv 1 \pmod Q$ and $\delta \equiv -2 \pmod{3^a}$, so $\gcd(\delta, M_2) = 1$ generates all same-parity $d'$-residues while cascade $x$-shift covariance (`evenNext_cascade_*_shift`) independently hits every $x' \bmod M_1$.
+  - **Consequence**: No pure congruence, modular partition, or finite-index profinite open/closed invariant on `EvenState` can exclude halting configurations from the image of zero-underflow `evenNext`.
+
+---
+
+## `FAIL-002`: Uniformly Bounded Backward-Preimage Extinction on $\mathcal{H}_1$
+- **Hypothesis (`CONJ-005`)**: Perhaps even-$a$ 1-step halting configurations (like `.D 2 2`, `.D 3 1`, `.D 5 10`) all have empty preimages or die out within uniformly bounded backward depth $k \le k_0$.
 - **Experiment**: Forward/backward reachability scan on $[0, 200]^2$ and `[0] × [0..500]`.
-- **Outcome**: Falsified. Starting even from $a_0 = 0$:
-  - `.D 0 12` and `.D 0 17` halt in 2 steps;
-  - `.D 0 73` (note $73 \equiv 7 \pmod 6$!) halts in 6 steps;
+- **Outcome**: Falsified. Starting even from $a_0 = 0$ (`x_0 = 0`):
+  - `.D 0 12` and `.D 0 17` (`HighLevelState`) halt in 2 steps (`evenNext_halt_two_steps_witness` proves `.D 0 1` halts in 2 steps);
+  - `.D 0 73` ($73 \equiv 1 \pmod 6$) halts in 6 steps;
   - `.D 0 8` and `.D 0 168` halt in 14 steps;
   - `.D 0 251` halts in 28 steps;
   - `.D 0 345` halts in 30 steps.
-- **Mathematical Explanation**: For $a' \ge 2$, `highLevelNext` has asymptotic Jacobian determinant $\pm 3$ on each half-cone ($a > d$ and $a \le d$), so roughly $\sim 1/2$ of states have $\ge 1$ predecessor (and $\sim 20\%$ of those have 2 predecessors, creating branching backward trees that survive indefinitely along sparse preimage branches).
+- **Refined Structural Clarification (`Underflow.lean` & `Valuation.lean`)**:
+  While backward trees do not die out at a small uniform depth, `infinite_garden_of_eden_halting_sequence` proves infinitely many 1-step halting states have **zero** predecessors globally, and `evenNext_unique_predecessor_per_cone_of_lt` proves every state `.D x' d'` with $d' < 6x' + 6$ ($d' \ne 14$) has global in-degree $\le 2$ (at most 1 Cascade + at most 1 Turnaround predecessor), causing rapid Archimedean contraction of finite-box backward halting sets despite sparse arbitrarily deep branches.
 
 ---
 
-## `FAIL-003`: Constant Ratio Gap $|a - d| \ge \delta (a + d)$
-- **Hypothesis (`CONJ-006`)**: Because no underflow ($a < s$) occurs in steps $9..20000$ of `.D 0 7`, maybe $|a - d| / (a + d)$ stays bounded away from $0$.
-- **Experiment**: Tracked $\min |a - d| / (a + d)$ over 20,000 high-level steps (`task-103`).
-- **Outcome**: Falsified. $|a - d| / (a + d) < 0.002$ occurred 34 times in 20,000 steps (consistent with near-uniform ergodic density near $a = d$), reaching $2.09 \times 10^{-5}$ at step 6900.
-- **Mathematical Explanation**: Absence of halting/underflow after step 8 is explained heuristically by Borel–Cantelli: the target corridor width grows only logarithmically ($\sim \log_3(a+d) \propto t$) while $a + d$ grows exponentially ($\sim 2^{0.307 t}$), so a uniform-like ratio hits the corridor with probability $O(t \cdot 2^{-0.307 t})$ at step $t$. Any genuine proof cannot rely on a linear cone exclusion $|a - d| \ge \delta (a + d)$.
+## `FAIL-003`: Constant Linear Ratio Gap $|2x - d| \ge \delta (4x + d)$
+- **Hypothesis (`CONJ-006`)**: Because no underflow occurs in steps $1..18000$ of `evenStart = .D 0 7`, perhaps $|2x - d| / (4x + d)$ stays bounded away from $0$.
+- **Experiment**: Tracked $\min |2x - d| / (4x + d)$ over $18,000$ exact `evenNext` steps (`experiments/gauss_diophantine_probe.py`).
+- **Outcome**: Falsified. $|2x - d| / (4x + d)$ approaches $0$ repeatedly, reaching $1.394 \times 10^{-5}$ at step $6901$.
+- **Heuristic Interpretation**: Absence of halting/underflow along the orbit is consistent with a non-rigorous Borel–Cantelli heuristic (not a proved probability): the halting corridor width grows logarithmically ($\sim \log_3(4x+d) \propto t$, `highLevelNext_eq_none_corridor`) while $4x + d$ grows exponentially ($\sim 2^{0.3064 t}$). Any rigorous proof cannot rely on a uniform linear cone exclusion $|2x - d| \ge \delta (4x + d)$.
 
 ---
 
-## `FAIL-004`: Synchronous Base-2 / Base-3 / Base-6 Digit-Automaton Invariants
-- **Hypothesis (`CONJ-009`)**: Since `drainB` reads $2b - 1$ in base $3$ while $x \mapsto (2x - d)$ subtracts in base $2$, perhaps synchronous least-significant-digit (or base-6) pairs of $(x_t, d_t)$ along the orbit of `evenStart = .D 0 7` avoid some finite-automaton state needed to reach $\mathcal{H}_1$.
-- **Experiment**: `experiments/gauss_diophantine_probe.py` simulated $18,000$ exact `evenNext` steps (reaching $5,521$-bit integers $\approx 10^{1661}$) and recorded synchronous LSB digit pairs:
-  - 4-bit synchronous base-2 pairs $(x_t \bmod 16,\ d_t \bmod 16)$: **$256 / 256$ ($100.0\%$) visited**.
-  - 3-trit synchronous base-3 pairs $(x_t \bmod 27,\ d_t \bmod 27)$: **$729 / 729$ ($100.0\%$) visited**.
-  - 2-digit synchronous base-6 pairs $(x_t \bmod 36,\ d_t \bmod 36)$: **$1286 / 1296$ ($99.2\%$) visited** (the remaining 10 rare pairs having expected waiting time comparable to $18,000$).
-- **Mathematical Explanation**: By `THM-SKEW-LINEAR-DECOMPOSITION` (`Transducer.lean`), away from underflow $d' = d_0 + 3b_0 + 2L(b_0)$ where $L(b_0)$ sums digit-dependent weights over the *entire* ternary expansion of $b_0$. Every turnaround feeds $2x - d$ into $a_0$ and $2x$ into $b_0$, shearing base-2 carries against base-3 carries and injecting arbitrary high-order ternary digits into the low-order digits of $(x', d')$. Thus no synchronous regular-language / finite-automaton invariant on $(x, d)$ in base $2$, $3$, or $6$ separates `evenStart` from $\mathcal{H}_1$.
+## `FAIL-004`: Memoryless Fixed-Window LSB $k$-Gram & Mod-6 Base-3 Digit-Sum Invariants
+- **Hypothesis (`CONJ-009`)**: Perhaps fixed-width synchronous least-significant-digit windows of $(x_t, d_t)$ in base $2$, $3$, or $6$, or modular base-3 digit sums $(s_3(x_t) \bmod 6,\ s_3(d_t) \bmod 6)$, omit residue/digit patterns separating `evenStart` from $\mathcal{H}_1$.
+- **Experiment**: `experiments/gauss_diophantine_probe.py` ($18,000$ exact steps) and digit-sum checks ($1,500$ steps) recorded:
+  - 4-bit synchronous base-2 LSB pairs $(x_t \bmod 16,\ d_t \bmod 16)$: **$256 / 256$ ($100.0\%$) visited**.
+  - 3-trit synchronous base-3 LSB pairs $(x_t \bmod 27,\ d_t \bmod 27)$: **$729 / 729$ ($100.0\%$) visited**.
+  - 2-digit synchronous base-6 LSB pairs $(x_t \bmod 36,\ d_t \bmod 36)$: **$1286 / 1296$ ($99.2\%$) visited**.
+  - Base-3 digit-sum pairs $(s_3(x_t) \bmod 6,\ s_3(d_t) \bmod 6)$: **$36 / 36$ ($100.0\%$) visited**.
+- **Scope & Epistemic Boundary**: These finite-window and digit-sum checks falsify *memoryless fixed-window LSB $k$-gram invariants* at the tested lengths and *mod-6 base-3 digit-sum congruences*. **They do NOT exclude arbitrary synchronous finite automata**, which can maintain internal carry or prefix state across unbounded digit lengths (nor asynchronous/2-head transducers comparing unary $a$ against $\log_3 b$).
 
 ---
 
-## `FAIL-005`: Algebraic / Polynomial Invariants on $(x, d)$
-- **Hypothesis**: Perhaps $(x_t, d_t)$ lies on or stays on one side of a non-trivial polynomial curve $P(x, d) = 0$ separating the orbit from $\mathcal{H}_1$.
-- **Experiment & Obstruction**: Over $18,000$ steps (`experiments/gauss_diophantine_probe.py`), the normalized projective coordinate $u_t = d_t / (4x_t + d_t)$ at cascade turnarounds matches the continuous **Gauss continued-fraction density** $\rho(u) = \frac{1}{(1+u)\ln 2}$ across all ten decile bins $[0, 0.1), \dots, [0.9, 1.0)$ within $\pm 0.0032$, and empirical growth `0.306722` bits/step matches the analytic Gauss integral $\frac{1}{\ln 2}\int_0^1 \frac{\ln(1+2u)}{1+u}\,du \approx 0.306425$. Because $4x_t + d_t \to \infty$ while $u_t$ is dense in $(0, 1)$, the Zariski closure of the orbit in $\mathbb{A}^2$ is all of $\mathbb{A}^2$ (no non-zero polynomial vanishes on the infinite tail, and any homogeneous polynomial cone omits an open interval of $u \in (0, 1)$, which the Gauss renormalization visits infinitely often).
+## `FAIL-005`: Bounded-Sublevel Polynomial Invariants (and Epistemic Scope on Algebraic Curves)
+- **Hypothesis**: Perhaps $(x_t, d_t)$ lies in a bounded polynomial zero/sublevel set, or stays on one side of a homogeneous algebraic curve $P(x, d) = 0$ separating the orbit from $\mathcal{H}_1$.
+- **Rigorously Ruled Out vs Open**:
+  - *Proved (`evenNext_mass_strict_mono`)*: $4x_{t+1} + d_{t+1} \ge 4x_t + d_t + 5$, so $4x_t + d_t \to \infty$ strictly monotonically and $(x_t, d_t)$ escapes every bounded subset of $\mathbb{N}^2$ (ruling out any polynomial invariant with bounded non-negative zero/sublevel set).
+  - *Empirical Observation Only (Not a Proof of Topological or Zariski Density)*: Over $18,000$ steps, the normalized coordinate $w_t = d_t / (4x_t + d_t) \in (0, 1)$ empirically matches the Gauss density $\rho(w) = \frac{1}{(1+w)\ln 2}$ across all ten decile bins within $\pm 0.0032$. **However, empirical agreement on a finite trajectory does NOT establish infinite topological density of $\{w_t\}$ in $(0, 1)$ or Zariski density of $\{(x_t, d_t)\}$ in $\mathbb{A}^2$.** General unbounded algebraic curve invariants therefore remain heuristically unlikely rather than rigorously excluded.
+
+---
+
+## `FAIL-007`: Direct Identification of `eraNext` with Euclidean Gauss Continued Fractions (`Era.lean`)
+- **Hypothesis**: In Session 1, the empirical appearance of the Gauss density $\rho(w) = \frac{1}{(1+w)\ln 2}$ suggested that the Era-Return map `eraNext` might projectively equal the classical Euclidean Gauss continued-fraction map $u \mapsto \{1/u\}$ with integer quotient digits $k = \lfloor x/d \rfloor$ and heavy-tailed $\Theta(k^{-2})$ cylinder measures.
+- **Exact Resolution (`Era.lean`)**:
+  - In mass-shear coordinates $(M, d) = (4x + d, d)$, `evenNext_cascade_projective_bound` and `evenNext_turnaround_projective_bound` prove that single-step projective dynamics converge up to $O(\frac{\log M}{M})$ to the **2-branch ternary-Möbius map**
+    $$F(w) = \begin{cases} 3w & \text{if } w \in (0, 1/3), \\ \frac{3(1-w)}{1+3w} & \text{if } w \in [1/3, 1), \end{cases}$$
+    not the countable-branch Euclidean subtraction map!
+  - Why did the Gauss measure $\frac{1}{1+w}$ appear empirically? Because `ternaryMobius_perron_frobenius_gauss` and `ternaryMobius_preserves_gauss_ratio` prove the exact Perron–Frobenius identity $\frac{1}{3}\rho(w/3) + \frac{6}{(3(1+w))^2}\rho(\frac{3-w}{3(1+w)}) = \rho(w)$ for $\rho(w) = \frac{1}{1+w}$!
+  - Crucially, inducing on turnaround states (`eraBranch r y = 3^r \cdot \frac{3(1-y)}{1+3y}` on $(y_r, y_{r+1}]$ where $y_r = \frac{3^{r+1}-1}{3^{r+1}+3}$, `eraCylinder_gaussRatio_excess`) yields **exponentially decaying** cylinder Gauss factors $1 + \frac{4 \cdot 3^r}{(3^{r+1}+1)^2} = 1 + \Theta(3^{-r})$ (`eraCylinder_telescoping_limit_gap`), NOT $\Theta(r^{-2})$ Euclidean continued-fraction digits. Thus classical Euclidean continued-fraction convergent identities ($p_n q_{n-1} - p_{n-1} q_n = (-1)^n$) cannot be imported directly; any proof along the era dynamics must work with powers of $3$ and the ternary-Möbius semigroup $\langle \begin{pmatrix}3&0\\0&1\end{pmatrix}, \begin{pmatrix}-3&3\\3&1\end{pmatrix} \rangle \subset PGL_2(\mathbb{Q})$.
