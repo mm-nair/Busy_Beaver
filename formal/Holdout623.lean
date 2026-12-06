@@ -14,6 +14,7 @@ import Holdout623.GrowthAndAutomata
 import Holdout623.RecoveryAndBackward
 import Holdout623.EraFiber
 import Holdout623.EraReturnMap
+import Holdout623.DiagonalizedEra
 
 -- Session 1 core theorems (43)
 #print axioms Holdout623.stateInv_reachable
@@ -176,3 +177,20 @@ import Holdout623.EraReturnMap
 #print axioms Holdout623.eraNext_closed_form_succ
 #print axioms Holdout623.eraNext_backward_reconstruction
 #print axioms Holdout623.eraNext_unique_preimage_of_r
+
+-- Phase 7B/7C: DiagonalizedEra — dTilde/turnGap Laws, Reset Parity, Two-Sided Separation & Base-3 Gauss PF (15)
+#print axioms Holdout623.casOffset_add_two_eq_dTilde
+#print axioms Holdout623.dTilde_tauCas
+#print axioms Holdout623.dTilde_turnInitD
+#print axioms Holdout623.isCascadeState_iff_euclidean
+#print axioms Holdout623.isCascadeState_false_iff_turnGap_pos
+#print axioms Holdout623.eraNext_zero_underflow_zero_turnGap
+#print axioms Holdout623.eraNext_zero_underflow_succ_turnGap
+#print axioms Holdout623.drainBResets_eq_zero_of_ge_minA
+#print axioms Holdout623.drainB_parity_reset_law
+#print axioms Holdout623.noUnderflowAt_turnaround_iff_turnGap
+#print axioms Holdout623.isDoesNotHalt_of_two_sided_fiber_separation
+#print axioms Holdout623.isDoesNotHalt_568_of_two_sided_fiber_separation
+#print axioms Holdout623.base3GaussDenom_succ
+#print axioms Holdout623.base3Gauss_perron_frobenius_term
+#print axioms Holdout623.base3Gauss_perron_frobenius_sum
