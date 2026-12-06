@@ -90,3 +90,30 @@ Documenting failed approaches, concrete counterexamples, and formally verified s
   3. **Late-Halting Small Seeds (`M_0 \le 800`)**: Exhaustive simulation of all `80,601` initial states with $M_0 \le 800$ finds `2,028` halting seeds up to step `38` (e.g., `.D 82 325` halts at step `38`, `.D 0 345` at step `30`), falsifying small-horizon universal survival without mass/ratio hypotheses (though `0 / 78,573` halt in steps `39..120`).
 - **Scope**: While $\mathrm{EvenState} \setminus \mathcal{B}_\infty$ itself has full $9^p$ Nerode growth (not regular), we avoid overclaiming that *every* smaller sub-invariant is excluded by finite Nerode sampling alone; however, pumping orbit trits confirms that any successful invariant must track multi-scale magnitude / counter reserves rather than synchronous finite-state regular patterns.
 
+---
+
+## `FAIL-010`: Signed Ternary `{-1, +1, +3}` Mahler Digit-Count Congruences & `AffRLE` Affine Ray Invariants
+- **Hypothesis**: Even though standard base-2/base-3 digit sums saturate (`FAIL-004`, `FAIL-008`), `drainB` operates natively in the odd redundant digit alphabet `{-1, +1, +3}` via $\beta = \mathrm{evalWord13}(w)$. Could a linear congruence on the `{-1, +1, +3}` digit counts $(c_{-1}, c_{+1}, c_{+3})$ of $\beta_t$, or a 1-parameter `AffRLE` affine ray family `.D (a * t + x₀) (c * t + d₀)`, separate the forward orbit of `(0, 7)` from $\mathcal{H}_1$?
+- **Empirical Falsification (`experiments/mahler_and_nonregular_invariants_probe.py`)**:
+  - Over `1,000` eras of `(0, 7)`, the signed digit-count congruences $(c_{-1} \bmod m, c_{+1} \bmod m, c_{+3} \bmod m)$ saturate all parity-admissible classes for small moduli ($m \in \{2, 3, 4, 5\}$) and equidistribute across Eras `15..999`.
+  - No non-degenerate 1-parameter affine ray `.D (a * t + x₀) (c * t + d₀)` is closed under `evenNext` or `eraNext`: `tauCas` scales $d$ by $3$ while Turnaround exchanges $(x, d) \mapsto (\approx (d - 2x)/2, \approx 6x)$, rotating every fixed-slope ray across `eraFiberBase` thresholds.
+
+---
+
+## `FAIL-011`: Deep Zero-Underflow Halting vs Harmless-Underflow Survival on the `(0, 2k+1) -> (k, 14)` Blank-Left-Tape Family
+- **Hypothesis**: Perhaps *every* trajectory entering the `(k, 14)` post-Era-0 line with $k \ge 3$ and surviving the first ~5 eras without underflow never halts, OR conversely perhaps any underflow after Era 1 forces eventual halting.
+- **Exact Counterexamples (`experiments/line14_and_danger_zone_probe.py`, `experiments/halting_trajectory_anatomy_probe.py`)**:
+  - Scanning `(0, 2k + 1)` for `k = 0..5000` through `80` eras:
+    1. **21 seeds halt**, including **late pure zero-underflow halts**: `k = 172` (`(0, 345)`) executes **16 consecutive zero-underflow eras** reaching $d_{16} = 109{,}591$, lands at $B_0(x_{16}, p_{16}) - d_{16} = 4$, transitions to $(41100, 82202)$ with $\Delta_{17} = 4 \implies \alpha = 3 < \mathrm{minA} = 11$, and halts at Era `17` (`r = 0`). Similarly `k = 125` and `k = 585` halt after long pure zero-underflow prefixes, while all 21 halting seeds in `k = 0..5000` halt by Era $\le 18$ (`0` halts in Eras `21..80`).
+    2. **Genuine Harmless-Underflow Survivors**: Three seeds (`k = 140, 314, 779`) experience genuine **harmless underflows at Era 6** (`drainBResets > 0`, flipping turnaround parity in accordance with `drainB_parity_reset_law`), enter the safe logarithmic recovery cone (`post_underflow_multi_step_safe_tower`), and **survive all 80 eras** without halting.
+- **Consequence**: Any sound non-halting proof for `k = 3` (`(0, 7)`) must distinguish `k = 3` from `k = 4, 8, 125, 172, 585` (e.g., by explicitly stepping past the low-altitude transient window $t < N_0$ where $M_{N_0}$ vastly exceeds $\log_3 M_{N_0}$, and must not falsely assume harmless underflows imply halting).
+
+---
+
+## `FAIL-012`: Asymptotic Tail Congruence & Symbolic Itinerary Restrictions (`t >= 15`)
+- **Hypothesis**: Even if Steps `0..14` mix residues, perhaps in the high-altitude tail (`Era 15..999`) the orbit of `(0, 7)` enters a proper congruence sublattice mod $m$ or avoids certain finite era-length symbolic blocks $(r_t, \dots, r_{t+L-1})$.
+- **Empirical Falsification (`experiments/bottcher_and_structural_separation_probe.py`, `experiments/symbolic_itinerary_and_gap_probe.py`)**:
+  - Across Eras `15..999` of `(0, 7)`:
+    - `x_t mod m` and `d_t mod m` hit **100% of all `m` residues** for **every** $m \in [2..64]$;
+    - Joint 2D pairs `(x_t mod m, d_t mod m)` hit **100% of all $m^2$ pairs** for **every** $m \in [2..12]$;
+    - Symbolic cascade-length blocks visit all `100%` of low-order words `{0, 1, 2}^L` ($L \le 3$) with empirical frequencies matching the **base-3 Poincaré–Gauss eigenfunction** $f(\rho) = \frac{1}{(1+\rho)(1+2\rho)\ln(3/2)}$ (`DiagonalizedEra.lean`).

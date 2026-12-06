@@ -6,8 +6,8 @@
 - **Lean Toolchain**: `leanprover/lean4:v4.35.0-rc4` (`commit c29b6dda4f7c20e3eeaa717c4e565663c5cfa364`, exact match with `upstream/cryptids/lean-toolchain`).
 - **Upstream Commit**: `https://github.com/google-deepmind/cryptids` at `ab67d842db2f8a93efec9419fcdcb9ed19f495df` (`git -C upstream/cryptids status --porcelain` empty, 100% unmodified).
 - **Automated Verification Suite**:
-  - Commands: `./scripts/verify_all.sh --clean` (clean Lake rebuild + 120-theorem `#print axioms` audit + module-level `leanchecker` + Python cross-checks) and `./scripts/verify_all.sh --fresh-checker` (full transitive Mathlib + Cryptids + Holdout623 `.olean` replay, verified with exit code `0`).
-  - Audited targets: **15 Lean targets** (`14` library modules in `formal/Holdout623/` + root `formal/Holdout623.lean`), **120 `#print axioms` checks**, zero `sorry`/`admit`/`sorryAx`/`axiom`/`native_decide`/`unsafe`, `leanchecker` replay on all 15 targets + `leanchecker --fresh Holdout623`, and independent Python cross-check suites (`transducer_decomposition_probe.py`, `era_and_underflow_probe.py`, `automata_and_basin_probe.py`, `msb_and_close_approach_probe.py`, `backward_tree_and_psi_probe.py`, `era_halting_fiber_probe.py`).
+  - Commands: `./scripts/verify_all.sh --clean` (clean Lake rebuild + 159-theorem `#print axioms` audit + module-level `leanchecker` + Python cross-checks) and `./scripts/verify_all.sh --fresh-checker` (full transitive Mathlib + Cryptids + Holdout623 `.olean` replay, verified with exit code `0`).
+  - Audited targets: **18 Lean targets** (`17` library modules in `formal/Holdout623/` + root `formal/Holdout623.lean`), **159 `#print axioms` checks**, zero `sorry`/`admit`/`sorryAx`/`axiom`/`native_decide`/`unsafe`, `leanchecker` replay on all 18 targets + `leanchecker --fresh Holdout623`, and 9 independent Python cross-check suites batched in single Nix invocation.
 
 ---
 
@@ -30,7 +30,7 @@
 
 ## 3. Lean 4 Theorem & Transitive Axiom Audit Table (`formal/Holdout623.lean`)
 
-Every exported theorem in `formal/Holdout623/` (120 audited theorems) uses **only** a subset of Lean 4's three standard foundational axioms `{propext, Classical.choice, Quot.sound}`.
+Every exported theorem in `formal/Holdout623/` (159 audited theorems) uses **only** a subset of Lean 4's three standard foundational axioms `{propext, Classical.choice, Quot.sound}`.
 
 | # | Lean Theorem Name | Module | `#print axioms` Closure |
 |---|---|---|---|
@@ -154,6 +154,45 @@ Every exported theorem in `formal/Holdout623/` (120 audited theorems) uses **onl
 | 118 | `Holdout623.evenNextSteps_ne_none_of_safe` | `RecoveryAndBackward.lean` | `propext`, `Quot.sound` |
 | 119 | `Holdout623.cascade_safe_tower` | `RecoveryAndBackward.lean` | `propext`, `Classical.choice`, `Quot.sound` |
 | 120 | `Holdout623.post_underflow_multi_step_safe_tower` | `RecoveryAndBackward.lean` | `propext`, `Classical.choice`, `Quot.sound` |
+| 121 | `Holdout623.tauCas_ge_three_mul` | `EraFiber.lean` | `propext`, `Quot.sound` |
+| 122 | `Holdout623.tauCas_injective` | `EraFiber.lean` | `propext`, `Classical.choice`, `Quot.sound` |
+| 123 | `Holdout623.tauCasIter_injective` | `EraFiber.lean` | `propext`, `Classical.choice`, `Quot.sound` |
+| 124 | `Holdout623.casBase2X_sub_deltaA_ge_minA` | `EraFiber.lean` | `propext`, `Classical.choice`, `Quot.sound` |
+| 125 | `Holdout623.casBase2X_strict_gap` | `EraFiber.lean` | `propext`, `Classical.choice`, `Quot.sound` |
+| 126 | `Holdout623.casBase2X_disjoint_lt` | `EraFiber.lean` | `propext`, `Classical.choice`, `Quot.sound` |
+| 127 | `Holdout623.cascadeRun_eq_none_iff_fiber` | `EraFiber.lean` | `propext`, `Classical.choice`, `Quot.sound` |
+| 128 | `Holdout623.eraFiberBase_disjoint_lt` | `EraFiber.lean` | `propext`, `Classical.choice`, `Quot.sound` |
+| 129 | `Holdout623.eraNext_eq_none_iff_fiber` | `EraFiber.lean` | `propext`, `Classical.choice`, `Quot.sound` |
+| 130 | `Holdout623.eraNext_d_eq_tauCasIter_of_lt_pow3` | `EraFiber.lean` | `propext`, `Classical.choice`, `Quot.sound` |
+| 131 | `Holdout623.isDoesNotHalt_target_iff_avoids_era_fibers` | `EraFiber.lean` | `propext`, `Classical.choice`, `Quot.sound` |
+| 132 | `Holdout623.isDoesNotHalt_568_iff_avoids_era_fibers` | `EraFiber.lean` | `propext`, `Classical.choice`, `Quot.sound` |
+| 133 | `Holdout623.turnInitD_mod_two` | `EraReturnMap.lean` | `propext`, `Classical.choice`, `Quot.sound` |
+| 134 | `Holdout623.turnInitD_injective` | `EraReturnMap.lean` | `propext`, `Classical.choice`, `Quot.sound` |
+| 135 | `Holdout623.casBase2X_succ_sub` | `EraReturnMap.lean` | `propext`, `Classical.choice`, `Quot.sound` |
+| 136 | `Holdout623.eraFiberBase_succ_sub` | `EraReturnMap.lean` | `propext`, `Classical.choice`, `Quot.sound` |
+| 137 | `Holdout623.eraFiberBase_mod_two` | `EraReturnMap.lean` | `propext`, `Classical.choice`, `Quot.sound` |
+| 138 | `Holdout623.eraFiberBase_partition` | `EraReturnMap.lean` | `propext`, `Classical.choice`, `Quot.sound` |
+| 139 | `Holdout623.cascadeRun_closed_form_zero` | `EraReturnMap.lean` | `propext`, `Classical.choice`, `Quot.sound` |
+| 140 | `Holdout623.cascadeRun_closed_form_succ` | `EraReturnMap.lean` | `propext`, `Classical.choice`, `Quot.sound` |
+| 141 | `Holdout623.eraNext_closed_form_zero` | `EraReturnMap.lean` | `propext`, `Classical.choice`, `Quot.sound` |
+| 142 | `Holdout623.eraNext_closed_form_succ` | `EraReturnMap.lean` | `propext`, `Classical.choice`, `Quot.sound` |
+| 143 | `Holdout623.eraNext_backward_reconstruction` | `EraReturnMap.lean` | `propext`, `Classical.choice`, `Quot.sound` |
+| 144 | `Holdout623.eraNext_unique_preimage_of_r` | `EraReturnMap.lean` | `propext`, `Classical.choice`, `Quot.sound` |
+| 145 | `Holdout623.casOffset_add_two_eq_dTilde` | `DiagonalizedEra.lean` | `propext`, `Quot.sound` |
+| 146 | `Holdout623.dTilde_tauCas` | `DiagonalizedEra.lean` | `propext`, `Classical.choice`, `Quot.sound` |
+| 147 | `Holdout623.dTilde_turnInitD` | `DiagonalizedEra.lean` | `propext`, `Classical.choice`, `Quot.sound` |
+| 148 | `Holdout623.isCascadeState_iff_euclidean` | `DiagonalizedEra.lean` | `propext`, `Classical.choice`, `Quot.sound` |
+| 149 | `Holdout623.isCascadeState_false_iff_turnGap_pos` | `DiagonalizedEra.lean` | `propext`, `Quot.sound` |
+| 150 | `Holdout623.eraNext_zero_underflow_zero_turnGap` | `DiagonalizedEra.lean` | `propext`, `Classical.choice`, `Quot.sound` |
+| 151 | `Holdout623.eraNext_zero_underflow_succ_turnGap` | `DiagonalizedEra.lean` | `propext`, `Classical.choice`, `Quot.sound` |
+| 152 | `Holdout623.drainBResets_eq_zero_of_ge_minA` | `DiagonalizedEra.lean` | `propext`, `Quot.sound` |
+| 153 | `Holdout623.drainB_parity_reset_law` | `DiagonalizedEra.lean` | `propext`, `Classical.choice`, `Quot.sound` |
+| 154 | `Holdout623.noUnderflowAt_turnaround_iff_turnGap` | `DiagonalizedEra.lean` | `propext`, `Classical.choice`, `Quot.sound` |
+| 155 | `Holdout623.isDoesNotHalt_of_two_sided_fiber_separation` | `DiagonalizedEra.lean` | `propext`, `Classical.choice`, `Quot.sound` |
+| 156 | `Holdout623.isDoesNotHalt_568_of_two_sided_fiber_separation` | `DiagonalizedEra.lean` | `propext`, `Classical.choice`, `Quot.sound` |
+| 157 | `Holdout623.base3GaussDenom_succ` | `DiagonalizedEra.lean` | `propext`, `Quot.sound` |
+| 158 | `Holdout623.base3Gauss_perron_frobenius_term` | `DiagonalizedEra.lean` | `propext`, `Classical.choice`, `Quot.sound` |
+| 159 | `Holdout623.base3Gauss_perron_frobenius_sum` | `DiagonalizedEra.lean` | `propext`, `Classical.choice`, `Quot.sound` |
 
 ---
 

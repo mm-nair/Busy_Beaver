@@ -133,3 +133,32 @@ All theorems marked `[LEAN-LEMMA]` or `[LEAN-MACHINE-THEOREM]` below (90 `#print
   - Computed the complete finite backward `evenNext` preimage DAG across all `20,054` 1-step halting states up to $M \le 25{,}000$: `58,192` total states, `26,455` Garden-of-Eden leaves (`45.23%` of $\mathcal{H}_1$ die at height `0`, governed by the $4/9, 2/9, 2/9, 1/9$ parity-sector $\psi$-image law), maximum tree height `21` steps, and `0` hits on `(0, 7)`.
   - Verified with **zero mismatches across `2,042,397` Turnaround states** (`x_0 < 600, d_0 \le 4000`, `2,822` halting states) that `eraNext (.D x_0 d_0) = none` iff $d_0$ hits the disjoint finite fiber $\mathrm{eraFiberBase}(x_0, d_0 \bmod 2, r) + \mathrm{HaltAlpha}(\beta_r(x_0, d_0 \bmod 2))$.
 
+### 14. Global `tauCas` Injectivity & Exact Parametric Era Halting Fibers (`EraFiber.lean`) — `[LEAN-LEMMA]` / `[LEAN-MACHINE-THEOREM]`
+- **`tauCas_ge_three_mul`, `tauCas_injective`, `tauCasIter_injective` (`EraFiber.lean`)**:
+  Proves global injectivity of the cascade $d$-map $\tau_{\mathrm{cas}} : \mathbb{N} \to \mathbb{N}$ and all iterates $\tau_{\mathrm{cas}}^{[k]}$ on $\mathbb{N}$ via parity preservation and `psi_injective_of_parity`.
+- **`casBase2X_sub_deltaA_ge_minA`, `casBase2X_strict_gap`, `casBase2X_disjoint_lt`, `eraFiberBase_disjoint_lt` (`EraFiber.lean`)**:
+  Defines the exact parametric 1-era halting fiber base $B_k(x_0, p) = \mathrm{eraFiberBase}(x_0, p, k)$ and proves strict monotone separation $B_k(x_0, p) + \mathrm{minA}(\beta_k) < B_{k+1}(x_0, p)$, guaranteeing pairwise disjointness of halting windows across all cascade depths $k \ge 0$.
+- **`cascadeRun_eq_none_iff_fiber`, `eraNext_eq_none_iff_fiber`, `isDoesNotHalt_target_iff_avoids_era_fibers`, `isDoesNotHalt_568_iff_avoids_era_fibers` (`EraFiber.lean`)**:
+  Proves unconditionally that a non-shortcut Turnaround state `.D x₀ d₀` halts in 1 era iff $\exists k,\ d_0 - B_k(x_0, d_0 \bmod 2) \in \mathcal{H}(\beta_k(x_0, d_0 \bmod 2))$, reducing `IsDoesNotHalt target` and `IsDoesNotHalt target568` to avoiding the exact parametric family $B_k(x_t, d_t \bmod 2) + \mathcal{H}(\beta_k)$.
+
+### 15. Exact Closed-Form Skew-Linear Era-Return Map & Backward Preimage Uniqueness (`EraReturnMap.lean`) — `[LEAN-LEMMA]`
+- **`turnInitD_mod_two`, `turnInitD_injective`, `casBase2X_succ_sub`, `eraFiberBase_succ_sub`, `eraFiberBase_mod_two`, `eraFiberBase_partition` (`EraReturnMap.lean`)**:
+  Proves global injectivity of `turnInitD`, exact gap identities $B_{r+1}(x_0, p) - B_r(x_0, p) = \mathrm{casOffset}(\tau_{\mathrm{cas}}^{[r]}(d_{\mathrm{init}}))$, parity constancy $B_r(x_0, p) \equiv 1 - p \pmod 2$, and the complete ordered partition of $\mathbb{N}$ by $\{B_r(x_0, p)\}_{r \ge 0}$.
+- **`cascadeRun_closed_form_zero`, `cascadeRun_closed_form_succ`, `eraNext_closed_form_zero`, `eraNext_closed_form_succ` (`EraReturnMap.lean`)**:
+  Derives the **exact closed-form Era-Return Map** across an entire zero-underflow era of arbitrary cascade length $r \ge 0$ (`B_r + minA ≤ d₀ < B_{r+1}`, `.D x₀ d₀ ≠ .D 0 1`):
+  $$2x_{\mathrm{next}} = B_{r+1}(x_0, p) - d_0 - 2(1 - p), \qquad d_{\mathrm{next}} = \tau_{\mathrm{cas}}^{[r+1]}\!\bigl(\mathrm{turnInitD}(x_0, p)\bigr).$$
+- **`eraNext_backward_reconstruction`, `eraNext_unique_preimage_of_r` (`EraReturnMap.lean`)**:
+  Proves that every output Turnaround state `.D x₁ d₁` has **at most one** zero-underflow `eraNext` preimage `.D x₀ d₀` for each cascade depth $r \ge 0$ (`x₀` recovered uniquely via `tauCasIter_injective` + `turnInitD_injective`, `d₀` recovered arithmetically from $B_{r+1}(x_0, p) - 2x_1$).
+
+### 16. Diagonalized `(dTilde, turnGap)` Coordinates, Harmless-Underflow Reset Parity, Two-Sided Separation & Exact Base-3 Poincaré–Gauss Eigenfunction (`DiagonalizedEra.lean`) — `[LEAN-LEMMA]` / `[LEAN-MACHINE-THEOREM]`
+- **`casOffset_add_two_eq_dTilde`, `dTilde_tauCas`, `dTilde_turnInitD`, `isCascadeState_iff_euclidean`, `isCascadeState_false_iff_turnGap_pos` (`DiagonalizedEra.lean`)**:
+  Introduces shifted diagonal coordinate $\tilde{d} = d + 4 + 3(d \bmod 2) = \mathrm{casOffset}(d) + 2$ and turnaround gap $\Delta(x, d) = d + 2(d \bmod 2) - 2x$, proving:
+  1. Pure ternary conjugacy $\widetilde{\tau_{\mathrm{cas}}(d)} = 3\tilde{d} + \theta(\mathrm{casBeta}(d))$;
+  2. Parity-independent Turnaround seed $\widetilde{\mathrm{turnInitD}(u + p, p)} = 6u + 10 + \theta(2u + 1)$;
+  3. Exact Turnaround characterization `IsCascadeState (.D x d) = false ↔ turnGap x d > 0`.
+- **`eraNext_zero_underflow_zero_turnGap`, `eraNext_zero_underflow_succ_turnGap`, `drainBResets_eq_zero_of_ge_minA`, `drainB_parity_reset_law` (`DiagonalizedEra.lean`)**:
+  Proves that across **every** zero-underflow era ($r = 0$ and $r + 1$, including the `.D 0 (2k+1)` shortcut), $\Delta(x_1, d_1) = B_r(x_0, d_0 \bmod 2) - d_0$ ($= 0$ for $r = 0$ when $d_0 < B_0$, and $= B_{r+1} - d_0 > 0$ via shifted index) with universal parity flip $d_1 \bmod 2 = 1 - d_0 \bmod 2$; and across **arbitrary harmless underflows**, proves $d' \bmod 2 = (d + b + \mathrm{drainBResets}(a, b)) \bmod 2$, explaining why each harmless reset flips turnaround parity by $+1 \pmod 2$.
+- **`noUnderflowAt_turnaround_iff_turnGap`, `isDoesNotHalt_of_two_sided_fiber_separation`, `isDoesNotHalt_568_of_two_sided_fiber_separation` (`DiagonalizedEra.lean`)**:
+  Unifies immediate Cascade underflows ($0 \le d_t - B_k < \mathrm{minA}$) and next-era Turnaround underflows ($0 < B_{r_t} - d_t \le \mathrm{turnReserveMinA}$) into a single **two-sided fiber separation criterion** ensuring unconditional non-halting for both `#623` and `#568`.
+- **`base3GaussDenom_succ`, `base3Gauss_perron_frobenius_term`, `base3Gauss_perron_frobenius_sum` (`DiagonalizedEra.lean`)**:
+  Resolves the exact projective limit of `eraNext` on $\rho = 2x / \mathrm{casOffset}(d) \in (0, 1]$: it is the **base-3 continued-fraction map** $G_3(\rho) = 3^{-(r+1)}(\rho^{-1} - \frac{3^{r+1}-1}{2})$, whose exact Perron–Frobenius invariant density is $f(\rho) = \frac{1}{(1 + \rho)(1 + 2\rho)\ln(3/2)}$, proved via exact rational telescoping over all branches $r \ge 0$ (`[214.4, ..., 43.6]` theoretical deciles vs `[217, ..., 44]` empirical across 1,000 eras).
