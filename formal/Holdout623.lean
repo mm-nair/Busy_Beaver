@@ -15,6 +15,8 @@ import Holdout623.RecoveryAndBackward
 import Holdout623.EraFiber
 import Holdout623.EraReturnMap
 import Holdout623.DiagonalizedEra
+import Holdout623.BottcherAndTelescoping
+import Holdout623.DigitCountAndAffRLE
 
 -- Session 1 core theorems (43)
 #print axioms Holdout623.stateInv_reachable
@@ -194,3 +196,37 @@ import Holdout623.DiagonalizedEra
 #print axioms Holdout623.base3GaussDenom_succ
 #print axioms Holdout623.base3Gauss_perron_frobenius_term
 #print axioms Holdout623.base3Gauss_perron_frobenius_sum
+
+-- Phase 8A: BottcherAndTelescoping — Exact Telescoping, Rational Böttcher Conjugacy, Slope Semigroup & Affine Ray Obstruction (14)
+#print axioms Holdout623.two_casBase2X_telescoped
+#print axioms Holdout623.two_eraFiberBase_telescoped
+#print axioms Holdout623.eraNext_zero_underflow_zero_mass_eq
+#print axioms Holdout623.eraNext_zero_underflow_succ_mass_eq
+#print axioms Holdout623.bottcherApprox_tauCas
+#print axioms Holdout623.bottcherApprox_step_diff
+#print axioms Holdout623.bottcherApprox_mono
+#print axioms Holdout623.bottcherApprox_strict_mono_parity
+#print axioms Holdout623.slopeMat_mod_three
+#print axioms Holdout623.slopeMat_det_pow3
+#print axioms Holdout623.slopeApply_sum_lt_pow3
+#print axioms Holdout623.slopeApply_mass_ge
+#print axioms Holdout623.slopeSemigroup_no_integer_eigenvalue
+#print axioms Holdout623.no_affine_ray_closed_evenNext
+
+-- Phase 8B/8C: DigitCountAndAffRLE — Exact {-1, +1, +3} Digit Counts, Finite-Union AffRLE & 2D Straddling Cone Obstructions (16)
+#print axioms Holdout623.digits13_mem
+#print axioms Holdout623.evalDigits13_digits13
+#print axioms Holdout623.digits13_length
+#print axioms Holdout623.theta_eq_digit_counts
+#print axioms Holdout623.deltaA_eq_digit_counts
+#print axioms Holdout623.roundsL_eq_digit_counts
+#print axioms Holdout623.minA_le_pos1_add_neg1
+#print axioms Holdout623.two_minA_le_theta
+#print axioms Holdout623.digitLen13_pow3_sandwich
+#print axioms Holdout623.minA_le_of_pow3
+#print axioms Holdout623.slopeSemigroup_no_parallel_vector
+#print axioms Holdout623.slopeApply_append
+#print axioms Holdout623.slopeApply_scale
+#print axioms Holdout623.validSlopeOrbit_scale
+#print axioms Holdout623.no_finite_union_affine_rays_closed_evenNext
+#print axioms Holdout623.affineCone_straddling_contains_unbounded_halt1

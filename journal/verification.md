@@ -6,8 +6,8 @@
 - **Lean Toolchain**: `leanprover/lean4:v4.35.0-rc4` (`commit c29b6dda4f7c20e3eeaa717c4e565663c5cfa364`, exact match with `upstream/cryptids/lean-toolchain`).
 - **Upstream Commit**: `https://github.com/google-deepmind/cryptids` at `ab67d842db2f8a93efec9419fcdcb9ed19f495df` (`git -C upstream/cryptids status --porcelain` empty, 100% unmodified).
 - **Automated Verification Suite**:
-  - Commands: `./scripts/verify_all.sh --clean` (clean Lake rebuild + 159-theorem `#print axioms` audit + module-level `leanchecker` + Python cross-checks) and `./scripts/verify_all.sh --fresh-checker` (full transitive Mathlib + Cryptids + Holdout623 `.olean` replay, verified with exit code `0`).
-  - Audited targets: **18 Lean targets** (`17` library modules in `formal/Holdout623/` + root `formal/Holdout623.lean`), **159 `#print axioms` checks**, zero `sorry`/`admit`/`sorryAx`/`axiom`/`native_decide`/`unsafe`, `leanchecker` replay on all 18 targets + `leanchecker --fresh Holdout623`, and 9 independent Python cross-check suites batched in single Nix invocation.
+  - Commands: `./scripts/verify_all.sh --clean` (clean Lake rebuild + 173-theorem `#print axioms` audit + module-level `leanchecker` + Python cross-checks) and `./scripts/verify_all.sh --fresh-checker` (full transitive Mathlib + Cryptids + Holdout623 `.olean` replay, verified with exit code `0`).
+  - Audited targets: **19 Lean targets** (`18` library modules in `formal/Holdout623/` + root `formal/Holdout623.lean`), **173 `#print axioms` checks**, zero `sorry`/`admit`/`sorryAx`/`axiom`/`native_decide`/`unsafe`, `leanchecker` replay on all 19 targets + `leanchecker --fresh Holdout623`, and 11 independent Python cross-check suites batched in single Nix invocation.
 
 ---
 
@@ -25,12 +25,14 @@
    - Exhaustively verified universal 2-era growth `2 * M₂ ≥ 3 * M₀ + 15` across `521,102` turnaround states (`M₀ ≤ 2500`), zero harmless underflows inside any halting era across `M ≤ 8000`, exact backward `eraNext` basin density (`9,954 / 5,341,333` turnaround states up to `M ≤ 8000`), 2D halting density `halt1_dense_mod2D` across `M = 1..29`, and `4,000`-step specific-orbit MSB-prefix, digit-sum, 2-adic valuation, and close-approach scaling (`t * |2x_t - d_t| / M_t ≥ 0.097`).
 6. **`experiments/backward_tree_and_psi_probe.py`, `experiments/base3_orbit_and_dfa_probe.py`, `experiments/small_seed_survival_and_dfa_probe.py` & `experiments/era_halting_fiber_probe.py`** *(Session 5 / Phase 6)*:
    - Verified exact $O(\log d')$ backward inverter `even_predecessors` against forward enumeration on `97,347` states ($M \le 1200$, `100%` match), computed the complete backward DAG on `20,054` $\mathcal{H}_1$ states up to $M \le 25{,}000$ (`58,192` states, `26,455` GoE leaves, max depth `21`), verified $9^p$ Myhill–Nerode suffix classes on coupled base-3 words, and verified the exact parametric 1-era halting fiber formula with `0` mismatches across `2,042,397` Turnaround states (`x_0 < 600, d_0 \le 4000`).
+7. **`experiments/phase8_telescoping_and_bottcher_probe.py` & `experiments/phase8_halting_and_cone_probe.py`** *(Phase 8A)*:
+   - Verified exact `casBase2X` and `eraFiberBase` telescoping, zero-underflow era mass conservation, rational Böttcher sequence monotonicity/parity-separation, projective `{cas, turn}` slope semigroup determinant/trace laws across `13,000` test cases (`0` mismatches), and audited `50,001` blank-left-tape seeds `.D 0 (2k + 1)` across `50` eras (`34` halts, all by Era `17`, `0` halts in Eras `18..50`, `5` high-era harmless-underflow survivors) plus exact `{-1, +1, +3}` digit-count laws.
 
 ---
 
 ## 3. Lean 4 Theorem & Transitive Axiom Audit Table (`formal/Holdout623.lean`)
 
-Every exported theorem in `formal/Holdout623/` (159 audited theorems) uses **only** a subset of Lean 4's three standard foundational axioms `{propext, Classical.choice, Quot.sound}`.
+Every exported theorem in `formal/Holdout623/` (173 audited theorems) uses **only** a subset of Lean 4's three standard foundational axioms `{propext, Classical.choice, Quot.sound}`.
 
 | # | Lean Theorem Name | Module | `#print axioms` Closure |
 |---|---|---|---|
@@ -193,6 +195,20 @@ Every exported theorem in `formal/Holdout623/` (159 audited theorems) uses **onl
 | 157 | `Holdout623.base3GaussDenom_succ` | `DiagonalizedEra.lean` | `propext`, `Quot.sound` |
 | 158 | `Holdout623.base3Gauss_perron_frobenius_term` | `DiagonalizedEra.lean` | `propext`, `Classical.choice`, `Quot.sound` |
 | 159 | `Holdout623.base3Gauss_perron_frobenius_sum` | `DiagonalizedEra.lean` | `propext`, `Classical.choice`, `Quot.sound` |
+| 160 | `Holdout623.two_casBase2X_telescoped` | `BottcherAndTelescoping.lean` | `propext`, `Classical.choice`, `Quot.sound` |
+| 161 | `Holdout623.two_eraFiberBase_telescoped` | `BottcherAndTelescoping.lean` | `propext`, `Classical.choice`, `Quot.sound` |
+| 162 | `Holdout623.eraNext_zero_underflow_zero_mass_eq` | `BottcherAndTelescoping.lean` | `propext`, `Classical.choice`, `Quot.sound` |
+| 163 | `Holdout623.eraNext_zero_underflow_succ_mass_eq` | `BottcherAndTelescoping.lean` | `propext`, `Classical.choice`, `Quot.sound` |
+| 164 | `Holdout623.bottcherApprox_tauCas` | `BottcherAndTelescoping.lean` | `propext`, `Classical.choice`, `Quot.sound` |
+| 165 | `Holdout623.bottcherApprox_step_diff` | `BottcherAndTelescoping.lean` | `propext`, `Classical.choice`, `Quot.sound` |
+| 166 | `Holdout623.bottcherApprox_mono` | `BottcherAndTelescoping.lean` | `propext`, `Classical.choice`, `Quot.sound` |
+| 167 | `Holdout623.bottcherApprox_strict_mono_parity` | `BottcherAndTelescoping.lean` | `propext`, `Classical.choice`, `Quot.sound` |
+| 168 | `Holdout623.slopeMat_mod_three` | `BottcherAndTelescoping.lean` | `propext`, `Classical.choice`, `Quot.sound` |
+| 169 | `Holdout623.slopeMat_det_pow3` | `BottcherAndTelescoping.lean` | `propext`, `Quot.sound` |
+| 170 | `Holdout623.slopeApply_sum_lt_pow3` | `BottcherAndTelescoping.lean` | `propext`, `Classical.choice`, `Quot.sound` |
+| 171 | `Holdout623.slopeApply_mass_ge` | `BottcherAndTelescoping.lean` | `propext`, `Quot.sound` |
+| 172 | `Holdout623.slopeSemigroup_no_integer_eigenvalue` | `BottcherAndTelescoping.lean` | `propext`, `Classical.choice`, `Quot.sound` |
+| 173 | `Holdout623.no_affine_ray_closed_evenNext` | `BottcherAndTelescoping.lean` | `propext`, `Classical.choice`, `Quot.sound` |
 
 ---
 

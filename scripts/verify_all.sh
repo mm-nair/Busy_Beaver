@@ -50,74 +50,48 @@ else
   rm -f "$REPO_ROOT/formal/.lake/build/lib/lean/Holdout623.olean"
 fi
 
-echo "[4/6] Building all Holdout623 Lean 4 modules and auditing transitive axioms..."
+echo "[4/6] Building all Holdout623 Lean 4 modules, auditing axioms, running leanchecker & Python probes..."
 BUILD_LOG="$(mktemp)"
 trap 'rm -f "$BUILD_LOG"' EXIT
 
 nix develop "$REPO_ROOT" --command bash -c '
+  set -euo pipefail
   export PATH="$HOME/.elan/bin:$PATH"
   cd "'"$REPO_ROOT"'/formal"
   echo "  Lean version: $(lean --version)"
-  lake build
-' 2>&1 | tee "$BUILD_LOG"
+  lake build 2>&1 | tee "'"$BUILD_LOG"'"
 
-AXIOM_LINES="$(grep "depends on axioms:" "$BUILD_LOG" || true)"
-AXIOM_COUNT="$(printf "%s\n" "$AXIOM_LINES" | grep -c "depends on axioms:" || true)"
-if [[ "$AXIOM_COUNT" -lt 159 ]]; then
-  echo "ERROR: Expected >= 159 #print axioms lines, got $AXIOM_COUNT" >&2
-  exit 1
-fi
-if printf "%s\n" "$AXIOM_LINES" | grep -E 'sorryAx'; then
-  echo "ERROR: sorryAx detected in transitive axiom closure!" >&2
-  exit 1
-fi
-# Check every single axiom line uses only propext, Classical.choice, Quot.sound
-BAD_AXIOMS="$(nix develop "$REPO_ROOT" --command python3 -c '
+  python3 - "'"$BUILD_LOG"'" <<'\''PY'\''
 import re, sys
 text = open(sys.argv[1]).read()
+if "sorryAx" in text:
+    print("ERROR: sorryAx detected in transitive axiom closure!", file=sys.stderr)
+    sys.exit(1)
 allowed = {"propext", "Classical.choice", "Quot.sound"}
 matches = re.findall(r"'\''([^'\'']+)'\'' depends on axioms: \[([^\]]*)\]", text, re.S)
-if len(matches) < 159:
-    print(f"Expected >=159 matches, found {len(matches)}")
+if len(matches) < 189:
+    print(f"ERROR: Expected >=189 #print axioms matches, found {len(matches)}", file=sys.stderr)
     sys.exit(1)
 for thm, axs in matches:
     items = {a.strip() for a in axs.replace("\n", " ").split(",") if a.strip()}
     extra = items - allowed
     if extra:
-        print(f"{thm}: unexpected axioms {extra}")
+        print(f"ERROR: {thm}: unexpected axioms {extra}", file=sys.stderr)
         sys.exit(1)
 print(f"  OK: Audited {len(matches)} theorems; all use subset of {{propext, Classical.choice, Quot.sound}}.")
-' "$BUILD_LOG")" || { echo "$BAD_AXIOMS" >&2; exit 1; }
-echo "$BAD_AXIOMS"
+PY
 
-echo "[5/6] Running Lean 4 kernel environment replay checker (leanchecker)..."
-if [[ "$FRESH_CHECKER" -eq 1 ]]; then
-  nix develop "$REPO_ROOT" --command bash -c '
-    export PATH="$HOME/.elan/bin:$PATH"
-    cd "'"$REPO_ROOT"'/formal"
+  echo "[5/6] Running Lean 4 kernel environment replay checker (leanchecker)..."
+  export LEAN_NUM_THREADS="${LEAN_NUM_THREADS:-4}"
+  if [[ "'"$FRESH_CHECKER"'" -eq 1 ]]; then
     lake env leanchecker --fresh Holdout623
-  '
-  echo "  OK: leanchecker --fresh Holdout623 passed (full transitive replay)."
-else
-  nix develop "$REPO_ROOT" --command bash -c '
-    export PATH="$HOME/.elan/bin:$PATH"
-    cd "'"$REPO_ROOT"'/formal"
-    for mod in Holdout623.StateInvariant Holdout623.Parity Holdout623.Shield \
-               Holdout623.Lyapunov Holdout623.Sibling568 Holdout623.Cascade \
-               Holdout623.Transducer Holdout623.RelatedCryptids \
-               Holdout623.SingleLayer Holdout623.Underflow Holdout623.Era \
-               Holdout623.Valuation Holdout623.GrowthAndAutomata \
-               Holdout623.RecoveryAndBackward Holdout623.EraFiber \
-               Holdout623.EraReturnMap Holdout623.DiagonalizedEra Holdout623; do
-      lake env leanchecker "$mod"
-    done
-  '
-  echo "  OK: leanchecker passed on all 18 Holdout623 modules."
-fi
+    echo "  OK: leanchecker --fresh Holdout623 passed (full transitive replay)."
+  else
+    lake env leanchecker Holdout623
+    echo "  OK: leanchecker Holdout623 passed (parallel replay of all 20 Holdout623 modules)."
+  fi
 
-echo "[6/6] Running independent Python cross-check & transducer/era/automata verification..."
-nix develop "$REPO_ROOT" --command bash -c '
-  set -euo pipefail
+  echo "[6/6] Running independent Python cross-check & transducer/era/automata verification..."
   export PYTHONPATH="'"$REPO_ROOT"'/experiments:${PYTHONPATH:-}"
   for probe in transducer_decomposition_probe.py \
                era_and_underflow_probe.py \
@@ -127,7 +101,10 @@ nix develop "$REPO_ROOT" --command bash -c '
                multi_era_backward_and_invariants_probe.py \
                era_closed_form_and_collision_probe.py \
                symbolic_itinerary_and_gap_probe.py \
-               bottcher_and_structural_separation_probe.py; do
+               bottcher_and_structural_separation_probe.py \
+               phase8_telescoping_and_bottcher_probe.py \
+               phase8_halting_and_cone_probe.py \
+               phase8c_multi_era_and_diophantine_probe.py; do
     python3 "'"$REPO_ROOT"'/experiments/$probe" >/dev/null
   done
 '
