@@ -159,6 +159,25 @@ void compress(int maxp = 12, int kmin = 8) {
   segs.swap(nw);
   si = newsi; off = newoff;
   merge_e();
+  for (size_t i = 0; i < segs.size(); i++) {
+    if (segs[i].wall || i == si) continue;
+    std::vector<unsigned char>& c = segs[i].c;
+    for (int side = 0; side < 2; side++) {
+      long nb = side == 0 ? (long)i - 1 : (long)i + 1;
+      if (nb < 0 || nb >= (long)segs.size() || !segs[nb].wall) continue;
+      std::vector<unsigned char>& w = segs[nb].c;
+      size_t P = w.size();
+      if (P == 0 || c.size() % P != 0 || c.empty()) continue;
+      bool all = true;
+      for (size_t q = 0; q < c.size(); q += P)
+        if (memcmp(&c[q], &w[0], P) != 0) { all = false; break; }
+      if (!all) continue;
+      segs[nb].k += c.size() / P;
+      segs[i].wall = true; segs[i].k = 0;
+      break;
+    }
+  }
+  merge_e();
 }
 
 std::string u128s(u128 v) {
