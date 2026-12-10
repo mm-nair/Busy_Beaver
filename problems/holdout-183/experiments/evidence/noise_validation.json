@@ -1,0 +1,68 @@
+{
+  "dense_reference_qubits": 3,
+  "epistemic_status": "OBSERVATION",
+  "models": {
+    "nominal": {
+      "exact_readout_distribution": [
+        0.13471750418408027,
+        0.013663147807015906,
+        0.04015805556298711,
+        0.015690060157916585,
+        0.31670609693909973,
+        0.0577026296155193,
+        0.37190875016666103,
+        0.049453750307779855
+      ],
+      "independent_trajectory_shots": 4096,
+      "limit": 0.08,
+      "max_channel_matrix_error": 1.9313977500656776e-15,
+      "presampled_empirical_distribution": [
+        0.134033203125,
+        0.014892578125,
+        0.03955078125,
+        0.015625,
+        0.3173828125,
+        0.062255859375,
+        0.370361328125,
+        0.0458984375
+      ],
+      "total_variation_distance": 0.006459373008894953
+    },
+    "pessimistic": {
+      "exact_readout_distribution": [
+        0.14310887504060738,
+        0.02207701288871167,
+        0.05561257777988742,
+        0.01955020793469454,
+        0.30605649025602455,
+        0.06537115288468959,
+        0.33225909181896807,
+        0.05596458905250658
+      ],
+      "independent_trajectory_shots": 4096,
+      "limit": 0.08,
+      "max_channel_matrix_error": 2.5738959574805875e-16,
+      "presampled_empirical_distribution": [
+        0.134033203125,
+        0.024658203125,
+        0.061279296875,
+        0.020751953125,
+        0.307373046875,
+        0.07080078125,
+        0.3310546875,
+        0.050048828125
+      ],
+      "total_variation_distance": 0.016195838334037125
+    }
+  },
+  "resources": {
+    "elapsed_seconds": 12.096,
+    "peak_process_mib": 953.086,
+    "peak_swap_mib": 0.0,
+    "peak_total_mib": 953.086,
+    "poll_interval_seconds": 0.1,
+    "rlimit_as_mib": 8192,
+    "samples": 9,
+    "total_limit_mib": 10240
+  }
+}

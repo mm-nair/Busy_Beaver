@@ -1,0 +1,97 @@
+{
+  "D_checkpoint_block_language": {
+    "candidate": "all blocks >=3, single-zero gaps, D at right boundary",
+    "configurations_tested": 86,
+    "counterexample": {
+      "blank_reachability_claimed": false,
+      "head": 10,
+      "independent_raw_replay_passed": true,
+      "initial_block_lengths": [
+        5,
+        4,
+        3
+      ],
+      "initial_head": 14,
+      "runs": [
+        [
+          -7,
+          -4
+        ],
+        [
+          -2,
+          8
+        ],
+        [
+          10,
+          10
+        ],
+        [
+          12,
+          12
+        ],
+        [
+          14,
+          15
+        ]
+      ],
+      "state": "A",
+      "step": 82
+    },
+    "finite_test_only": true,
+    "max_steps_per_configuration": 5000
+  },
+  "conjecture_alone_not_inductive": {
+    "after": {
+      "head": 1,
+      "ones": [
+        1,
+        3
+      ],
+      "state": "A"
+    },
+    "before": {
+      "head": 0,
+      "ones": [
+        0,
+        1,
+        3
+      ],
+      "state": "C"
+    },
+    "blank_reachability_claimed": false
+  },
+  "epistemic_status": "OBSERVATION",
+  "resources": {
+    "elapsed_seconds": 0.046,
+    "peak_process_mib": 22.602,
+    "peak_swap_mib": 0.0,
+    "peak_total_mib": 22.602,
+    "poll_interval_seconds": 0.1,
+    "rlimit_as_mib": 512,
+    "samples": 2,
+    "total_limit_mib": 10240
+  },
+  "window_ctl": [
+    {
+      "abstract_halt_reachable": true,
+      "edges": 50,
+      "minimum_cut": 1,
+      "nodes": 28,
+      "window": 1
+    },
+    {
+      "abstract_halt_reachable": true,
+      "edges": 160,
+      "minimum_cut": 2,
+      "nodes": 85,
+      "window": 2
+    },
+    {
+      "abstract_halt_reachable": true,
+      "edges": 516,
+      "minimum_cut": 2,
+      "nodes": 267,
+      "window": 3
+    }
+  ]
+}

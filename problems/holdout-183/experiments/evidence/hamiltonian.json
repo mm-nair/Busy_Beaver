@@ -1,0 +1,33 @@
+{
+  "all_size_one_cuts": [
+    [
+      6,
+      11
+    ]
+  ],
+  "canonical_instance_retained": true,
+  "cut_edge_labels": [
+    [
+      "(B: 1[0]0)",
+      "(C: 1[0]1)"
+    ]
+  ],
+  "cut_edges": [
+    [
+      6,
+      11
+    ]
+  ],
+  "degree_one_ising_variables": [
+    10
+  ],
+  "directed_edges": 50,
+  "energy_preserving_zero_impact_variables": [],
+  "exact_min_cut": 1,
+  "max_abs_error": 0.0,
+  "optimum_bitstring": "1111111111111101111111111",
+  "qubits": 25,
+  "random_bitstrings": 1000,
+  "seed": 183,
+  "zz_couplings": 44
+}

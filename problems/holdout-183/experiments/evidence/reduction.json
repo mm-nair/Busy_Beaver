@@ -1,0 +1,15 @@
+{
+  "all_global_minima_preserved": true,
+  "canonical_cut_edges_preserved_via_lifting": true,
+  "canonical_hardware_instance_retained": true,
+  "exact_min_cut": 1,
+  "fixed_value": 0,
+  "full_energy_landscape_preserved": false,
+  "max_abs_error": 0.0,
+  "random_reduced_bitstrings": 1000,
+  "reason": "Unique conditional minimizer; lifting inserts x_leaf=0. Higher-energy leaf assignments are excluded.",
+  "reduced_qubits": 24,
+  "reduced_zz_couplings": 43,
+  "removed_node": 11,
+  "removed_qubit": 10
+}

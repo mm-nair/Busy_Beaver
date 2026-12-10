@@ -1,0 +1,15 @@
+# Results — Holdout #183 pre-QPU preparation
+
+[OBSERVATION] Machine `1RB0LE_1RC1RB_1RD0RA_0RE---_1LF1LA_1LA1LF` was simulated for 1,000,000 raw transitions using maximal-one-run compression. Every transition in the first 50,000 steps was compared against the independent parsed raw dictionary tape: zero mismatches, including 26,179 raw moves represented by 4,825 constant-state B1/F1 run segments. Another 5,187 transitions were checked on 100 seeded random configurations.
+
+[OBSERVATION] At one million steps: state A, head −1846, 1,616 ones, 469 maximal runs. State counts: A 186,430; B 374,114; C 62,469; D 25; E 123,986; F 252,976. All 25 D visits read zero at the right boundary. There were zero B/C/D `001` observations and zero interior isolated A1 observations. All 12 isolated A1 observations were at the right edge. Exact D-checkpoint RLE lengths/gaps are preserved in `experiments/evidence/classical.json`; each observed D gap has length one. These are bounded observations, not a non-halting proof.
+
+[FALSIFIED] The all-microstep block lower bound fails at step 10, and even D-checkpoint lengths are not uniformly 3 modulo 4. The arbitrary D block configuration `[5,4,3]` violates the interior A pattern after 82 steps. See FAIL-183-03–05 and `experiments/evidence/classical_audit.json`. Window CTL for widths 1, 2, 3 still reaches abstract halting states; min-cuts are respectively 1, 2, 2.
+
+[OBSERVATION] The canonical window-1 directed graph has 28 active nodes and 50 directed edges; fixing source/halt assignments leaves 25 variables and 44 nonzero ZZ couplings. Edmonds–Karp gives exact min-cut 1. Enumerating all edge deletions shows that `(B: 1[0]0) → (C: 1[0]1)` is the only cut of size one. Direct cut, QUBO, and Ising energies agree with zero error on 1,000 seeded random strings plus the global optimum, `1111111111111101111111111` (Qiskit, most-significant-bit-first convention).
+
+[INFORMAL-PROOF] Node `(C: 1[0]1)` has one incoming variable edge and two outgoing fixed-zero sinks. Its contribution is `x_parent + (2−x_parent) x_leaf`; for either parent value, the unique minimizing leaf value is zero. Eliminating that variable preserves every global minimizer under lifting and the decoded cut edge, reducing to 24 variables/43 couplings. It does not preserve higher-energy assignments. [OBSERVATION] The conditional minimum/Ising reduction was checked on 1,000 reduced assignments with zero discrepancy. The QPU benchmark retains the full 25-variable landscape.
+
+[LEAN-LEMMA] `Holdout183.lib_ready : True` builds in Lean 4 v4.35.0-rc4, has no axioms, and passes kernel environment replay. It checks library wiring only. `MIN_AXIOM_AUDITS=1` remains correct. There is no end-to-end Lean machine theorem for this holdout.
+
+[OBSERVATION] Quantum optimization, hardware routing, noise, and final preflight measurements are recorded in `../PREFLIGHT_REPORT.md` and the small JSON evidence files. They benchmark a classically solved abstraction and provide no proof about the original machine.

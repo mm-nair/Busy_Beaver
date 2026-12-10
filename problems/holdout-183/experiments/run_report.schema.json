@@ -1,0 +1,200 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": [
+    "schema_version",
+    "mode",
+    "utc_timestamp",
+    "git_commit",
+    "backend",
+    "ibm_job_id",
+    "live_qpu_submissions",
+    "shots",
+    "selected_depth",
+    "routed_metrics",
+    "config_sha256",
+    "source_sha256",
+    "results",
+    "resources",
+    "timing_estimate",
+    "suppression",
+    "runtime_options"
+  ],
+  "properties": {
+    "schema_version": {
+      "const": 1
+    },
+    "mode": {
+      "enum": [
+        "dry-run",
+        "live"
+      ]
+    },
+    "utc_timestamp": {
+      "type": "string",
+      "format": "date-time"
+    },
+    "git_commit": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{40}$"
+    },
+    "backend": {
+      "const": "ibm_torino"
+    },
+    "ibm_job_id": {
+      "type": [
+        "null",
+        "string"
+      ]
+    },
+    "live_qpu_submissions": {
+      "enum": [
+        0,
+        1
+      ]
+    },
+    "shots": {
+      "enum": [
+        1024,
+        2048,
+        4096
+      ]
+    },
+    "selected_depth": {
+      "enum": [
+        1,
+        2
+      ]
+    },
+    "config_sha256": {
+      "type": "string",
+      "pattern": "^[a-f0-9]{64}$"
+    },
+    "source_sha256": {
+      "type": "object",
+      "minProperties": 7,
+      "additionalProperties": {
+        "type": "string",
+        "pattern": "^[a-f0-9]{64}$"
+      }
+    },
+    "routed_metrics": {
+      "type": "object",
+      "required": [
+        "cz_count",
+        "cz_depth",
+        "total_depth",
+        "active_qubits"
+      ],
+      "properties": {
+        "cz_count": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "cz_depth": {
+          "type": "integer",
+          "minimum": 1
+        },
+        "active_qubits": {
+          "const": 25
+        }
+      }
+    },
+    "resources": {
+      "type": "object",
+      "required": [
+        "peak_total_mib",
+        "peak_process_mib",
+        "peak_swap_mib",
+        "samples"
+      ],
+      "properties": {
+        "peak_total_mib": {
+          "type": "number",
+          "exclusiveMaximum": 10240
+        },
+        "peak_process_mib": {
+          "type": "number",
+          "exclusiveMaximum": 8192
+        },
+        "peak_swap_mib": {
+          "const": 0
+        },
+        "samples": {
+          "type": "integer",
+          "minimum": 1
+        }
+      }
+    },
+    "results": {
+      "type": "object",
+      "minProperties": 1,
+      "additionalProperties": {
+        "type": "object",
+        "required": [
+          "counts",
+          "statistics",
+          "decoded_best",
+          "simulation"
+        ],
+        "properties": {
+          "counts": {
+            "type": "object",
+            "minProperties": 1,
+            "patternProperties": {
+              "^[01]{25}$": {
+                "type": "integer",
+                "minimum": 1
+              }
+            },
+            "additionalProperties": false
+          },
+          "statistics": {
+            "type": "object",
+            "required": [
+              "mean_energy",
+              "std_energy",
+              "shots",
+              "hybrid_best_energy",
+              "cegar_cut_recovery_hits"
+            ]
+          },
+          "decoded_best": {
+            "type": "object",
+            "required": [
+              "polished_energy",
+              "cut_edges"
+            ]
+          }
+        }
+      }
+    }
+  },
+  "allOf": [
+    {
+      "if": {
+        "properties": {
+          "mode": {
+            "const": "dry-run"
+          }
+        }
+      },
+      "then": {
+        "properties": {
+          "ibm_job_id": {
+            "type": "null"
+          },
+          "live_qpu_submissions": {
+            "const": 0
+          },
+          "results": {
+            "required": [
+              "ideal",
+              "pessimistic"
+            ]
+          }
+        }
+      }
+    }
+  ]
+}
