@@ -201,7 +201,7 @@ if __name__ == "__main__":
 
 def from_file(T, path, word):
     with open(path) as f:
-        head, st = map(int, f.readline().split())
+        head, st = map(int, f.readline().split()[:2])
         cells = [int(c) for c in f.readline().strip()]
     return from_raw(T, cells, head, st, word, k_min=2)
 
