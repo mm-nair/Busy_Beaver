@@ -13,3 +13,7 @@
 [LEAN-LEMMA] `Holdout183.lib_ready : True` builds in Lean 4 v4.35.0-rc4, has no axioms, and passes kernel environment replay. It checks library wiring only. `MIN_AXIOM_AUDITS=1` remains correct. There is no end-to-end Lean machine theorem for this holdout.
 
 [OBSERVATION] Quantum optimization, hardware routing, noise, and final preflight measurements are recorded in `../PREFLIGHT_REPORT.md` and the small JSON evidence files. They benchmark a classically solved abstraction and provide no proof about the original machine.
+
+[OBSERVATION] Final offline preparation passes all seven gates from clean source commit `8da3ebbe0d5107ab923efa9f3dcadd60103be2ae`. Both 1,024- and 2,048-draw independent dry-runs are schema-valid, beat the uniform baseline above five sigma after trajectory correction, and recover the exact cut after polishing. Selected p*=1: pessimistic mean 9.828125, cluster z 42.03, 10/100 top-sample hits; p=2 mean 10.782959, 1/100. The minimum validated launch budget is 1,024 shots, with modeled usage 2.268804096 QPU seconds. Peak clean preflight aggregate RSS 1497.969 MiB, largest process 819.566 MiB, swap 0 MiB; no live jobs.
+
+[OBSERVATION] Uniform sampling plus polishing had a higher overall optimum-hit rate in the ideal comparison (5.054%) than p=1 (3.149%) or p=2 (3.809%). QAOA lowers raw energy but has not demonstrated an overall cut-recovery advantage. The original TM is unresolved. The complete gate receipt, tables, model assumptions, source hashes, and human launch command are in `../PREFLIGHT_REPORT.md`.

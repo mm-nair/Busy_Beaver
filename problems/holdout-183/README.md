@@ -1,5 +1,7 @@
 # Holdout #183 — IBM Heron preparation
 
+[OBSERVATION] **Offline preparation complete: seven gates pass.** Frozen p*=1, 1,024-shot launch budget, modeled QPU usage 2.268804096 seconds. See the [preflight report](PREFLIGHT_REPORT.md) for evidence and the human-only launch command.
+
 [OBSERVATION] Target: `1RB0LE_1RC1RB_1RD0RA_0RE---_1LF1LA_1LA1LF`, branch `bb6/holdout-183`. No live IBM Quantum job is authorized during this preparation.
 
 [CONJECTURE] The blank-tape machine never halts. It remains unresolved; this experiment does not prove it.
