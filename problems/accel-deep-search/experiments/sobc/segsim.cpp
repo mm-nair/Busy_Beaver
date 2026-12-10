@@ -217,7 +217,36 @@ int main(int argc, char** argv) {
   segs.push_back(e); si = 0; off = head; state = st;
   compress();
   u64 it = 0;
+  const char* evdir = getenv("FUEL_EVENT_DIR");
+  u64 lastfuel = 0;
+  int nev = 0;
   while (steps < maxsteps) {
+    if (evdir && it % 100000 == 0) {
+      u64 best = 0;
+      for (auto& s : segs) if (s.wall && s.c.size() == 6) {
+        int ones = 0; for (auto x : s.c) ones += x;
+        if (ones == 5 && s.k > best) best = s.k;
+      }
+      if (best && best != lastfuel) {
+        if (lastfuel) {
+          std::string t; long h = 0;
+          for (size_t i = 0; i < segs.size(); i++) {
+            if (i == si) h = (long)t.size() + off;
+            Seg& s = segs[i];
+            if (s.wall) for (u64 r = 0; r < s.k; r++) for (auto x : s.c) t.push_back('0' + x);
+            else for (auto x : s.c) t.push_back('0' + x);
+          }
+          char fn[4096];
+          snprintf(fn, sizeof fn, "%s/ev%03d_fuel%llu.snap", evdir, nev++, (unsigned long long)best);
+          FILE* g = fopen(fn, "w");
+          fprintf(g, "%ld %d %s\n%s\n", h, state, u128s(steps).c_str(), t.c_str());
+          fclose(g);
+          printf("EVENT %d fuel %llu at steps %s\n", nev - 1, (unsigned long long)best, u128s(steps).c_str());
+          fflush(stdout);
+        }
+        lastfuel = best;
+      }
+    }
     if (!step()) {
       printf("HALT after %s steps from snapshot, state %c\n", u128s(steps).c_str(), 'A' + state);
       summary(stdout, 2000);
