@@ -13,14 +13,15 @@
 ## 2. Current Verified State (Phase 8B & 8C Complete)
 - **Lean 4 Formalization (`formal/Holdout623/` + `formal/Holdout623.lean`)**:
   - **20 Lean modules** (`19` library modules + root `formal/Holdout623.lean`), **189 `#print axioms`-audited theorems**, all using only `{propext, Classical.choice, Quot.sound}`, verified by `lake build` and `leanchecker`.
-  - **12 independent Python verification suites** in `experiments/` (`exit code 0`).
-- **Fast Workflow Tip (Important on `/mnt/harddrive` HDD!)**:
-  - Calling `nix develop` repeatedly or running `leanchecker` 20 times sequentially reads Mathlib `.olean`s from `/mnt/harddrive` repeatedly (~10 min).
-  - For fast ~12-second single-file Lean typechecking during proof development, invoke `lean` directly with `LEAN_PATH` (first cold-cache run takes ~60s; subsequent runs with warm page cache take ~12–20s):
+  - **12 independent Python verification suites** in `problems/holdout-623/experiments/` (`exit code 0`), invoked via `problems/holdout-623/verify.sh` or `./scripts/verify_all.sh --problem holdout-623`.
+- **Fast Workflow Tip** (see also [`../../AGENTS.md`](../../AGENTS.md)):
+  - Calling `nix develop` or `leanchecker` repeatedly reads Mathlib `.olean`s from disk. For fast ~12–20s single-file Lean typechecking during proof development, use:
     ```bash
-    LEAN_PATH="/mnt/harddrive/Projects/Scraps/Busy_Beaver/upstream/cryptids/.lake/packages/subverso/.lake/build/lib/lean:/mnt/harddrive/Projects/Scraps/Busy_Beaver/upstream/cryptids/.lake/packages/MD4Lean/.lake/build/lib/lean:/mnt/harddrive/Projects/Scraps/Busy_Beaver/upstream/cryptids/.lake/packages/illuminate/.lake/build/lib/lean:/mnt/harddrive/Projects/Scraps/Busy_Beaver/upstream/cryptids/.lake/packages/Cli/.lake/build/lib/lean:/mnt/harddrive/Projects/Scraps/Busy_Beaver/upstream/cryptids/.lake/packages/batteries/.lake/build/lib/lean:/mnt/harddrive/Projects/Scraps/Busy_Beaver/upstream/cryptids/.lake/packages/Qq/.lake/build/lib/lean:/mnt/harddrive/Projects/Scraps/Busy_Beaver/upstream/cryptids/.lake/packages/aesop/.lake/build/lib/lean:/mnt/harddrive/Projects/Scraps/Busy_Beaver/upstream/cryptids/.lake/packages/proofwidgets/.lake/build/lib/lean:/mnt/harddrive/Projects/Scraps/Busy_Beaver/upstream/cryptids/.lake/packages/importGraph/.lake/build/lib/lean:/mnt/harddrive/Projects/Scraps/Busy_Beaver/upstream/cryptids/.lake/packages/LeanSearchClient/.lake/build/lib/lean:/mnt/harddrive/Projects/Scraps/Busy_Beaver/upstream/cryptids/.lake/packages/plausible/.lake/build/lib/lean:/mnt/harddrive/Projects/Scraps/Busy_Beaver/upstream/cryptids/.lake/packages/verso/.lake/build/lib/lean:/mnt/harddrive/Projects/Scraps/Busy_Beaver/upstream/cryptids/.lake/packages/mathlib/.lake/build/lib/lean:/mnt/harddrive/Projects/Scraps/Busy_Beaver/upstream/cryptids/.lake/packages/mathlib/.lake/build/lib/lean:/mnt/harddrive/Projects/Scraps/Busy_Beaver/upstream/cryptids/.lake/build/lib/lean:/mnt/harddrive/Projects/Scraps/Busy_Beaver/formal/.lake/build/lib/lean" \
-      /home/milan/.elan/toolchains/leanprover--lean4---v4.35.0-rc4/bin/lean \
-      /mnt/harddrive/Projects/Scraps/Busy_Beaver/formal/Holdout623/<Module>.lean
+    ./scripts/check_lean.sh formal/Holdout623/<Module>.lean
+    ```
+  - Run full verification for this problem before committing or opening a PR:
+    ```bash
+    ./scripts/verify_all.sh --problem holdout-623
     ```
   - **Lean Tactic Pitfalls**:
     1. Never run `omega`, `push_cast`, or multi-variable `nlinarith` when `theta`, `deltaA`, `roundsL`, `minA`, or `psi` (`WellFounded.fix` definitions) appear in hypotheses; generalize them first (`set th_n := theta β; clear_value th_n`), use `linarith only [...]` / `Nat.mul_le_mul`, or extract pure-arithmetic `private theorem` helpers (`BottcherAndTelescoping.lean`, `DigitCountAndAffRLE.lean`).

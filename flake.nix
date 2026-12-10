@@ -1,5 +1,5 @@
 {
-  description = "Autonomous Busy Beaver Research — BB(6) Holdout #623 (1RB0LE_0RC1RC_0RD1LA_1LD0LA_1LF1LC_---0LA)";
+  description = "Collaborative Busy Beaver Research — Lean 4 Formalizations & Computational Testbed";
 
   inputs = {
     nixpkgs.url = "flake:nixpkgs";

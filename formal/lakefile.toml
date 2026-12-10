@@ -1,6 +1,6 @@
-name = "Holdout623"
-version = "0.1.0"
-defaultTargets = ["Holdout623"]
+name = "BusyBeaverResearch"
+version = "0.2.0"
+defaultTargets = ["Shared", "Holdout623"]
 packagesDir = "../upstream/cryptids/.lake/packages"
 
 [leanOptions]
@@ -13,5 +13,10 @@ maxSynthPendingDepth = 3
 name = "Cryptids"
 path = "../upstream/cryptids"
 
+# Cross-problem reusable Lean lemmas (keep minimal and dependency-light).
+[[lean_lib]]
+name = "Shared"
+
+# Per-problem Lean libraries (one [[lean_lib]] per problem; add new entries at the bottom).
 [[lean_lib]]
 name = "Holdout623"
