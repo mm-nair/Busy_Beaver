@@ -178,6 +178,16 @@ int main(int argc, char **argv) {
       if (r) { printf("STOP code %d ticks %llu steps %llu\n", r, ticks, steps); break; }
       if (kd != 2) { printf("odd wall gain %lld at ticks %llu\n", kd, ticks); }
       steps += s; ticks++; full++;
+      if (getenv("BLOCKLOG")) {
+        static long lastblk = -1;
+        long best = 0, cur = 0; long i = lstart;
+        static const unsigned char w[12] = {1,0,1,1,1,1,1,1,1,1,1,0};
+        while (i + 12 <= lend) {
+          if (memcmp(L + i, w, 12) == 0) { cur++; if (cur > best) best = cur; i += 12; }
+          else { cur = 0; i++; }
+        }
+        if (best != lastblk) { printf("BLK ticks %llu block %ld\n", ticks, best); lastblk = best; fflush(stdout); }
+      }
       if (lstart > 0 && L[lstart] == 1) for (int i = 0; i < 64; i++) lpush_front();
     }
     if (report && ticks >= nextrep) {
