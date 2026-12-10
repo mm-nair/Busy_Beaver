@@ -1,7 +1,7 @@
 # Handoff Guide — BB(6) certified-acceleration deep search and sibling-certificate transfer
 
 ## 1. Current Status
-- **Lean Library**: `formal/AccelDeepSearch.lean` (sentinel only; no machine theorem yet).
+- **Lean Library**: `formal/AccelDeepSearch.lean`, 9 audited theorems. Main: `M1RB0LE.isHalt_iff_pow_two` (`1RB0LE_1LB1RC_0RF0RD_1RE0LA_1LA1RE_---0RB` halts iff some era value `X` has `X + 5 = 2^m`, `m ≥ 3`), built on the upstream `isHalt_iff_acceleration`.
 - **Last Verified State**: `problems/accel-deep-search/verify.sh` passes (S2, S3, S5 certified maps match the raw TM).
 
 ## 2. Verified Facts & Architecture

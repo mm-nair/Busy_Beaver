@@ -1,16 +1,11 @@
-/-!
-# BB(6) certified-acceleration deep search and sibling-certificate transfer (`1RB0RB_1RC0LE_1LD1LA_---0LC_1RF1LE_1RA0RA`)
+import AccelDeepSearch.PowTwoCriterion
 
-Root import and transitive-check manifest for `AccelDeepSearch`.
-Import problem modules from `formal/AccelDeepSearch/` below and add
-`#print axioms <TheoremName>` for every exported theorem.
--/
-
-namespace AccelDeepSearch
-
-/-- Placeholder sentinel; replace with real problem theorems and update MIN_AXIOM_AUDITS. -/
-theorem lib_ready : True := trivial
-
-end AccelDeepSearch
-
-#print axioms AccelDeepSearch.lib_ready
+#print axioms AccelDeepSearch.collatzHalts_iff_of_sim
+#print axioms AccelDeepSearch.collatzHalts_of_step
+#print axioms AccelDeepSearch.M1RB0LE.iter_sub2
+#print axioms AccelDeepSearch.M1RB0LE.era_sim
+#print axioms AccelDeepSearch.M1RB0LE.collatzHalts_iff_era
+#print axioms AccelDeepSearch.M1RB0LE.eraNext_eq_none_iff
+#print axioms AccelDeepSearch.M1RB0LE.collatzHalts_of_pow
+#print axioms AccelDeepSearch.M1RB0LE.collatzHalts_era_iff_pow
+#print axioms AccelDeepSearch.M1RB0LE.isHalt_iff_pow_two
