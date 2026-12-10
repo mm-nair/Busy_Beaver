@@ -1,4 +1,5 @@
 import AccelDeepSearch.PowTwoCriterion
+import AccelDeepSearch.S4Exposure
 
 #print axioms AccelDeepSearch.collatzHalts_iff_of_sim
 #print axioms AccelDeepSearch.collatzHalts_of_step
@@ -9,3 +10,8 @@ import AccelDeepSearch.PowTwoCriterion
 #print axioms AccelDeepSearch.M1RB0LE.collatzHalts_of_pow
 #print axioms AccelDeepSearch.M1RB0LE.collatzHalts_era_iff_pow
 #print axioms AccelDeepSearch.M1RB0LE.isHalt_iff_pow_two
+#print axioms AccelDeepSearch.S4.iter_sub2
+#print axioms AccelDeepSearch.S4.odd_step
+#print axioms AccelDeepSearch.S4.halts_of_pow
+#print axioms AccelDeepSearch.S4.halt_state
+#print axioms AccelDeepSearch.S4.isHalt_iff_exposure_pow_two
