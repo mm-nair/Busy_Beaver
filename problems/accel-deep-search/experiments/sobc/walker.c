@@ -68,6 +68,8 @@ int main(int argc, char **argv) {
   const char *w0 = "010111"; for (int i = 0; i < 6; i++) word[i] = w0[i] - '0';
   rlen = 1; R[0] = 0; zone = 1; pos = 0; st = 1;
   unsigned long long lastrec = 0;
+  const char *blockword = getenv("TRACE_WORD");
+  long lastcount = -1;
   for (;;) {
     if (zone == 0) {
       long p = lstart + pos;
@@ -118,6 +120,20 @@ int main(int argc, char **argv) {
         memcpy(word, o, 6); zone = 0; pos = lend - lstart - 1;
       }
       if (extends / 12 >= maxticks) { printf("LIMIT ticks %llu\n", extends / 12); break; }
+      if (blockword && pos == rlen - 1 && extends % 12 == 0 && st == 1) {
+        int wl = strlen(blockword); long cnt = 0;
+        for (long i = lstart; i + wl <= lend; i++) {
+          int ok = 1; for (int j = 0; j < wl; j++) if (L[i + j] != blockword[j] - '0') { ok = 0; break; }
+          if (ok) { cnt++; i += wl - 1; }
+        }
+        if (cnt != lastcount) {
+          lastcount = cnt;
+          long i = lstart; while (i < lend && L[i] == 0) i++;
+          printf("T %llu count %ld ", extends / 12, cnt);
+          for (; i < lend; i++) putchar('0' + L[i]);
+          printf("\n");
+        }
+      }
     }
   }
   long i = lstart; while (i < lend && L[i] == 0) i++;
