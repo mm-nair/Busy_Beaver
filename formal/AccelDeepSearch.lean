@@ -2,6 +2,7 @@ import AccelDeepSearch.PowTwoCriterion
 import AccelDeepSearch.S4Exposure
 import AccelDeepSearch.SobcTick
 import AccelDeepSearch.SobcMain
+import AccelDeepSearch.SobcReset
 import AccelDeepSearch.S2Funnel
 
 #print axioms AccelDeepSearch.collatzHalts_iff_of_sim
@@ -39,3 +40,8 @@ import AccelDeepSearch.S2Funnel
 #print axioms AccelDeepSearch.Sobc.run_fuel
 #print axioms AccelDeepSearch.Sobc.init_reaches_tick_start
 #print axioms AccelDeepSearch.Sobc.reaches_fuel_exhaustion
+#print axioms AccelDeepSearch.Sobc.eraN_run
+#print axioms AccelDeepSearch.Sobc.front_step0
+#print axioms AccelDeepSearch.Sobc.front_step16
+#print axioms AccelDeepSearch.Sobc.reset_run
+#print axioms AccelDeepSearch.Sobc.reaches_reset_end
