@@ -1,0 +1,4 @@
+import Odom1RB1RF.StackDigitScan
+
+#print axioms Odom1RB1RF.StackDigitScan.highLevelNext_eq_nextDigits
+#print axioms Odom1RB1RF.StackDigitScan.arbitrarily_delayed_halt
