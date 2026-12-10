@@ -228,7 +228,7 @@ int main(int argc, char** argv) {
         if (ones == 5 && s.k > best) best = s.k;
       }
       if (best && best != lastfuel) {
-        if (lastfuel) {
+        if (lastfuel && best < lastfuel) {
           std::string t; long h = 0;
           for (size_t i = 0; i < segs.size(); i++) {
             if (i == si) h = (long)t.size() + off;
