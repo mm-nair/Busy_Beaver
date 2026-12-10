@@ -186,7 +186,12 @@ int main(int argc, char **argv) {
           if (memcmp(L + i, w, 12) == 0) { cur++; if (cur > best) best = cur; i += 12; }
           else { cur = 0; i++; }
         }
-        if (best != lastblk) { printf("BLK ticks %llu block %ld\n", ticks, best); lastblk = best; fflush(stdout); }
+        if (best != lastblk) {
+          printf("BLK ticks %llu block %ld ", ticks, best);
+          long q = lstart; while (q < lend && L[q] == 0) q++;
+          for (; q < lend; q++) putchar('0' + L[q]);
+          printf("\n"); lastblk = best; fflush(stdout);
+        }
       }
       if (lstart > 0 && L[lstart] == 1) for (int i = 0; i < 64; i++) lpush_front();
     }
