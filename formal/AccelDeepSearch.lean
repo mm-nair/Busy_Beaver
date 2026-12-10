@@ -3,6 +3,7 @@ import AccelDeepSearch.S4Exposure
 import AccelDeepSearch.SobcTick
 import AccelDeepSearch.SobcMain
 import AccelDeepSearch.SobcReset
+import AccelDeepSearch.SobcEra2End
 import AccelDeepSearch.S2Funnel
 
 #print axioms AccelDeepSearch.collatzHalts_iff_of_sim
@@ -45,3 +46,10 @@ import AccelDeepSearch.S2Funnel
 #print axioms AccelDeepSearch.Sobc.front_step16
 #print axioms AccelDeepSearch.Sobc.reset_run
 #print axioms AccelDeepSearch.Sobc.reaches_reset_end
+#print axioms AccelDeepSearch.Sobc.conv_part1
+#print axioms AccelDeepSearch.Sobc.conv_part2
+#print axioms AccelDeepSearch.Sobc.conv_through
+#print axioms AccelDeepSearch.Sobc.era2_std_eq
+#print axioms AccelDeepSearch.Sobc.era2_tail
+#print axioms AccelDeepSearch.Sobc.reaches_era2_counter_start
+#print axioms AccelDeepSearch.Sobc.reaches_era2_exhaustion

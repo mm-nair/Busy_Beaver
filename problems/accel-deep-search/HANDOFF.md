@@ -1,8 +1,8 @@
 # Handoff Guide — BB(6) certified-acceleration deep search and the SOBC era tower
 
 ## 1. Current Status
-- **Lean Library**: `formal/AccelDeepSearch.lean`, 35 audited theorems, only standard axioms, `verify_all.sh` and `leanchecker` pass.
-- **Main Lean result**: `AccelDeepSearch.Sobc.reaches_fuel_exhaustion` (`formal/AccelDeepSearch/SobcMain.lean`): from the blank tape, holdout `1RB0LE_0RC0RA_1LD0LC_1LA0LB_1RA1LF_---0LC` reaches the fuel-exhaustion configuration `prefix · 111011 · (21 zero digits) · low 0 · tail · (010111)^((8^23-1)/7)` (`OBS-025`). Earlier Lean: exact power-of-two halting criteria for three other holdouts (`OBS-006`, `OBS-007`, `OBS-020`).
+- **Lean Library**: `formal/AccelDeepSearch.lean`, 47 audited theorems, only standard axioms, `verify_all.sh` and `leanchecker` pass.
+- **Main Lean result**: `AccelDeepSearch.Sobc.reaches_era2_exhaustion` (`formal/AccelDeepSearch/SobcEra2End.lean`): from the blank tape, holdout `1RB0LE_0RC0RA_1LD0LC_1LA0LB_1RA1LF_---0LC` reaches the end of era 2 with `J = 321163084821590067792163` zero digits and a wall of more than `8^(J+1)` copies, so it does not halt within `10^(2.9×10^23)` steps (`OBS-035`). Intermediate milestones: `reaches_fuel_exhaustion` (era 1, `OBS-025`), `reaches_reset_end` (era-1 reset, `OBS-031`). Earlier Lean: exact power-of-two halting criteria for three other holdouts (`OBS-006`, `OBS-007`, `OBS-020`).
 - **Decision status**: no holdout decided. For the SOBC machine, simulation with a symbolic wall shows era 1 and era 2 end in conversion, not halt (`OBS-026`..`OBS-030`). Era 3 needs the digestion of a `[1,9]` block of about 3×10^23 words, which looks Collatz-like (`CONJ-002`).
 
 ## 2. Verified Facts & Architecture
@@ -16,6 +16,6 @@
 
 ## 4. Concrete Next Steps
 1. Era 3 of the SOBC machine: characterize how a reset digests a `[1,9]^r` block (absorption times via `walkerd` with `BLOCKLOG=1`) and look for an arithmetic rule. A rule computable for `r ≈ 3×10^23` would decide the machine.
-2. Extend the Lean proof through the era-1 reset (the reset is a standard counter except about 16 deep borrows into the prefix, `OBS-026`), the copy-by-copy conversion (induction on wall copies) and era 2 (reuse `run_fuel`), giving a formal lower bound near `10^(10^23)` steps.
+2. Done: Lean covers eras 1 and 2 (`OBS-035`). Formalizing the era-2 reset would need about 1.8×10^10 ticks with millions of distinct front states, so it calls for a certified fast evaluator, not generated lemmas.
 3. Shift-overflow siblings (`experiments/data/sobc_holdouts.txt`): `1RB0RE_1LC0RA_1LD0LC_0LE0LB_1RA1RF_0LC---` is claimed to halt by shok-ing/bb6, but its Rocq proof is conditional on about 6.7×10^5 unchecked GPU claims, so a full formal proof needs about 10^11 or more kernel operations.
-4. Accelerated scan of all 515 holdouts (`segsimc4`, 120 s each) for halts beyond plain simulation range.
+4. Done: accelerated scan of all 515 holdouts (`segsimc4`, 120 s each) found no halt (`OBS-034`).

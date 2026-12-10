@@ -1,3 +1,4 @@
+import re
 import sys
 
 TM = "1RB0LE_0RC0RA_1LD0LC_1LA0LB_1RA1LF_---0LC"
@@ -129,13 +130,76 @@ def render(snap, form):
         return f"({left_expr(segs, si, None)} <{{{{{st}}}}} {right_expr(segs, si, None)})"
     if form == "exitR":
         return f"({left_expr(segs, si, None)} {{{{{st}}}}}> {right_expr(segs, si, None)})"
+    if form == "afterCR":
+        return render((snap[0], snap[1] + 1, snap[2], snap[3]), "on")
     if form == "afterR":
         return f"({left_expr(segs, si + 1, None)} {{{{{st}}}}}> {right_expr(segs, si + 1, None)})"
     raise ValueError(form)
 
 
-def run(tape, stop, max_steps=10 ** 6):
+class ChainFail(RuntimeError):
+    def __init__(self, msg, events, used):
+        RuntimeError.__init__(self, msg)
+        self.events = events
+        self.used = used
+
+
+def carry_right(state, c, word):
+    t = list(c) + list(word)
+    d = len(c)
+    size = len(t)
+    pos = d
+    st = state
+    n = 0
+    while 0 <= pos < size:
+        tr = TABLE[(st, t[pos])]
+        if tr is None:
+            return None
+        v, dd, ns = tr
+        t[pos] = v
+        pos += dd
+        st = ns
+        n += 1
+        if n > 2000:
+            return None
+    if pos < size or st != state or t[size - d:] != list(c):
+        return None
+    return t[:size - d]
+
+
+def carry_left(state, word, c):
+    t = list(word) + list(c)
+    w = len(word)
+    pos = w - 1
+    st = state
+    n = 0
+    while 0 <= pos < len(t):
+        tr = TABLE[(st, t[pos])]
+        if tr is None:
+            return None
+        v, dd, ns = tr
+        t[pos] = v
+        pos += dd
+        st = ns
+        n += 1
+        if n > 2000:
+            return None
+    if pos >= 0 or st != state or t[:len(c)] != list(c):
+        return None
+    return t[len(c):]
+
+
+def peel_var(v):
+    m = re.fullmatch(r"\((\w+) \+ (\d+)\)", v)
+    if not m or int(m.group(2)) < 1:
+        return None
+    p = int(m.group(2)) - 1
+    return "(%s + %d)" % (m.group(1), p) if p > 0 else "(%s + 0)" % m.group(1)
+
+
+def run(tape, stop, max_steps=10 ** 6, allow_peel=False):
     events = [("start", tape.snapshot(), "on")]
+    tape.peels_pending = 0
     segs = tape.segs
     used = {}
     steps = 0
@@ -148,7 +212,7 @@ def run(tape, stop, max_steps=10 ** 6):
         b = s[1][tape.off]
         tr = TABLE[(tape.state, b)]
         if tr is None:
-            events.append(("halt", tape.snapshot(), "on"))
+            events.append(("halt", tape.snapshot(), "on", tape.peels_pending))
             return events, used
         v, d, ns = tr
         s[1][tape.off] = v
@@ -161,15 +225,47 @@ def run(tape, stop, max_steps=10 ** 6):
             if tape.si == len(segs) - 1:
                 s[1].append(0)
                 if stop(tape, "extend"):
-                    events.append(("end", tape.snapshot(), "on"))
+                    events.append(("end", tape.snapshot(), "on", tape.peels_pending))
+                    tape.peels_pending = 0
                     return events, used
                 continue
             j = tape.si + 1
             if segs[j][0] == "blk":
-                events.append(("exitR", (tape.snapshot()[0], j, None, STATES[tape.state]), "exitR"))
+                events.append(("exitR", (tape.snapshot()[0], j, None, STATES[tape.state]), "exitR", tape.peels_pending))
+                tape.peels_pending = 0
                 out = chain(tape.state, segs[j][1], 1)
                 if out is None:
-                    raise RuntimeError("no right chain over block %d in state %s" % (j, STATES[tape.state]))
+                    done = False
+                    for d in range(1, 13):
+                        if d > len(s[1]):
+                            break
+                        c = s[1][len(s[1]) - d:]
+                        o = carry_right(tape.state, c, segs[j][1])
+                        if o is None:
+                            continue
+                        events.pop()
+                        s[1] = s[1][:len(s[1]) - d]
+                        segs.insert(j, ["lit", list(c)])
+                        j += 1
+                        events.append(("exitR", (tape.snapshot()[0], j, None, STATES[tape.state]), "exitR"))
+                        name = "carryR_%s_%s_%s" % (STATES[tape.state], text(c), text(segs[j][1]))
+                        used[name] = ("carryR", STATES[tape.state], text(c), text(segs[j][1]), text(o))
+                        segs[j][1] = list(o)
+                        if j + 1 >= len(segs):
+                            segs.append(["lit", []])
+                        segs[j + 1][1][0:0] = list(c)
+                        del segs[j - 1]
+                        j -= 1
+                        if len(segs[j + 1][1]) == d:
+                            segs[j + 1][1].append(0)
+                        tape.si = j + 1
+                        tape.off = d
+                        events.append(("carryR", (tape.snapshot()[0], j, d, STATES[tape.state]), "afterCR", name, j, d))
+                        done = True
+                        break
+                    if done:
+                        continue
+                    raise ChainFail("no right chain over block %d in state %s" % (j, STATES[tape.state]), events, used)
                 name = "chainR_%s_%s" % (STATES[tape.state], text(segs[j][1]))
                 used[name] = (STATES[tape.state], 1, text(segs[j][1]), text(out))
                 segs[j][1] = out
@@ -190,8 +286,19 @@ def run(tape, stop, max_steps=10 ** 6):
                 raise RuntimeError("fell into symbolic left context")
             j = tape.si - 1
             if segs[j][0] == "blk":
-                events.append(("enterL", (tape.snapshot()[0], j, None, STATES[tape.state]), "enterL"))
+                events.append(("enterL", (tape.snapshot()[0], j, None, STATES[tape.state]), "enterL", tape.peels_pending))
+                saved_peels = tape.peels_pending
+                tape.peels_pending = 0
                 out = chain(tape.state, segs[j][1], -1)
+                if out is None and allow_peel and peel_var(segs[j][2]):
+                    events.pop()
+                    tape.peels_pending = saved_peels
+                    segs[j][2] = peel_var(segs[j][2])
+                    word = list(segs[j][1])
+                    segs[tape.si][1][0:0] = word
+                    tape.off = len(word) - 1
+                    tape.peels_pending += 1
+                    continue
                 if out is None:
                     raise RuntimeError("no left chain over block %d in state %s" % (j, STATES[tape.state]))
                 name = "chainL_%s_%s" % (STATES[tape.state], text(segs[j][1]))
@@ -207,7 +314,25 @@ def run(tape, stop, max_steps=10 ** 6):
                 tape.off = len(segs[j][1]) - 1
 
 
-def chain_lemma(name, state, direction, word, out):
+def chain_lemma(name, state, direction, word, out=None, extra=None):
+    if state == "carryR":
+        st, c, w, o = direction, word, out, extra
+        C = lean_list(list(c[::-1]))
+        W = lean_list(list(w))
+        O = lean_list(list(o[::-1]))
+        return f"""theorem {name} (k : ℕ) (l r : ListBlank (Fin 2)) :
+    ((l <+ {C}) {{{{{st}}}}}> (({W} ^ k) +> r)) [target]⊢* (((l <+ ({O} ^ k)) <+ {C}) {{{{{st}}}}}> r) := by
+  induction k generalizing l r with
+  | zero => bb_refl
+  | succ k ih =>
+    have h1 : ((l <+ {C}) {{{{{st}}}}}> (({W} ^ (k + 1)) +> r)) [target]⊢⁺
+        (((l <+ {O}) <+ {C}) {{{{{st}}}}}> (({W} ^ k) +> r)) := by
+      rw [ListBlank.append_pow_succ]
+      bb_steps
+    have h2 := ih (l <+ {O}) r
+    rw [ListBlank.append_pow_succ'] at h2
+    exact (h1.trans_star h2).to_star
+"""
     if direction == 1:
         a = lean_list(list(word))
         b = lean_list(list(out[::-1]))
@@ -252,6 +377,16 @@ def macro_lemma(name, variables, events, start_form="on", end_form="on"):
     for idx in range(len(events) - 1):
         a, b = events[idx], events[idx + 1]
         h = f"h{idx}"
+        if b[0] == "carryR":
+            segs0 = a[1][0]
+            segs0 = [(x[0], cells(x[1])) + ((x[2],) if x[0] == "blk" else ()) for x in segs0]
+            jb = a[1][1]
+            var = segs0[jb][2]
+            left = left_expr(segs0, jb - 1, None)
+            right = right_expr(segs0, jb + 1, None)
+            lines.append(f"  have {h} := {b[3]} {var} {left} {right}")
+            pieces.append((h, "star"))
+            continue
         if b[0] in ("chainL", "chainR"):
             segs, j = b[1][0], b[4]
             segs = [(s[0], cells(s[1])) + ((s[2],) if s[0] == "blk" else ()) for s in segs]
@@ -262,6 +397,9 @@ def macro_lemma(name, variables, events, start_form="on", end_form="on"):
             pieces.append((h, "star"))
         else:
             lines.append(f"  have {h} : {render(a[1], a[2])} [target]⊢⁺ {render(b[1], b[2])} := by")
+            npeel = b[3] if len(b) > 3 and isinstance(b[3], int) else 0
+            for _ in range(npeel):
+                lines.append("    rw [ListBlank.append_pow_succ]")
             lines.append("    bb_steps")
             pieces.append((h, "plus"))
     expr, kind = pieces[0]
