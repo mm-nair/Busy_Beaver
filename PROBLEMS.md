@@ -16,6 +16,7 @@ Status legend:
 | Slug | Machine / Name | TM Standard Text | Family / Source | Branch | Directory | Lean Library | Status | Verified Summary |
 |---|---|---|---|---|---|---|---|---|
 | `holdout-623` | BB(6) Holdout `#623` (+ `#568`, `#746`, `#644`) | `1RB0LE_0RC1RC_0RD1LA_1LD0LA_1LF1LC_---0LA` | BB(6) `FixedArityReduction` (`cryptids`) | `main` (continue on `bb6/holdout-623`) | [`problems/holdout-623/`](./problems/holdout-623/README.md) | [`Holdout623`](./formal/Holdout623.lean) | `OPEN` | 20 Lean modules, **189 audited theorems** (Phase 8C complete); parity shield, Era-Return map, Böttcher/telescoping, Two-DFA CTL & AffRLE/cone impossibility, `#568` bisimulation, `#746`/`#644` exact targets. |
+| `holdout-116` | BB(6) Holdout `#116` | `1RB1LF_1RC1RF_0LD1RE_---1LC_0RB1RE_1LA0LE` | BB(6) `FixedArityReduction` (`cryptids`) | `bb6/holdout-116` | `problems/holdout-116/` | `Holdout116` | `IN-PROGRESS` | Doubling-chain law, exact chain-end outcomes and infinite family of halting chain starts `C0(0, 2^(i+4) - 2i - 9)` in Lean (14 audited theorems). |
 | `m-1RB1RF_1LC0RE` | BB(6) Odometer Stack-Digit Holdout | `1RB1RF_1LC0RE_1RD0LC_0LB0RA_1LD1RD_1RB---` | BB(6) `OdometerReduction` (`cryptids`) | `bb6/m-1RB1RF_1LC0RE` | `problems/m-1RB1RF_1LC0RE/` *(on branch)* | `Odom1RB1RF` *(on branch)* | `IN-PROGRESS` | 2 audited Lean theorems (`highLevelNext_eq_nextDigits`, `arbitrarily_delayed_halt`); collision-jump simulator cross-checked; blank-tape gap-congruence conjecture falsified at interaction 124,075. |
 
 ---
