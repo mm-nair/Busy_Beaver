@@ -1,6 +1,8 @@
 import Holdout116.Chain
 import Holdout116.SecondStack
 import Holdout116.HaltSet
+import Holdout116.Micro
+import Holdout116.Parity
 
 /-!
 # BB(6) Holdout #116 (`1RB1LF_1RC1RF_0LD1RE_---1LC_0RB1RE_1LA0LE`)
@@ -32,3 +34,14 @@ Root import and transitive-check manifest for `Holdout116`.
 #print axioms Holdout116.evalM_false_none
 #print axioms Holdout116.c0_halt_iff
 #print axioms Holdout116.isHalt_iff_reach_halt_pair
+#print axioms Holdout116.c0_reflect
+#print axioms Holdout116.c1_reflect
+#print axioms Holdout116.c0_push
+#print axioms Holdout116.c1_pop
+#print axioms Holdout116.evalM_oddLow_false_odd
+#print axioms Holdout116.evalM_oddLow_true
+#print axioms Holdout116.evalM_c0_odd_even
+#print axioms Holdout116.c1_oddLow
+#print axioms Holdout116.c0_odd_pred
+#print axioms Holdout116.odd_c0_origin
+#print axioms Holdout116.isHalt_iff_odd_chain_start
