@@ -44,3 +44,13 @@ Front S levels with `m ∈ {0,…,4}`: block `m+2` needs `m ≥ 0` in `stackL`, 
 2. Generate turnaround lemmas (X class × deepest class) and end lemmas (per carry type) with gen431b plus a WATCH at first arrival at the next separator.
 3. Handle the front S level with `m0 ∈ {0, 1}`, which needs special left- and right-pass pieces.
 4. Define the invariant `P` (hub, `3x+5y ≥ 33`, junk in `H` as a level list). Prove strip, y=1, y=0, sweep and y=2 closure, then `IsNotHalt.of_reachesPlus_invariant` and the initial reach from blank.
+
+## 5. Findings since commit 6717bd0 (scripts in `experiments/leangen/`)
+- `End.lean` (`end_raw`, not yet registered): `(l {{C}}> ([1] +> default)) ⊢⁺ ((l <+ [1,0,1,1]) {{A}}> default)`.
+- Head of the pass (hub level plus front S level `(m0,2)`, stopping in state B on entry to the stack below; `STOPLEFT` hook in gen431b): the right side becomes `[sep] ++ w(m0) ++ P^(x-2) +> [1] +> default`, where `w(m0) = P^(m0-2) ++ [sep]` for `m0 ≥ 2`, `w(1) = [1,0,1,0,0]` and `w(0) = [1,0,0]`.
+- Better turnaround (15 X classes, `mX ∈ {0,1,≥2}`, `jX ∈ {0,3,4,5,≥6}`): stop at first arrival at the deepest chunk's separator. The carry is then either C (= cg) or A with ctx `[1,1,0]` (new carry `ca`). `rstep` from ca: n ≥ 3 gives cg, n = 2 gives cb, n = 1 gives cd, n = 0 gives E (new).
+- Piece structure: `routL c n = N(n) ++ F(c)`, where:
+  - `N(3) = [1,0]^3`, `N(4) = [1,0]^4`, `N(k+5) = [1,1]^k ++ [1,0]^7`;
+  - `F(cg) = [1,1,1]`, `F(cd) = [0,1,0,1,0,1,0]`, `F(cb) = [1,1,0,1,0,1,0]`.
+- The carry comes from the previous chunk, so pieces regroup into levels `(10)^6 1^a(n) 0` with `a(3) = 0`, `a(4) = 2`, `a(n) = 2n−6`. Deep S outputs therefore only come from `n = 4`, as `(6,2)`, which keeps the family where deep S levels have `m ≥ 5` closed.
+- Final phase (front plus x chunk plus end, `fgen.py`) works with a one-chunk context except when a front with `m0 ∈ {1,4}` follows an n=4 chunk. Then the machine makes one extra back-and-forth sweep over the maximal run of n=4 pieces, about 140 steps per level, linear in the run length (`junksys` probe). That sweep needs its own induction lemma over the n=4 run.

@@ -6,6 +6,7 @@ STATES = "ABCDEF"
 RIGHT = ["default"]
 LEFT = ["l"]
 WATCH = [None]
+STOPLEFT = [False]
 
 
 def parse(tm):
@@ -145,6 +146,8 @@ def render(snap, form):
         return f"({left_expr(segs, si, None)} {{{{{st}}}}}> {right_expr(segs, si, None)})"
     if form == "afterCR":
         return render((snap[0], snap[1] + 1, snap[2], snap[3]), "on")
+    if form == "fellL":
+        return f"({LEFT[0]} <{{{{{st}}}}} {right_expr(segs, 0, None)})"
     if form == "afterR":
         return f"({left_expr(segs, si + 1, None)} {{{{{st}}}}}> {right_expr(segs, si + 1, None)})"
     raise ValueError(form)
@@ -337,6 +340,9 @@ def run(tape, stop, max_steps=10 ** 6, allow_peel=False):
                     segs[0][1].insert(0, 0)
                     tape.off = 0
                     continue
+                if STOPLEFT[0]:
+                    events.append(("fellL", (tape.snapshot()[0], 0, None, STATES[tape.state]), "fellL", tape.peels_pending))
+                    return events, used
                 raise RuntimeError("fell into symbolic left context")
             j = tape.si - 1
             if segs[j][0] == "blk":
