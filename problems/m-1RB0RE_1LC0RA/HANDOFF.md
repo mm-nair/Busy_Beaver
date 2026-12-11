@@ -5,7 +5,10 @@
 ## 1. Current Status
 - **Problem**: BB(6) Holdout Junk-Stack Bouncer (`1RB0RE_1LC0RA_0LD1LB_1LA1LE_0LB0LF_1LD---`), line 431 of the 515 list.
 - **Lean Library**: `formal/M1RB0RE.lean` (`formal/M1RB0RE/`). Everything is about the mirrored machine `target`; `isNotHalt_holdout_of_mirror` transfers the result.
-- **Last Verified State**: 2026-12-11, `verify_all.sh` passes with 17 audits. `Stack.lean` (stackL_step, stackR_step) compiles but is not yet registered.
+- **Last Verified State**: 2026-12-11, commit f5efaa9, `verify_all.sh` passes with 23 audits.
+  - `Stack.lean`: `stackL`, `lout`, `leftPass` (induction), `rchunks`, `lout_eq`.
+  - `StackR.lean`: 9 generated return-pass steps.
+  - `StackRun.lean`: `Carry` (cg, cd, cb), `rstep` (dispatcher for blocks ≥ 3), `rightPass` (induction), `routAll`, `finalC`.
 
 ## 2. Verified Facts & Architecture
 - `hub x y l := (l <+ [0] <+ 1^y <+ [1,0]^x) {{A}}> default`. Junk `l` is nearest-first.
@@ -28,6 +31,15 @@
 - The abstract closure with 2 or 3 explicit front levels fails only at S stacks. Do not enumerate stacks as cases; use induction (above).
 
 ## 4. Concrete Next Steps
+Pipeline for `y = 2` with the S stack. Write `hub (x'+2) 2 (stackL ms Xp) = stackL (x'::ms) Xp {{A}}> default`, then:
+- one step to `stackL (x'::ms) Xp <{{B}} ([1] +> default)`;
+- `leftPass`, giving `Xp <{{B}} rchunks (reverse (x'::ms)) ([1] +> default)`;
+- turnaround (to generate): `Xp <{{B}} ([sep] +> P^nd +> T) ⊢⁺ (Xp' <+ ctx c) {{c.st}}> T`;
+- `rightPass` over the remaining chunks, ending with the x chunk (generic, carry cg);
+- end lemma (to generate): `L {{C}}> ([1] +> default)`, giving `... <+ [1,0,1,1] {{A}}> default`, i.e. `hub 1 (2x-11) J'`.
+Open design problem: re-parse the `routAll` output into a level list, `enc lv = foldr (enc rest <+ [0] <+ 1^j <+ P^m)`. Level boundaries sit inside the `routL` pieces: a piece is `1^a ++ [0] ++ P^6 ++ 1^3`-like, and its trailing ones merge with the next piece. Define an output-level function with one-piece lookahead and prove `routAll = enc` by induction.
+Front S levels with `m ∈ {0,…,4}`: block `m+2` needs `m ≥ 0` in `stackL`, so `m_orig ≥ 2`. Chunk classes `n ∈ {0,1,2}` need extra `rstep` variants. `m_orig ∈ {0,1}` needs a separate encoding.
+
 1. Write `Stack.lean`: `stackL`/`lout` definitions and `leftPass` by induction, the `rchunks` reversal lemma, and right-pass carry lemmas generated from `rclose.py` with an induction over the chunk list.
 2. Generate turnaround lemmas (X class × deepest class) and end lemmas (per carry type) with gen431b plus a WATCH at first arrival at the next separator.
 3. Handle the front S level with `m0 ∈ {0, 1}`, which needs special left- and right-pass pieces.
