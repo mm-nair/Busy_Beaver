@@ -15,10 +15,11 @@ def gen_step(name,segs,si,off,state,variables,watch,suffix):
         lem=lem.replace(cname+" ",nn+" ")
     return chains,lem,ev
 out=["import M1RB0RE.Reset0","","namespace M1RB0RE","","open BusyBeaver SixState Turing",""]
-ch,lem,ev=gen_step("scanL_step",[("lit","1"),("blk","10","(m + 3)"),("lit","1"),("blk","01","(k + 2)")],2,0,0,["m","k"],lambda t: t.si==0 and t.state==0,"_sc")
+ch,lem,ev=gen_step("scanL_step",[("lit","1"),("blk","10","(m + 1)"),("lit","1"),("blk","01","(k + 2)")],2,0,0,["m","k"],lambda t: t.si==0 and t.state==0,"_sc")
+chR,lemR,evR=gen_step("scanR_step",[("lit","0101010"),("blk","01","(n + 5)"),("lit","")],0,0,1,["n"],lambda t: t.si==2,"_scR")
 conv="""theorem left_head_eq (q : Fin 6) (a : Fin 2) (l R : ListBlank (Fin 2)) :
     ((ListBlank.cons a l) <{{q}} R) = (l {{q}}> (ListBlank.cons a R)) := by
   simp [ListBlank.head_cons, ListBlank.tail_cons]
 """
-out+=[conv]+ch+[lem,"end M1RB0RE"]
+out+=[conv]+ch+[lem]+chR+[lemR,"end M1RB0RE"]
 open(sys.argv[1],"w").write("\n".join(out)+"\n")

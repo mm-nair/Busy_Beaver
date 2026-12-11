@@ -17,3 +17,4 @@ import M1RB0RE.Scan
 #print axioms M1RB0RE.reset0
 #print axioms M1RB0RE.scanL_step
 #print axioms M1RB0RE.left_head_eq
+#print axioms M1RB0RE.scanR_step

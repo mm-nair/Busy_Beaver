@@ -53,3 +53,7 @@ Machine `1RB0RE_1LC0RA_0LD1LB_1LA1LE_0LB0LF_1LD---`: line 431 of the 515-holdout
   - **Length.** A whole reset lengthens the tape by exactly 6 cells, for every input tested.
   - **Not local.** The output is not a sliding-block code of the input, in either alignment, up to radius 15. Where the alternation patches end up depends on where the left pass turned. So the right pass needs its own sequential-transducer description with step lemmas.
   - **Output junk.** It includes shapes such as `(01)^6 0 (01)^7` and `(01)^7 (10)^7`, so during junk phases the right half is not `00`-free.
+- **`OBS-011`** `[LEAN-LEMMA]` / `[OBSERVATION]` (`formal/M1RB0RE/Scan.lean`, `experiments/leangen/minerR3.py`): both reset passes in cell form, mirrored orientation.
+  - `scanL_step` now holds for every segment size `m + 1 ≥ 1`. Starting from `(l <+ [1] <+ (01)^(m+1)) {{A}}> ([1] +> (01)^(k+2) +> r)`, A reaches the next separator. The converted part grows by the unit `(01)^(m+1) 0`. After the left pass the converted part is `(01)^(a_n) 0 … (01)^(a_1) 0` followed by the base `(10)^x 1`, one unit per junk segment of size `a_i`, up to small offsets at both ends.
+  - `scanR_step`: `l {{B}}> ([0,1,0,1,0,1,0] +> (01)^(n+5) +> r) ⊢⁺ (l <+ [1111 (01)^6 0] <+ (11)^n) {{B}}> r`. In unit terms the right pass maps each unit `(01)^a 0` to `1^(2a−12) (01)^6 0`, preserving length.
+  - Units shorter than about 6 to 8 pairs overlap the previous patch and need special lemmas. The patterns come from `minerR3.py`: `n = 1` does not peel the next block, `n = 0` walks back left.
