@@ -23,8 +23,8 @@ def explore(y,kc,w,depth,out):
         return
     out.append((y,kc,w,r))
 stats={}
-for y in (0,1,2):
-    for kc in list(range(K0))+["sym"]:
+for y in (1,2):
+    for kc in (["sym"] if len(sys.argv)>3 else list(range(K0))+["sym"]):
         out=[]
         explore(y,kc,"",DEPTH,out)
         for (yy,k,w,r) in out:

@@ -1,6 +1,7 @@
 import M1RB0RE.Sweep
 import M1RB0RE.Hub
 import M1RB0RE.Mirror
+import M1RB0RE.Reset0
 
 #print axioms M1RB0RE.chainL_B_01
 #print axioms M1RB0RE.carryR_A_1_10
@@ -9,3 +10,7 @@ import M1RB0RE.Mirror
 #print axioms M1RB0RE.step_mirrorCfg
 #print axioms M1RB0RE.multiStep_mirrorCfg
 #print axioms M1RB0RE.isNotHalt_holdout_of_mirror
+#print axioms M1RB0RE.decomp_ones
+#print axioms M1RB0RE.ones_pair_pow
+#print axioms M1RB0RE.reset0_raw
+#print axioms M1RB0RE.reset0
