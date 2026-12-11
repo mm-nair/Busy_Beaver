@@ -72,3 +72,13 @@ Machine `1RB0RE_1LC0RA_0LD1LB_1LA1LE_0LB0LF_1LD---`: line 431 of the 515-holdout
   - A mutation hill-climb over `W` then finds a halting `W` for 36 of them.
   - Survivors with bounded-looking crossings: holdout 431 together with `1RB1RE_1LC0LE_1RD0LB_0RA1RC_0RC0RF_1RA---`, and the pair `1RB0LD_0RC1RA_1RD1RE_1LA0LE_0RA0RF_1RC---` / `1RB---_1RC1RE_1LD0LE_1RF0LC_0RD0RA_0RB1RD`. Each pair has identical statistics, which suggests the same machine up to relabelling and mirroring.
   - For both survivors the hub looks closed for every `W`, but adversarial crossings keep growing (46 and 70), so bounded-crossing certificates do not apply to the full hub family.
+- **`OBS-016`** `[OBSERVATION]` (`experiments/randjunk.py`): reachable junk under random residue sequences.
+  - Setup: about 720,000 reset cycles, using the exact learned reset rules with uniformly random residues `Y mod 3`.
+  - The junk takes only about 10 shapes: empty, `(01)^m 1^k`, `(01)^m`, `010 1^k`, `0 1^k`, `(01)^m 1`, `(01)^m 11`, `0101`, `01`, and a rare two-segment shape `(01)^7 1^K (01)^7 1^3` with `K` around 100.
+  - No reset ever scanned past a single-`1` separator.
+  - Rare branches remain possible. In the two-segment shape `K` falls by 3 on each `Y ≡ 2` cycle and is erased only on a `Y ≡ 1` cycle. With `K ≡ 1 (mod 3)`, reaching `K = 1` needs about `K/3` consecutive residues of 2 before any 1, about `10^-13` per occurrence. Whether the real `×10/3` orbit ever does this is a Mahler-type question.
+  - So a proof restricted to the reachable junk family would need number theory. The clean target is combinatorial.
+- **`CONJ-002`** `[CONJECTURE]` (the combinatorial core): for every finite word `W`, the configuration `0^∞ A>0 1 0 W 0^∞` reaches another configuration of the same form without halting.
+  - With `isNotHalt_holdout_of_mirror` and `IsNotHalt.of_reachesPlus_invariant`, this implies that holdout 431 never halts. It needs no number theory.
+  - Evidence: 100,000 random words (`OBS-012`), adversarial multi-cycle runs, and hill-climbing over `W`, which never found a halt.
+  - The obstacle to a proof is that, for adversarial `W`, a single bounce runs nested inner bouncer regimes with unbounded crossings (`FAIL-004`).
