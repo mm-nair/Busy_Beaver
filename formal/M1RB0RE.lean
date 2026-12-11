@@ -7,8 +7,10 @@ import M1RB0RE.Norm
 import M1RB0RE.Y2A
 import M1RB0RE.Stack
 import M1RB0RE.StackR
+import M1RB0RE.Turn2
 import M1RB0RE.StackRun
 import M1RB0RE.Turn
+import M1RB0RE.End
 
 #print axioms M1RB0RE.chainL_B_01
 #print axioms M1RB0RE.carryR_A_1_10
@@ -35,3 +37,6 @@ import M1RB0RE.Turn
 #print axioms M1RB0RE.rightPass
 #print axioms M1RB0RE.turn_raw_g_g_g
 #print axioms M1RB0RE.turn_raw_0_0_3
+#print axioms M1RB0RE.end_raw
+#print axioms M1RB0RE.turn2_raw_g_g
+#print axioms M1RB0RE.rstep_raw_ca_g
