@@ -46,3 +46,10 @@ Machine `1RB0RE_1LC0RA_0LD1LB_1LA1LE_0LB0LF_1LD---`: line 431 of the 515-holdout
   With `sweep`, every hub with `y = 0` or `y ≥ 3` reaches another hub. Left: `y ∈ {1, 2}`.
   - `experiments/leangen/dtree3.py` with `k ≥ 8` symbolic resolves every leaf except scans through junk segments joined by a single `1`.
   - A generator run with two symbolic segments shows that such a scan is a chain of block chains with one small literal step at each separator. So these cases reduce to a per-segment pass lemma plus induction over the list of segment lengths.
+- **`OBS-010`** `[OBSERVATION]` (`experiments/leangen/minerL.py`, `segmap.py`, `lenmap.py`, `slide.py`): structure of the `y ∈ {1, 2}` resets, in the mirrored orientation.
+  - **Left pass, uniform.** A walks left over the junk segments. At each single-`1` separator, `1 (10)^a [1] 0101 r` becomes `[1] (01)^a 01010 r`, for every `a ≥ 1`. Lean: `scanL_step` in `formal/M1RB0RE/Scan.lean`, for symbolic `a`.
+  - **Turn.** The pass turns at the terminator (`00`, `11…` or `100`).
+  - **Right pass.** B converts `01` to `11`. At each separator marker it rewrites a 17-cell window, using five extra copies of the next block, into `1111 (01)^6 0`.
+  - **Length.** A whole reset lengthens the tape by exactly 6 cells, for every input tested.
+  - **Not local.** The output is not a sliding-block code of the input, in either alignment, up to radius 15. Where the alternation patches end up depends on where the left pass turned. So the right pass needs its own sequential-transducer description with step lemmas.
+  - **Output junk.** It includes shapes such as `(01)^6 0 (01)^7` and `(01)^7 (10)^7`, so during junk phases the right half is not `00`-free.

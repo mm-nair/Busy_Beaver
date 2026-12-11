@@ -3,6 +3,8 @@ import sys
 
 TM = "1LB0LE_1RC0LA_0RD1RB_1RA1RE_0RB0RF_1RD---"
 STATES = "ABCDEF"
+RIGHT = ["default"]
+WATCH = [None]
 
 
 def parse(tm):
@@ -105,7 +107,7 @@ def right_expr(segs, from_seg, from_off):
                 parts.append(lean_list(s[1]))
         else:
             parts.append(block_pow(s[1], s[2]))
-    expr = "default"
+    expr = RIGHT[0]
     for p in reversed(parts):
         expr = f"({p} +> {expr})"
     return expr
@@ -114,7 +116,7 @@ def right_expr(segs, from_seg, from_off):
 def render(snap, form):
     segs, si, off, st = snap
     segs = [(s[0], cells(s[1])) + ((s[2],) if s[0] == "blk" else ()) for s in segs]
-    if segs and segs[-1][0] == "lit":
+    if segs and segs[-1][0] == "lit" and RIGHT[0] == "default":
         last = list(segs[-1][1])
         keep = (off + 1) if (form == "on" and si == len(segs) - 1) else 0
         while len(last) > keep and last[-1] == 0:
@@ -219,6 +221,10 @@ def run(tape, stop, max_steps=10 ** 6, allow_peel=False):
         tape.off += d
         tape.state = ns
         steps += 1
+        if WATCH[0] is not None and 0 <= tape.off < len(s[1]) and WATCH[0](tape):
+            events.append(("end", tape.snapshot(), "on", tape.peels_pending))
+            tape.peels_pending = 0
+            return events, used
         if steps > max_steps:
             raise RuntimeError("too many steps")
         if tape.off >= len(s[1]):
@@ -289,6 +295,10 @@ def run(tape, stop, max_steps=10 ** 6, allow_peel=False):
                     segs[j + 1][1].append(0)
                 tape.si = j + 1
                 tape.off = 0
+                if WATCH[0] is not None and WATCH[0](tape):
+                    events.append(("end", tape.snapshot(), "on", tape.peels_pending))
+                    tape.peels_pending = 0
+                    return events, used
             else:
                 tape.si = j
                 tape.off = 0
@@ -320,6 +330,10 @@ def run(tape, stop, max_steps=10 ** 6, allow_peel=False):
                     raise RuntimeError("block without literal on its left")
                 tape.si = j - 1
                 tape.off = len(segs[j - 1][1]) - 1
+                if WATCH[0] is not None and WATCH[0](tape):
+                    events.append(("end", tape.snapshot(), "on", tape.peels_pending))
+                    tape.peels_pending = 0
+                    return events, used
             else:
                 tape.si = j
                 tape.off = len(segs[j][1]) - 1
@@ -381,7 +395,8 @@ def macro_lemma(name, variables, events, start_form="on", end_form="on"):
     binders = " ".join(f"({v} : ℕ)" for v in variables)
     first = render(events[0][1], events[0][2])
     last = render(events[-1][1], events[-1][2])
-    lines = [f"theorem {name} {binders} (l : ListBlank (Fin 2)) :",
+    rb = " (r : ListBlank (Fin 2))" if RIGHT[0] == "r" else ""
+    lines = [f"theorem {name} {binders} (l : ListBlank (Fin 2)){rb} :",
              f"    {first} [target]⊢⁺",
              f"      {last} := by"]
     pieces = []

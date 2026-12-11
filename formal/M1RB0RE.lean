@@ -2,6 +2,7 @@ import M1RB0RE.Sweep
 import M1RB0RE.Hub
 import M1RB0RE.Mirror
 import M1RB0RE.Reset0
+import M1RB0RE.Scan
 
 #print axioms M1RB0RE.chainL_B_01
 #print axioms M1RB0RE.carryR_A_1_10
@@ -14,3 +15,5 @@ import M1RB0RE.Reset0
 #print axioms M1RB0RE.ones_pair_pow
 #print axioms M1RB0RE.reset0_raw
 #print axioms M1RB0RE.reset0
+#print axioms M1RB0RE.scanL_step
+#print axioms M1RB0RE.left_head_eq
