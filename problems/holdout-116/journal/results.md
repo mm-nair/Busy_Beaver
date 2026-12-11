@@ -21,3 +21,11 @@ Machine `1RB1LF_1RC1RF_0LD1RE_---1LC_0RB1RE_1LA0LE`. Upstream certifies `highLev
   - `halts_from_chain_start`: `C0(0, 2^(i+4) - 2i - 9)` halts for every `i`.
 
   Only the standard axioms are used.
+- **`OBS-004`** `[LEAN-LEMMA]` (`formal/Holdout116/SecondStack.lean`): the second stack never empties.
+  - `reachable_good`: every state reachable from `highLevelStart` that is a `C1(a, b, c)` has `c ≠ 0`.
+  - `c1_never_halts`: `highLevelNext (C1 a b c) ≠ none` whenever `c ≠ 0`.
+  - `isHalt_iff_reach_c0_halt`: the machine halts iff the orbit reaches some `C0(a, b)` with `highLevelNext (C0 a b) = none`.
+- **`OBS-005`** `[LEAN-LEMMA]` (`formal/Holdout116/HaltSet.lean`): the exact one-step halting set.
+  - `evalM_false_none`: with the flag off, `evalM k u b c` fails exactly when `b = 2k + 4`.
+  - `c0_halt_iff`: `C0(a, b)` halts in one step iff `(a, b)` is `(0, 1)`, `(0, 7)`, `(1, 3)`, or `a ≥ 2` with `b = 2a + 1`.
+  - `isHalt_iff_reach_halt_pair`: the machine halts iff its high-level orbit reaches one of those `C0` states.
