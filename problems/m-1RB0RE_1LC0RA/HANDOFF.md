@@ -69,3 +69,10 @@ Front S levels with `m ∈ {0,…,4}`: block `m+2` needs `m ≥ 0` in `stackL`, 
      - `(cb, 1)` and `(cb, 4)`: back-sweep. Write the trailing run of n=4 pieces as the block `U^u` with `U = [1,0]^4 ++ [1,1,0,1,0,1,0]` (= `routL cb 4`); B chains over U both ways, so the lemma is straight-line for each `c' ∈ {cg, cd}` (carry into the first chunk of the run) and `u ∈ {0, 1, ≥2}`.
      - `(ca, 2)`: front directly after X; needs X-specific context (15 lemmas).
 6. **Re-parse of the output into levels.** Use the regrouping `routL c n = N(n) ++ F(c)`, giving levels `(6, a(n))`, plus per-case equalities for turnaround outputs. Then `Good(new junk)`.
+
+## 7. Final-phase status (commit after aafd981)
+- gen431b now supports a left carry (`CARRYL[0] = True`; event `carryL`; `chain_lemma(name, "carryL", st, word, c, o)`). It is not yet needed by any leaf.
+- `fexplore.py`: context-refinement explorer for `Final(c, m0)`, `m0 ∈ 0..4`. It adds previous right-pass pieces as context when the head reaches them, and splits symbolic offsets.
+  - Result: 33 leaves OK. The open cases are `cb` with `m0 ∈ {1,4}` (runs of n=4 pieces: use the `U^u` block, which chains) and the turnaround-context variants (`ca`, `m0=2`, and runs whose first piece follows the turnaround directly).
+- A generic previous piece needs `k ≥ 2` symbolic (`[1,1]^(k+2)`) or `k = 1` literal. The case `k = 0` reaches one piece further.
+- Lean dispatch plan: write `routAll` on `ns' ++ tail` (an append lemma) and split on the classes of the last 1–3 chunks (and the n=4 run decomposition `ns' ++ n1 :: replicate r 4`).

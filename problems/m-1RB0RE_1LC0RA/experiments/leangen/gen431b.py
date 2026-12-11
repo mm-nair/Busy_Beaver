@@ -7,6 +7,7 @@ RIGHT = ["default"]
 LEFT = ["l"]
 WATCH = [None]
 STOPLEFT = [False]
+CARRYL = [False]
 
 
 def parse(tm):
@@ -350,6 +351,36 @@ def run(tape, stop, max_steps=10 ** 6, allow_peel=False):
                 saved_peels = tape.peels_pending
                 tape.peels_pending = 0
                 out = chain(tape.state, segs[j][1], -1)
+                if out is None and CARRYL[0]:
+                    cur = segs[tape.si][1]
+                    found = None
+                    for d in range(1, 13):
+                        if d > len(cur):
+                            break
+                        o = carry_left(tape.state, segs[j][1], cur[:d])
+                        if o is not None:
+                            found = (d, o)
+                            break
+                    if found is not None and j >= 1 and segs[j - 1][0] == "lit" and segs[j - 1][1]:
+                        d, o = found
+                        events.pop()
+                        c = list(cur[:d]); rest = list(cur[d:])
+                        si0 = tape.si
+                        segs[si0] = ["lit", c]
+                        segs.insert(si0 + 1, ["lit", rest])
+                        events.append(("enterL", (tape.snapshot()[0], j, None, STATES[tape.state]), "enterL", saved_peels))
+                        name = "carryL_%s_%s_%s" % (STATES[tape.state], text(segs[j][1]), text(c))
+                        used[name] = ("carryL", STATES[tape.state], text(segs[j][1]), text(c), text(o))
+                        var = segs[j][2]
+                        leftstr = left_expr([(x[0], list(x[1])) + ((x[2],) if x[0] == "blk" else ()) for x in segs], j, None)
+                        rightstr = right_expr([(x[0], list(x[1])) + ((x[2],) if x[0] == "blk" else ()) for x in segs], si0 + 1, None)
+                        segs[j], segs[si0] = ["lit", c], ["blk", list(o), var]
+                        events.append(("carryL", (tape.snapshot()[0], j, None, STATES[tape.state]), "afterL", name, var, leftstr, rightstr))
+                        if not segs[si0 + 1][1]:
+                            del segs[si0 + 1]
+                        tape.si = j - 1
+                        tape.off = len(segs[j - 1][1]) - 1
+                        continue
                 if out is None and allow_peel and peel_var(segs[j][2]):
                     events.pop()
                     tape.peels_pending = saved_peels
@@ -383,6 +414,24 @@ def run(tape, stop, max_steps=10 ** 6, allow_peel=False):
 
 
 def chain_lemma(name, state, direction, word, out=None, extra=None):
+    if state == "carryL":
+        st, w, c, o = direction, word, out, extra
+        Wr = lean_list(list(cells(w))[::-1])
+        C = lean_list(cells(c))
+        O = lean_list(cells(o))
+        return f"""theorem {name} (k : ℕ) (l r : ListBlank (Fin 2)) :
+    ((l <+ ({Wr} ^ k)) <{{{{{st}}}}} ({C} +> r)) [target]⊢* (l <{{{{{st}}}}} ({C} +> (({O} ^ k) +> r))) := by
+  induction k generalizing r with
+  | zero => bb_refl
+  | succ k ih =>
+    have h1 : ((l <+ ({Wr} ^ (k + 1))) <{{{{{st}}}}} ({C} +> r)) [target]⊢⁺
+        ((l <+ ({Wr} ^ k)) <{{{{{st}}}}} ({C} +> ({O} +> r))) := by
+      rw [ListBlank.append_pow_succ]
+      bb_steps
+    have h2 := ih ({O} +> r)
+    rw [ListBlank.append_pow_succ'] at h2
+    exact (h1.trans_star h2).to_star
+"""
     if state == "carryR":
         st, c, w, o = direction, word, out, extra
         C = lean_list(list(c[::-1]))
@@ -447,6 +496,10 @@ def macro_lemma(name, variables, events, start_form="on", end_form="on"):
     for idx in range(len(events) - 1):
         a, b = events[idx], events[idx + 1]
         h = f"h{idx}"
+        if b[0] == "carryL":
+            lines.append(f"  have {h} := {b[3]} {b[4]} {b[5]} {b[6]}")
+            pieces.append((h, "star"))
+            continue
         if b[0] == "carryR":
             segs0 = a[1][0]
             segs0 = [(x[0], cells(x[1])) + ((x[2],) if x[0] == "blk" else ()) for x in segs0]
