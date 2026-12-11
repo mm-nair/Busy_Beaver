@@ -66,3 +66,9 @@ Machine `1RB0RE_1LC0RA_0LD1LB_1LA1LE_0LB0LF_1LD---`: line 431 of the 515-holdout
   - Junk shapes do not close: a BFS over shape templates reaches 40 shapes with 18 still open.
 
   A complete proof of `y ∈ {1, 2}` for arbitrary junk therefore needs a stronger verified method. One candidate is a closed-set search over configurations with a symbolic middle (counted blocks) and regular-language tails. Another is a crossing-sequence certificate over a regular language of reachable `W`.
+- **`OBS-015`** `[OBSERVATION]` (`experiments/hennie/hubsurvey.c`, `hubclimb.c`, `climb.txt`): hub survey over all 515 holdouts.
+  - For each machine, take its most frequent record-time pattern from blank, in state `q` with `K` neighbouring cells (`K = 2, 3`), as the hub. Then test 300 random words `W` placed after it.
+  - 48 machines pass: always back to the hub, never a halt.
+  - A mutation hill-climb over `W` then finds a halting `W` for 36 of them.
+  - Survivors with bounded-looking crossings: holdout 431 together with `1RB1RE_1LC0LE_1RD0LB_0RA1RC_0RC0RF_1RA---`, and the pair `1RB0LD_0RC1RA_1RD1RE_1LA0LE_0RA0RF_1RC---` / `1RB---_1RC1RE_1LD0LE_1RF0LC_0RD0RA_0RB1RD`. Each pair has identical statistics, which suggests the same machine up to relabelling and mirroring.
+  - For both survivors the hub looks closed for every `W`, but adversarial crossings keep growing (46 and 70), so bounded-crossing certificates do not apply to the full hub family.
