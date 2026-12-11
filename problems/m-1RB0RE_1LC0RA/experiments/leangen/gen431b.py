@@ -293,7 +293,7 @@ def run(tape, stop, max_steps=10 ** 6, allow_peel=False):
                         tape.off = start
                         tape.peels_pending += 1
                         continue
-                    raise ChainFail("no right chain over block %d in state %s" % (j, STATES[tape.state]), events, used)
+                    raise ChainFail("no right chain over block %d in state %s var %s" % (j, STATES[tape.state], segs[j][2]), events, used)
                 name = "chainR_%s_%s" % (STATES[tape.state], text(segs[j][1]))
                 used[name] = (STATES[tape.state], 1, text(segs[j][1]), text(out))
                 segs[j][1] = out
@@ -336,7 +336,7 @@ def run(tape, stop, max_steps=10 ** 6, allow_peel=False):
                     tape.peels_pending += 1
                     continue
                 if out is None:
-                    raise RuntimeError("no left chain over block %d in state %s" % (j, STATES[tape.state]))
+                    raise RuntimeError("no left chain over block %d in state %s var %s" % (j, STATES[tape.state], segs[j][2]))
                 name = "chainL_%s_%s" % (STATES[tape.state], text(segs[j][1]))
                 used[name] = (STATES[tape.state], -1, text(segs[j][1]), text(out))
                 segs[j][1] = out

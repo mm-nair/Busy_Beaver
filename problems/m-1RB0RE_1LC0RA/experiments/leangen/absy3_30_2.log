@@ -1,0 +1,68 @@
+state (('0', '0'), ('0', '0')) succ 8 leaves so far 1 problems 0
+state (('P', 'B'), ('0', '0')) succ 7 leaves so far 5 problems 0
+state (('P', 'B'), ('0', 'B')) succ 7 leaves so far 9 problems 0
+state (('P', 'B'), ('P', '0')) succ 7 leaves so far 13 problems 0
+state (('P', 'B'), ('P', 'B')) succ 7 leaves so far 17 problems 0
+state (('0', '0'), ('0', 'B')) succ 8 leaves so far 18 problems 0
+state (('0', '0'), ('P', '0')) succ 6 leaves so far 20 problems 0
+state (('0', '0'), ('P', 'B')) succ 4 leaves so far 22 problems 0
+state (('P', '0'), ('0', '0')) succ 6 leaves so far 23 problems 0
+state (('P', '0'), ('0', 'B')) succ 6 leaves so far 24 problems 0
+state (('P', '0'), ('P', '0')) succ 4 leaves so far 26 problems 0
+state (('P', '0'), ('P', 'B')) succ 4 leaves so far 28 problems 0
+state (('P', 'S'), ('0', '0')) succ 14 leaves so far 70 problems 1
+state (('0', 'B'), ('0', '0')) succ 10 leaves so far 74 problems 1
+state (('P', 'S'), ('0', 'B')) succ 19 leaves so far 167 problems 1
+state (('0', 'B'), ('0', 'B')) succ 10 leaves so far 171 problems 1
+state (('P', 'S'), ('P', '0')) succ 9 leaves so far 207 problems 2
+state (('0', 'B'), ('P', '0')) succ 6 leaves so far 211 problems 2
+state (('P', 'S'), ('P', 'B')) succ 18 leaves so far 406 problems 2
+state (('0', 'B'), ('P', 'B')) succ 6 leaves so far 410 problems 2
+state (('0', 'S'), ('P', 'B')) succ 16 leaves so far 411 problems 2
+state (('0', 'S'), ('0', '0')) succ 8 leaves so far 417 problems 2
+state (('0', 'S'), ('P', '0')) succ 8 leaves so far 423 problems 2
+state (('0', 'S'), ('P', 'S')) succ 14 leaves so far 633 problems 4
+state (('P', 'B'), ('P', 'S')) succ 8 leaves so far 637 problems 4
+state (('P', '0'), ('P', 'S')) succ 4 leaves so far 639 problems 4
+state (('P', 'S'), ('P', 'S')) succ 29 leaves so far 5192 problems 120
+state (('0', 'S'), ('0', 'B')) succ 16 leaves so far 5193 problems 120
+state (('P', '0'), ('0', 'S')) succ 6 leaves so far 5194 problems 120
+state (('0', 'B'), ('P', 'S')) succ 7 leaves so far 5198 problems 120
+state (('P', 'B'), ('0', 'S')) succ 8 leaves so far 5202 problems 120
+state (('0', '0'), ('P', 'S')) succ 6 leaves so far 5204 problems 120
+state (('P', 'S'), ('0', 'S')) succ 14 leaves so far 5256 problems 120
+state (('0', '0'), ('0', 'S')) succ 8 leaves so far 5257 problems 120
+state (('0', 'B'), ('0', 'S')) succ 11 leaves so far 5261 problems 120
+state (('0', 'S'), ('0', 'S')) succ 16 leaves so far 5287 problems 120
+STATES 36 LEAVES 5287 PROBLEMS 120
+('PARSE', [(('lit', 2), ('lit', 2)), (('lit', 0), ('lit', 0))], 'no hub separator')
+('PARSE', [(('lit', 2), ('lit', 2)), (('sym', 1), ('lit', 0))], 'no hub separator')
+('DEEP_S_OUT', [(('lit', 0), ('lit', 2)), (('lit', 1), ('lit', 2)), (('lit', 0), ('lit', 5))], [('P', '0'), ('0', 'S'), ('P', 'S')])
+('DEEP_S_OUT', [(('lit', 0), ('lit', 2)), (('lit', 1), ('lit', 2)), (('sym', 1), ('lit', 5))], [('P', '0'), ('0', 'S'), ('P', 'S')])
+('PARSE', [(('lit', 1), ('lit', 2)), (('lit', 1), ('lit', 2)), (('lit', 0), ('lit', 0))], 'no hub separator')
+('DEEP_S_OUT', [(('lit', 1), ('lit', 2)), (('lit', 1), ('lit', 2)), (('lit', 0), ('lit', 5))], [('P', 'S'), ('0', 'S'), ('P', 'S')])
+('PARSE', [(('lit', 1), ('lit', 2)), (('lit', 1), ('lit', 2)), (('sym', 1), ('lit', 0))], 'no hub separator')
+('DEEP_S_OUT', [(('lit', 1), ('lit', 2)), (('lit', 1), ('lit', 2)), (('sym', 1), ('lit', 5))], [('P', 'S'), ('0', 'S'), ('P', 'S')])
+('PARSE', [(('lit', 1), ('lit', 2)), (('lit', 4), ('lit', 2)), (('lit', 0), ('lit', 3))], 'no hub separator')
+('PARSE', [(('lit', 1), ('lit', 2)), (('lit', 4), ('lit', 2)), (('lit', 0), ('lit', 4)), (('lit', 0), ('lit', 0))], 'no hub separator')
+('PARSE', [(('lit', 1), ('lit', 2)), (('lit', 4), ('lit', 2)), (('lit', 0), ('lit', 4)), (('sym', 1), ('lit', 0))], 'no hub separator')
+('CHAIN', [(('lit', 1), ('lit', 2)), (('lit', 4), ('lit', 2)), (('lit', 0), ('lit', 4)), (('sym', 4), ('lit', 5)), (('lit', 0), ('lit', 0))], 'no right chain over block 1 in state D var (m3 + 0)')
+('CHAIN', [(('lit', 1), ('lit', 2)), (('lit', 4), ('lit', 2)), (('lit', 0), ('lit', 4)), (('sym', 4), ('lit', 5)), (('sym', 1), ('lit', 0))], 'no right chain over block 3 in state D var (m3 + 0)')
+('PARSE', [(('lit', 1), ('lit', 2)), (('lit', 4), ('lit', 2)), (('sym', 1), ('lit', 3))], 'no hub separator')
+('PARSE', [(('lit', 1), ('lit', 2)), (('lit', 4), ('lit', 2)), (('sym', 1), ('lit', 4)), (('lit', 0), ('lit', 0))], 'no hub separator')
+('PARSE', [(('lit', 1), ('lit', 2)), (('lit', 4), ('lit', 2)), (('sym', 1), ('lit', 4)), (('sym', 1), ('lit', 0))], 'no hub separator')
+('CHAIN', [(('lit', 1), ('lit', 2)), (('lit', 4), ('lit', 2)), (('sym', 1), ('lit', 4)), (('sym', 4), ('lit', 5)), (('lit', 0), ('lit', 0))], 'no right chain over block 1 in state D var (m3 + 0)')
+('CHAIN', [(('lit', 1), ('lit', 2)), (('lit', 4), ('lit', 2)), (('sym', 1), ('lit', 4)), (('sym', 4), ('lit', 5)), (('sym', 1), ('lit', 0))], 'no right chain over block 3 in state D var (m3 + 0)')
+('CHAIN', [(('lit', 1), ('lit', 2)), (('lit', 4), ('lit', 2)), (('sym', 3), ('lit', 8)), (('lit', 0), ('lit', 0))], 'no right chain over block 1 in state D var (m2 + 0)')
+('CHAIN', [(('lit', 1), ('lit', 2)), (('lit', 4), ('lit', 2)), (('sym', 3), ('lit', 8)), (('sym', 1), ('lit', 0))], 'no right chain over block 3 in state D var (m2 + 0)')
+('DEEP_S_OUT', [(('sym', 2), ('lit', 2)), (('lit', 1), ('lit', 2)), (('lit', 0), ('lit', 5))], [('P', 'B'), ('0', 'S'), ('P', 'S')])
+('DEEP_S_OUT', [(('sym', 2), ('lit', 2)), (('lit', 1), ('lit', 2)), (('sym', 1), ('lit', 5))], [('P', 'B'), ('0', 'S'), ('P', 'S')])
+('PARSE', [(('lit', 2), ('lit', 2)), (('lit', 4), ('lit', 2)), (('lit', 0), ('lit', 0))], 'no hub separator')
+('PARSE', [(('lit', 4), ('lit', 2)), (('lit', 2), ('lit', 2)), (('lit', 0), ('lit', 3))], 'no hub separator')
+('PARSE', [(('lit', 4), ('lit', 2)), (('lit', 2), ('lit', 2)), (('lit', 0), ('lit', 4)), (('lit', 0), ('lit', 0))], 'no hub separator')
+('PARSE', [(('lit', 4), ('lit', 2)), (('lit', 2), ('lit', 2)), (('lit', 0), ('lit', 4)), (('sym', 1), ('lit', 0))], 'no hub separator')
+('CHAIN', [(('lit', 4), ('lit', 2)), (('lit', 2), ('lit', 2)), (('lit', 0), ('lit', 4)), (('sym', 3), ('lit', 5)), (('lit', 0), ('lit', 0))], 'no right chain over block 1 in state E var (m3 + 0)')
+('CHAIN', [(('lit', 4), ('lit', 2)), (('lit', 2), ('lit', 2)), (('lit', 0), ('lit', 4)), (('sym', 3), ('lit', 5)), (('lit', 0), ('sym', 3))], 'no right chain over block 3 in state B var (m3 + 0)')
+('CHAIN', [(('lit', 4), ('lit', 2)), (('lit', 2), ('lit', 2)), (('lit', 0), ('lit', 4)), (('sym', 3), ('lit', 5)), (('sym', 1), ('lit', 0))], 'no right chain over block 3 in state E var (m3 + 0)')
+('CHAIN', [(('lit', 4), ('lit', 2)), (('lit', 2), ('lit', 2)), (('lit', 0), ('lit', 4)), (('sym', 3), ('lit', 5)), (('sym', 1), ('sym', 3))], 'no right chain over block 5 in state B var (m3 + 0)')
+done2
