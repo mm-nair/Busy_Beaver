@@ -9,3 +9,4 @@
   - the exact left language `(10)*(ε|1|0)` with a "no `00`" right DFA.
 
   The failures come from popping ambiguity on the right half.
+- **`FAIL-003`** (`experiments/enumpds2.c`, `pdsR.py`): with one half-tape kept exact as a pushdown stack, so that post* gives the best possible regular set for that side, every DFA on the other side with at most 7 states still reaches the halting tuple. This holds in both orientations, over 23.8 million canonical DFAs each. The same enumerator finds the known 2-state certificate of `1RB0RC_1LC1RD_1RA1LE_1LA0RD_0LE1RF_1LB---`. So any two-DFA CTL certificate for this machine needs more than 7 states on each side.
