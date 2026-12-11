@@ -27,3 +27,9 @@ Machine `1RB0RE_1LC0RA_0LD1LB_1LA1LE_0LB0LF_1LD---`: line 431 of the 515-holdout
   - the 3-grams of the left half (after its first 1) are only `010`, `100`, `101`, so the left half lies in `(10)* (ε | 1 | 0)`;
   - the right half avoids `00`, `0110`, `1110`, `1100`.
 - **`OBS-006`** `[OBSERVATION]` (`experiments/perturb.py`): changing the length of a `(10)`, `(01)` or `1` run by ±1 to ±3, in 2,692 configurations taken from the real run, never caused a halt within 3×10^5 steps. Non-halting does not depend on exact counts, which is consistent with a regular (CTL) invariant.
+- **`OBS-007`** `[OBSERVATION]` (`experiments/resettrace.py`, `hubrules.c`): the junk is not a separate object. The bouncer `A>0 (10)^x w` reads the word `w` to its right from the left:
+  - each sweep eats three `1`s, so `1^(y+3) t` becomes `(10)^(x+5)`-type progress over `1^y t`;
+  - when the leading `1`-run is shorter than 3, it keeps eating into the following `(01)` pairs;
+  - a reset happens when the next symbols form a stop pattern. The reset turns `(10)^x` into a `1`-run of length about `2x` and rewrites a short prefix of the rest.
+
+  So one hub family `H(x, y, t) = 0^∞ A>0 (10)^x 1^y t`, with `t` an arbitrary right tail, should cover every reachable cycle. The proof then needs one sweep lemma, `H(x, y+3, t) ⟶ H(x+5, y, t)`, and a finite table of cases for `y < 3` split on a short prefix of `t`. Runs of `(01)` in that prefix need symbolic chain lemmas. This plan replaces the CTL route (`FAIL-001` to `FAIL-003`).
