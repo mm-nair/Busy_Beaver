@@ -54,3 +54,18 @@ Front S levels with `m ∈ {0,…,4}`: block `m+2` needs `m ≥ 0` in `stackL`, 
   - `F(cg) = [1,1,1]`, `F(cd) = [0,1,0,1,0,1,0]`, `F(cb) = [1,1,0,1,0,1,0]`.
 - The carry comes from the previous chunk, so pieces regroup into levels `(10)^6 1^a(n) 0` with `a(3) = 0`, `a(4) = 2`, `a(n) = 2n−6`. Deep S outputs therefore only come from `n = 4`, as `(6,2)`, which keeps the family where deep S levels have `m ≥ 5` closed.
 - Final phase (front plus x chunk plus end, `fgen.py`) works with a one-chunk context except when a front with `m0 ∈ {1,4}` follows an n=4 chunk. Then the machine makes one extra back-and-forth sweep over the maximal run of n=4 pieces, about 140 steps per level, linear in the run length (`junksys` probe). That sweep needs its own induction lemma over the n=4 run.
+
+## 6. Complete y=2 case table (design as of commit e37f444)
+1. **Head.**
+   - Front non-S: X is the front itself and the deepest chunk is the x chunk.
+   - Front S with `m0 ≥ 2`: lies inside `stackL`, chunk `n0 = m0 − 2`.
+   - Front S with `m0 ∈ {0,1}`: 2 special head lemmas, `R_front = [sep] ++ w(m0) ++ P^(x-2) +> [1] +> default`.
+2. **`leftPass`** over the deep chunks (done).
+3. **Turnaround.** 15 X classes, stopping at the deepest separator; carry is cg, or ca with ctx `[1,1,0]` (`fgen`/`tgen`-style generation).
+4. **`rightPass`** over deep chunks (n ≥ 3), with `rstep` extended by `ca` (3 lemmas, all ending in cg).
+5. **Final phase.**
+   - Front `m0 ≥ 5` or non-S front: `rstep` and `end_raw` only.
+   - Front `m0 ∈ {0..4}`: `Final(c, m0)` direct for 17 of the 20 `(c, m0)` pairs (`final2.py`). The exceptions:
+     - `(cb, 1)` and `(cb, 4)`: back-sweep. Write the trailing run of n=4 pieces as the block `U^u` with `U = [1,0]^4 ++ [1,1,0,1,0,1,0]` (= `routL cb 4`); B chains over U both ways, so the lemma is straight-line for each `c' ∈ {cg, cd}` (carry into the first chunk of the run) and `u ∈ {0, 1, ≥2}`.
+     - `(ca, 2)`: front directly after X; needs X-specific context (15 lemmas).
+6. **Re-parse of the output into levels.** Use the regrouping `routL c n = N(n) ++ F(c)`, giving levels `(6, a(n))`, plus per-case equalities for turnaround outputs. Then `Good(new junk)`.
