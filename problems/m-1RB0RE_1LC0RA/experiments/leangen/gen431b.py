@@ -240,6 +240,8 @@ def run(tape, stop, max_steps=10 ** 6, allow_peel=False):
             raise RuntimeError("too many steps")
         if tape.off >= len(s[1]):
             if tape.si == len(segs) - 1:
+                if RIGHT[0] != "default":
+                    raise RuntimeError("fell into symbolic right context")
                 s[1].append(0)
                 if stop(tape, "extend"):
                     events.append(("end", tape.snapshot(), "on", tape.peels_pending))
@@ -313,6 +315,10 @@ def run(tape, stop, max_steps=10 ** 6, allow_peel=False):
             else:
                 tape.si = j
                 tape.off = 0
+                if WATCH[0] is not None and WATCH[0](tape):
+                    events.append(("end", tape.snapshot(), "on", tape.peels_pending))
+                    tape.peels_pending = 0
+                    return events, used
         elif tape.off < 0:
             if tape.si == 0:
                 if LEFT[0] == "default" and segs[0][0] == "lit":
@@ -352,6 +358,10 @@ def run(tape, stop, max_steps=10 ** 6, allow_peel=False):
             else:
                 tape.si = j
                 tape.off = len(segs[j][1]) - 1
+                if WATCH[0] is not None and WATCH[0](tape):
+                    events.append(("end", tape.snapshot(), "on", tape.peels_pending))
+                    tape.peels_pending = 0
+                    return events, used
 
 
 def chain_lemma(name, state, direction, word, out=None, extra=None):
