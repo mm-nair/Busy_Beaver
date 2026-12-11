@@ -58,3 +58,9 @@
   3. It returns right with a fixed zigzag (`>E >B <A` at each boundary).
 
   So the counter is a two-way finite transducer on a binary digit string. Its rule table (state at a boundary × digit → new digit and next state) is the next object to extract. Once it is known, halting reduces to a question about this digit-level machine.
+- **`OBS-043`** `[OBSERVATION]`: For `1RB1RE_1LC1LA_1RA0LD_1LC0LE_0LF0RA_---1RC` (era 1):
+  - The leftmost visited cell is fixed from step 7,545 to at least `3×10^11` (`sobc/m10/lomove.c`).
+  - The 160-cell left region evolves identically when 300 wall pairs are removed (1500 visits, `autonomy.c`).
+  - The right end is the same plain background at every visit start (59,815 visits, `rightend.c`).
+  - A standalone left-region visit simulator (`leftsim2.c`) matches the raw machine for 3000 visits.
+- **`OBS-044`** `[OBSERVATION]`: An exact wall-compressed walker with carry chains (`sobc/m10/wallwalk.c`, split snapshot from `mksplit.py`) matches raw simulation exactly in tape, head and state after about `1.9×10^9` accelerated steps. It shows that era 1 of this machine ends near `5.066×10^11` steps. A sweep converts the `(10)^n` wall (`n ≈ 4.1×10^5`) into a frozen block `(111010)^136958` that later shrinks slowly. A new counter and a new `(10)` wall start to its right (`segsimc4` from the walker snapshot). So this machine is an era tower like `1RB0LE_0RC0RA_1LD0LC_1LA0LB_1RA1LF_---0LC`.
