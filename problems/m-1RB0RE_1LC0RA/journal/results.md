@@ -57,3 +57,12 @@ Machine `1RB0RE_1LC0RA_0LD1LB_1LA1LE_0LB0LF_1LD---`: line 431 of the 515-holdout
   - `scanL_step` now holds for every segment size `m + 1 ≥ 1`. Starting from `(l <+ [1] <+ (01)^(m+1)) {{A}}> ([1] +> (01)^(k+2) +> r)`, A reaches the next separator. The converted part grows by the unit `(01)^(m+1) 0`. After the left pass the converted part is `(01)^(a_n) 0 … (01)^(a_1) 0` followed by the base `(10)^x 1`, one unit per junk segment of size `a_i`, up to small offsets at both ends.
   - `scanR_step`: `l {{B}}> ([0,1,0,1,0,1,0] +> (01)^(n+5) +> r) ⊢⁺ (l <+ [1111 (01)^6 0] <+ (11)^n) {{B}}> r`. In unit terms the right pass maps each unit `(01)^a 0` to `1^(2a−12) (01)^6 0`, preserving length.
   - Units shorter than about 6 to 8 pairs overlap the previous patch and need special lemmas. The patterns come from `minerR3.py`: `n = 1` does not peel the next block, `n = 0` walks back left.
+- **`OBS-012`** `[OBSERVATION]` (`experiments/anyW.c`, `adv431.c`): a hub-level invariant. Over 100,000 random words `W` (lengths 0 to 300, any density), `0^∞ A>0 1 0 W 0^∞` always reaches another configuration of the same form, the next left record in `A` with `10` to the right, without halting. Separately, 400 adversarial starts, junk made of up to 30 small segments and run for 3 full cycles, never halted. So `H = {A>0 1 0 W}` looks closed for every `W`.
+- **`OBS-013`** `[OBSERVATION]` (`experiments/crossings.c`, `crossmax.c`): crossing counts within one hub-to-hub bounce.
+  - Random `W`: at most 14 crossings per boundary. Structured adversarial `W`: at most 16.
+  - A mutation hill-climb drives it to 46, for example at word length 288. So crossings are unbounded over arbitrary `W`, and Hennie's bounded-crossing method does not apply to all of `H`. Simple repeated motifs such as `(011)^n` stay at 4 to 6.
+- **`OBS-014`** `[OBSERVATION]` (`experiments/carry.py`, `backreach.py`, `rpass.py`, `shapeclosure.py`): the right pass is not a bounded-window transducer.
+  - Back-reach grows to 71 cells with runs of small segments.
+  - Junk shapes do not close: a BFS over shape templates reaches 40 shapes with 18 still open.
+
+  A complete proof of `y ∈ {1, 2}` for arbitrary junk therefore needs a stronger verified method. One candidate is a closed-set search over configurations with a symbolic middle (counted blocks) and regular-language tails. Another is a crossing-sequence certificate over a regular language of reachable `W`.
