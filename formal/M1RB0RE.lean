@@ -5,6 +5,9 @@ import M1RB0RE.Reset0
 import M1RB0RE.Scan
 import M1RB0RE.Norm
 import M1RB0RE.Y2A
+import M1RB0RE.Stack
+import M1RB0RE.StackR
+import M1RB0RE.StackRun
 
 #print axioms M1RB0RE.chainL_B_01
 #print axioms M1RB0RE.carryR_A_1_10
@@ -23,3 +26,9 @@ import M1RB0RE.Y2A
 #print axioms M1RB0RE.push_phase
 #print axioms M1RB0RE.y2_A_raw
 #print axioms M1RB0RE.y2_A
+#print axioms M1RB0RE.stackL_step
+#print axioms M1RB0RE.stackR_step
+#print axioms M1RB0RE.leftPass
+#print axioms M1RB0RE.lout_eq
+#print axioms M1RB0RE.rstep
+#print axioms M1RB0RE.rightPass

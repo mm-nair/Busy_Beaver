@@ -241,6 +241,10 @@ def run(tape, stop, max_steps=10 ** 6, allow_peel=False):
         if tape.off >= len(s[1]):
             if tape.si == len(segs) - 1:
                 if RIGHT[0] != "default":
+                    if WATCH[0] is not None and WATCH[0](tape):
+                        events.append(("end", tape.snapshot(), "on", tape.peels_pending))
+                        tape.peels_pending = 0
+                        return events, used
                     raise RuntimeError("fell into symbolic right context")
                 s[1].append(0)
                 if stop(tape, "extend"):
@@ -305,6 +309,14 @@ def run(tape, stop, max_steps=10 ** 6, allow_peel=False):
                 if segs[j + 1][0] != "lit":
                     raise RuntimeError("adjacent blocks")
                 if not segs[j + 1][1]:
+                    if RIGHT[0] != "default" and j + 1 == len(segs) - 1:
+                        tape.si = j + 1
+                        tape.off = 0
+                        if WATCH[0] is not None and WATCH[0](tape):
+                            events.append(("end", tape.snapshot(), "on", tape.peels_pending))
+                            tape.peels_pending = 0
+                            return events, used
+                        raise RuntimeError("fell into symbolic right context")
                     segs[j + 1][1].append(0)
                 tape.si = j + 1
                 tape.off = 0
