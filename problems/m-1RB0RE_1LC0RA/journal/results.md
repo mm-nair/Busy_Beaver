@@ -95,3 +95,12 @@ Machine `1RB0RE_1LC0RA_0LD1LB_1LA1LE_0LB0LF_1LD---`: line 431 of the 515-holdout
   - The reset reads one level past each leading S level. Chains of S levels, such as `(110)^n`, are exactly the adversarial inner-bouncer words of `FAIL-004`.
   - Reachable junk (`junksys/leanfam*.py`, 40,000 words) has at most two levels, and S appears only in front. Under every residue sequence, though, level 2 can become S: for example, `(S, (14,0)) → (S, (6,32))`, after which ten consecutive residue-2 cycles reach `(S,S)`. This is the rare branch of `OBS-016`.
   - With leading S levels, the reset acts like a stack on the first non-S level: `(S,S) → (S,S,(6,4))`, `(S,S,(14,0)) → (S,S,(6,32))`, `(S,(6,5)) → ((6,6),(13,2))`.
+- **`OBS-019`** `[OBSERVATION]` (`experiments/nest/isocross.c`, `experiments/junksys/sstack.py`): reach of the free-residue over-approximation, and how small-m S stacks behave.
+  - Under free residues, runs of adjacent small-m S levels of any length can be built. Each pair-borrow needs a level with run 0 directly before the target, and the targets can be prepared one at a time from the deep end, using X levels that become S (run 5 becomes 2) and then are borrowed down.
+  - Isolated small S levels keep the y=2 reset bounded: at most 24 crossings in stacks of 60 levels. Adjacent runs of `(1,2)` or `(2,2)` give nested inner bouncers with superlinear step counts (FAIL-006).
+  - The reset collapses such stacks, for example:
+    - `(7,2) (1,2)^6 (3,4) → (6,2) (17,25)`;
+    - `(7,2) (0,2)^10 (3,4) → (6,8) (26,0)`;
+    - `(3,2)^n → (0,2) (4,6)` alternating.
+    Complexity is therefore transient, but each inner regime needs its own induction lemma.
+  - Assessment: the bounded-pass transducer proof (OBS-018 plus the S-stack transducer in `StackRun.lean`) covers every junk word that has no adjacent small-m S levels. A complete proof under free residues must also cover the collapse regimes of `(m,2)^n` with `m ≤ 4` (5 families, each an inner sweep), and then show that their outputs stay in a family closed under all of this. Number theory would be needed to exclude them instead.
