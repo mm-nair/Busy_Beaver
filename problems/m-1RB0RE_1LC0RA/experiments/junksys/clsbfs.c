@@ -26,7 +26,7 @@ int y2(S*in,int r,S*out){
 int strip(S*in,int r,S*out){ int n=build(in,r); int j=0; while(j<n&&word[j]==1)j++; if(j>=n){out->n=0;return 0;} int k=n-j-1; while(k>0&&word[j+1+k-1]==0)k--; return tolevels(word+j+1,k,out); }
 #define HS (1<<22)
 S *tab; int cnt=0; unsigned long *keys;
-unsigned long key(S*s){ unsigned long h=1469598103934665603UL; h^=s->n; for(int i=0;i<s->n;i++){h=h*1099511628211UL^(s->m[i]*7+s->j[i]+1);} return h|1; }
+unsigned long key(S*s){ unsigned long h=1469598103934665603UL; h^=s->n; for(int i=0;i<s->n;i++){h=h*1099511628211UL^(s->m[i]*7+s->j[i]+1);} return h?h:1; }
 int add(S*s){ unsigned long k=key(s); unsigned long i=k&(HS-1); while(keys[i]){ if(keys[i]==k) return 0; i=(i+1)&(HS-1);} keys[i]=k; tab[cnt++]=*s; return 1; }
 int smallrun(S*s){ int best=0,cur=0; for(int i=1;i<s->n;i++){ if(s->j[i]==1 && s->m[i]<5) {cur++; if(cur>best)best=cur;} else cur=0; } return best; }
 int main(int argc,char**argv){
