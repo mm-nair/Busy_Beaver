@@ -16,3 +16,4 @@ scratch/
 *.sif
 slurm-*.out
 slurm-*.err
+hpc/results/
