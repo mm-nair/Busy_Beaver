@@ -9,3 +9,10 @@ references/arxiv_2610.22603.tar.gz
 references/arxiv_2610.22603/
 references/busycoq_BB6/
 scratch/
+*.pkl
+*.log
+*.o
+*.out
+*.sif
+slurm-*.out
+slurm-*.err

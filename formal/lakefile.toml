@@ -23,3 +23,12 @@ name = "Holdout623"
 
 [[lean_lib]]
 name = "Odom1RB1RF"
+
+[[lean_lib]]
+name = "Holdout116"
+
+[[lean_lib]]
+name = "M1RB0RE"
+
+[[lean_lib]]
+name = "AccelDeepSearch"
