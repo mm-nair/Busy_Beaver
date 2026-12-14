@@ -1,0 +1,1329 @@
+state () succ 2 leaves so far 1 problems 0
+state (('P', 'B'),) succ 4 leaves so far 5 problems 0
+state (('P', '0'),) succ 3 leaves so far 6 problems 0
+state (('P', 'S'),) succ 8 leaves so far 13 problems 0
+state (('0', 'B'),) succ 4 leaves so far 17 problems 0
+state (('0', '0'),) succ 2 leaves so far 18 problems 0
+state (('0', 'S'), ('P', 'B')) succ 2 leaves so far 19 problems 0
+state (('P', '0'), ('P', 'B')) succ 4 leaves so far 21 problems 0
+state (('P', 'S'), ('P', 'B')) succ 15 leaves so far 49 problems 0
+state (('P', 'B'), ('P', 'B')) succ 5 leaves so far 53 problems 0
+state (('0', 'S'),) succ 2 leaves so far 54 problems 0
+state (('P', 'B'), ('0', 'B')) succ 5 leaves so far 58 problems 0
+state (('0', '0'), ('P', 'B')) succ 3 leaves so far 60 problems 0
+state (('0', 'S'), ('P', '0')) succ 2 leaves so far 61 problems 0
+state (('0', 'S'), ('P', 'S')) succ 4 leaves so far 68 problems 0
+state (('P', '0'), ('P', '0')) succ 4 leaves so far 70 problems 0
+state (('P', '0'), ('P', 'S')) succ 4 leaves so far 72 problems 0
+state (('P', 'S'), ('P', '0')) succ 8 leaves so far 79 problems 0
+state (('P', 'S'), ('P', 'S')) succ 23 leaves so far 119 problems 0
+state (('P', 'B'), ('P', '0')) succ 5 leaves so far 123 problems 0
+state (('P', 'B'), ('P', 'S')) succ 5 leaves so far 127 problems 0
+state (('0', 'B'), ('P', 'B')) succ 4 leaves so far 131 problems 0
+state (('P', '0'), ('0', 'B')) succ 3 leaves so far 132 problems 0
+state (('P', 'S'), ('0', 'B')) succ 17 leaves so far 155 problems 0
+state (('0', 'B'), ('0', 'B')) succ 5 leaves so far 159 problems 0
+state (('P', '0'), ('0', 'S'), ('P', 'B')) succ 3 leaves so far 160 problems 0
+state (('0', '0'), ('P', '0')) succ 3 leaves so far 162 problems 0
+state (('P', 'B'), ('0', 'S')) succ 5 leaves so far 166 problems 0
+state (('0', '0'), ('P', 'S')) succ 3 leaves so far 168 problems 0
+state (('P', 'S'), ('0', 'S'), ('P', 'B')) succ 5 leaves so far 176 problems 0
+state (('P', 'B'), ('0', 'S'), ('P', 'B')) succ 5 leaves so far 180 problems 0
+state (('0', 'S'), ('P', '0'), ('P', 'B')) succ 3 leaves so far 182 problems 0
+state (('P', '0'), ('P', '0'), ('P', 'B')) succ 4 leaves so far 184 problems 0
+state (('P', 'S'), ('P', '0'), ('P', 'B')) succ 14 leaves so far 198 problems 0
+state (('P', 'B'), ('P', '0'), ('P', 'B')) succ 5 leaves so far 202 problems 0
+state (('0', 'S'), ('P', 'S'), ('P', 'B')) succ 10 leaves so far 222 problems 0
+state (('P', '0'), ('P', 'S'), ('P', 'B')) succ 4 leaves so far 224 problems 0
+state (('P', 'S'), ('P', 'S'), ('P', 'B')) succ 60 leaves so far 458 problems 0
+state (('P', 'B'), ('P', 'S'), ('P', 'B')) succ 5 leaves so far 462 problems 0
+state (('0', 'S'), ('P', 'B'), ('P', 'B')) succ 2 leaves so far 463 problems 0
+state (('P', '0'), ('P', 'B'), ('P', 'B')) succ 4 leaves so far 465 problems 0
+state (('P', 'S'), ('P', 'B'), ('P', 'B')) succ 22 leaves so far 507 problems 0
+state (('P', 'B'), ('P', 'B'), ('P', 'B')) succ 5 leaves so far 511 problems 0
+state (('0', 'B'), ('P', '0')) succ 4 leaves so far 515 problems 0
+state (('0', 'B'), ('P', 'S')) succ 4 leaves so far 519 problems 0
+state (('0', '0'), ('0', 'B')) succ 2 leaves so far 520 problems 0
+state (('0', 'S'), ('0', 'B')) succ 2 leaves so far 521 problems 0
+state (('0', '0'), ('0', 'S'), ('P', 'B')) succ 2 leaves so far 522 problems 0
+state (('P', '0'), ('0', 'S')) succ 3 leaves so far 523 problems 0
+state (('P', 'S'), ('0', 'S')) succ 4 leaves so far 525 problems 0
+state (('0', 'B'), ('0', 'S')) succ 5 leaves so far 529 problems 0
+state (('0', 'S'), ('0', 'S'), ('P', 'B')) succ 4 leaves so far 533 problems 0
+state (('0', 'B'), ('0', 'S'), ('P', 'B')) succ 5 leaves so far 537 problems 0
+state (('P', 'B'), ('0', '0'), ('P', 'B')) succ 5 leaves so far 541 problems 0
+state (('0', '0'), ('P', '0'), ('P', 'B')) succ 3 leaves so far 543 problems 0
+state (('0', 'S'), ('P', 'B'), ('0', 'B')) succ 2 leaves so far 544 problems 0
+state (('P', '0'), ('P', 'B'), ('0', 'B')) succ 4 leaves so far 546 problems 0
+state (('P', 'S'), ('P', 'B'), ('0', 'B')) succ 24 leaves so far 587 problems 0
+state (('P', 'B'), ('P', 'B'), ('0', 'B')) succ 5 leaves so far 591 problems 0
+state (('0', 'B'), ('P', '0'), ('P', 'B')) succ 4 leaves so far 595 problems 0
+state (('P', '0'), ('0', 'S'), ('P', '0')) succ 3 leaves so far 596 problems 0
+state (('P', '0'), ('0', 'S'), ('P', 'S')) succ 3 leaves so far 597 problems 0
+state (('0', '0'), ('P', 'S'), ('P', 'B')) succ 3 leaves so far 599 problems 0
+state (('P', 'S'), ('0', 'S'), ('P', '0')) succ 4 leaves so far 601 problems 0
+state (('P', 'S'), ('0', 'S'), ('P', 'S')) succ 15 leaves so far 629 problems 0
+state (('P', 'B'), ('0', 'S'), ('P', '0')) succ 5 leaves so far 633 problems 0
+state (('P', 'B'), ('0', 'S'), ('P', 'S')) succ 5 leaves so far 637 problems 0
+state (('0', 'S'), ('P', '0'), ('P', '0')) succ 3 leaves so far 639 problems 0
+state (('0', 'S'), ('P', '0'), ('P', 'S')) succ 3 leaves so far 641 problems 0
+state (('P', '0'), ('P', '0'), ('P', '0')) succ 4 leaves so far 643 problems 0
+state (('P', '0'), ('P', '0'), ('P', 'S')) succ 4 leaves so far 645 problems 0
+state (('P', 'S'), ('P', '0'), ('P', '0')) succ 14 leaves so far 659 problems 0
+state (('P', 'S'), ('P', '0'), ('P', 'S')) succ 14 leaves so far 673 problems 0
+state (('P', 'B'), ('P', '0'), ('P', '0')) succ 5 leaves so far 677 problems 0
+state (('P', 'B'), ('P', '0'), ('P', 'S')) succ 5 leaves so far 681 problems 0
+state (('0', 'S'), ('P', 'S'), ('P', '0')) succ 6 leaves so far 690 problems 0
+state (('0', 'S'), ('P', 'S'), ('P', 'S')) succ 17 leaves so far 731 problems 0
+state (('P', '0'), ('P', 'S'), ('P', '0')) succ 4 leaves so far 733 problems 0
+state (('P', '0'), ('P', 'S'), ('P', 'S')) succ 4 leaves so far 735 problems 0
+state (('P', 'S'), ('P', 'S'), ('P', '0')) succ 24 leaves so far 783 problems 0
+state (('P', 'S'), ('P', 'S'), ('P', 'S')) succ 84 leaves so far 1040 problems 0
+state (('P', 'B'), ('P', 'S'), ('P', '0')) succ 5 leaves so far 1044 problems 0
+state (('P', 'B'), ('P', 'S'), ('P', 'S')) succ 5 leaves so far 1048 problems 0
+state (('0', 'S'), ('P', 'B'), ('P', '0')) succ 2 leaves so far 1049 problems 0
+state (('0', 'S'), ('P', 'B'), ('P', 'S')) succ 2 leaves so far 1050 problems 0
+state (('P', '0'), ('P', 'B'), ('P', '0')) succ 4 leaves so far 1052 problems 0
+state (('P', '0'), ('P', 'B'), ('P', 'S')) succ 4 leaves so far 1054 problems 0
+state (('P', 'S'), ('P', 'B'), ('P', '0')) succ 19 leaves so far 1083 problems 0
+state (('P', 'S'), ('P', 'B'), ('P', 'S')) succ 25 leaves so far 1149 problems 0
+state (('P', 'B'), ('P', 'B'), ('P', '0')) succ 5 leaves so far 1153 problems 0
+state (('P', 'B'), ('P', 'B'), ('P', 'S')) succ 5 leaves so far 1157 problems 0
+state (('0', 'B'), ('P', 'S'), ('P', 'B')) succ 4 leaves so far 1161 problems 0
+state (('P', 'B'), ('0', 'B'), ('P', 'B')) succ 5 leaves so far 1165 problems 0
+state (('0', '0'), ('P', 'B'), ('P', 'B')) succ 3 leaves so far 1167 problems 0
+state (('0', 'B'), ('P', 'B'), ('P', 'B')) succ 4 leaves so far 1171 problems 0
+state (('0', '0'), ('0', 'S')) succ 2 leaves so far 1172 problems 0
+state (('0', 'S'), ('0', 'S')) succ 2 leaves so far 1173 problems 0
+state (('P', '0'), ('0', '0'), ('P', 'B')) succ 3 leaves so far 1174 problems 0
+state (('P', 'S'), ('0', '0'), ('P', 'B')) succ 14 leaves so far 1188 problems 0
+state (('0', 'B'), ('0', '0'), ('P', 'B')) succ 5 leaves so far 1192 problems 0
+state (('P', 'B'), ('0', 'B'), ('0', 'B')) succ 5 leaves so far 1196 problems 0
+state (('0', '0'), ('P', 'B'), ('0', 'B')) succ 3 leaves so far 1198 problems 0
+state (('0', 'S'), ('P', '0'), ('0', 'B')) succ 2 leaves so far 1199 problems 0
+state (('0', 'S'), ('P', 'S'), ('0', 'B')) succ 10 leaves so far 1219 problems 0
+state (('P', '0'), ('P', '0'), ('0', 'B')) succ 4 leaves so far 1221 problems 0
+state (('P', '0'), ('P', 'S'), ('0', 'B')) succ 4 leaves so far 1223 problems 0
+state (('P', 'S'), ('P', '0'), ('0', 'B')) succ 8 leaves so far 1230 problems 0
+state (('P', 'S'), ('P', 'S'), ('0', 'B')) succ 62 leaves so far 1397 problems 0
+state (('P', 'B'), ('P', '0'), ('0', 'B')) succ 5 leaves so far 1401 problems 0
+state (('P', 'B'), ('P', 'S'), ('0', 'B')) succ 5 leaves so far 1405 problems 0
+state (('0', 'B'), ('P', 'B'), ('0', 'B')) succ 4 leaves so far 1409 problems 0
+state (('0', '0'), ('0', 'S'), ('P', '0')) succ 2 leaves so far 1410 problems 0
+state (('0', '0'), ('0', 'S'), ('P', 'S')) succ 2 leaves so far 1411 problems 0
+state (('0', 'S'), ('0', 'S'), ('P', '0')) succ 2 leaves so far 1412 problems 0
+state (('0', 'S'), ('P', '0'), ('0', 'S'), ('P', 'B')) succ 2 leaves so far 1413 problems 0
+state (('P', '0'), ('P', '0'), ('0', 'S'), ('P', 'B')) succ 4 leaves so far 1415 problems 0
+state (('P', 'S'), ('P', '0'), ('0', 'S'), ('P', 'B')) succ 8 leaves so far 1422 problems 0
+state (('P', 'B'), ('P', '0'), ('0', 'S'), ('P', 'B')) succ 5 leaves so far 1426 problems 0
+state (('0', 'S'), ('0', 'S'), ('P', 'S')) succ 6 leaves so far 1433 problems 0
+state (('0', 'B'), ('0', 'S'), ('P', '0')) succ 5 leaves so far 1437 problems 0
+state (('0', 'B'), ('0', 'S'), ('P', 'S')) succ 5 leaves so far 1441 problems 0
+state (('P', 'B'), ('0', '0'), ('P', '0')) succ 5 leaves so far 1445 problems 0
+state (('0', '0'), ('P', '0'), ('P', '0')) succ 3 leaves so far 1447 problems 0
+state (('P', 'B'), ('0', '0'), ('P', 'S')) succ 5 leaves so far 1451 problems 0
+state (('0', '0'), ('P', '0'), ('P', 'S')) succ 3 leaves so far 1453 problems 0
+state (('0', 'S'), ('P', 'B'), ('0', 'S')) succ 2 leaves so far 1454 problems 0
+state (('P', '0'), ('P', 'B'), ('0', 'S')) succ 4 leaves so far 1456 problems 0
+state (('P', 'S'), ('P', 'B'), ('0', 'S')) succ 22 leaves so far 1483 problems 0
+state (('P', 'B'), ('P', 'B'), ('0', 'S')) succ 5 leaves so far 1487 problems 0
+state (('0', 'B'), ('P', '0'), ('P', '0')) succ 4 leaves so far 1491 problems 0
+state (('0', 'B'), ('P', '0'), ('P', 'S')) succ 4 leaves so far 1495 problems 0
+state (('P', '0'), ('0', 'S'), ('P', '0'), ('P', 'B')) succ 3 leaves so far 1496 problems 0
+state (('P', '0'), ('0', 'S'), ('P', 'S'), ('P', 'B')) succ 3 leaves so far 1497 problems 0
+state (('P', '0'), ('0', 'S'), ('P', 'B'), ('P', 'B')) succ 3 leaves so far 1498 problems 0
+state (('0', '0'), ('P', 'S'), ('P', '0')) succ 3 leaves so far 1500 problems 0
+state (('0', '0'), ('P', 'S'), ('P', 'S')) succ 3 leaves so far 1502 problems 0
+state (('P', 'S'), ('0', 'S'), ('P', '0'), ('P', 'B')) succ 6 leaves so far 1506 problems 0
+state (('P', 'S'), ('0', 'S'), ('P', 'S'), ('P', 'B')) succ 29 leaves so far 1566 problems 0
+state (('P', 'S'), ('0', 'S'), ('P', 'B'), ('P', 'B')) succ 6 leaves so far 1574 problems 0
+state (('0', 'S'), ('P', 'S'), ('0', 'S'), ('P', 'B')) succ 2 leaves so far 1576 problems 0
+state (('P', '0'), ('P', 'S'), ('0', 'S'), ('P', 'B')) succ 4 leaves so far 1578 problems 0
+state (('P', 'S'), ('P', 'S'), ('0', 'S'), ('P', 'B')) succ 17 leaves so far 1634 problems 0
+state (('P', 'B'), ('P', 'S'), ('0', 'S'), ('P', 'B')) succ 5 leaves so far 1638 problems 0
+state (('0', 'S'), ('P', 'B'), ('0', 'S'), ('P', 'B')) succ 2 leaves so far 1639 problems 0
+state (('P', '0'), ('P', 'B'), ('0', 'S'), ('P', 'B')) succ 4 leaves so far 1641 problems 0
+state (('P', 'S'), ('P', 'B'), ('0', 'S'), ('P', 'B')) succ 26 leaves so far 1678 problems 0
+state (('P', 'B'), ('P', 'B'), ('0', 'S'), ('P', 'B')) succ 5 leaves so far 1682 problems 0
+state (('P', 'B'), ('0', 'S'), ('P', '0'), ('P', 'B')) succ 5 leaves so far 1686 problems 0
+state (('0', 'S'), ('P', '0'), ('P', '0'), ('P', 'B')) succ 3 leaves so far 1688 problems 0
+state (('P', '0'), ('P', '0'), ('P', '0'), ('P', 'B')) succ 4 leaves so far 1690 problems 0
+state (('P', 'S'), ('P', '0'), ('P', '0'), ('P', 'B')) succ 14 leaves so far 1704 problems 0
+state (('P', 'B'), ('P', '0'), ('P', '0'), ('P', 'B')) succ 5 leaves so far 1708 problems 0
+state (('0', 'S'), ('P', 'S'), ('P', '0'), ('P', 'B')) succ 8 leaves so far 1723 problems 0
+state (('P', '0'), ('P', 'S'), ('P', '0'), ('P', 'B')) succ 4 leaves so far 1725 problems 0
+state (('P', 'S'), ('P', 'S'), ('P', '0'), ('P', 'B')) succ 42 leaves so far 1809 problems 0
+state (('P', 'B'), ('P', 'S'), ('P', '0'), ('P', 'B')) succ 5 leaves so far 1813 problems 0
+state (('0', 'S'), ('P', 'B'), ('P', '0'), ('P', 'B')) succ 2 leaves so far 1814 problems 0
+state (('P', '0'), ('P', 'B'), ('P', '0'), ('P', 'B')) succ 4 leaves so far 1816 problems 0
+state (('P', 'S'), ('P', 'B'), ('P', '0'), ('P', 'B')) succ 22 leaves so far 1852 problems 0
+state (('P', 'B'), ('P', 'B'), ('P', '0'), ('P', 'B')) succ 5 leaves so far 1856 problems 0
+state (('P', 'B'), ('0', 'S'), ('P', 'S'), ('P', 'B')) succ 5 leaves so far 1860 problems 0
+state (('0', 'S'), ('P', '0'), ('P', 'S'), ('P', 'B')) succ 3 leaves so far 1862 problems 0
+state (('P', '0'), ('P', '0'), ('P', 'S'), ('P', 'B')) succ 4 leaves so far 1864 problems 0
+state (('P', 'S'), ('P', '0'), ('P', 'S'), ('P', 'B')) succ 14 leaves so far 1878 problems 0
+state (('P', 'B'), ('P', '0'), ('P', 'S'), ('P', 'B')) succ 5 leaves so far 1882 problems 0
+state (('0', 'S'), ('P', 'S'), ('P', 'S'), ('P', 'B')) succ 44 leaves so far 2115 problems 0
+state (('P', '0'), ('P', 'S'), ('P', 'S'), ('P', 'B')) succ 4 leaves so far 2117 problems 0
+state (('P', 'S'), ('P', 'S'), ('P', 'S'), ('P', 'B')) succ 215 leaves so far 3672 problems 0
+state (('P', 'B'), ('P', 'S'), ('P', 'S'), ('P', 'B')) succ 5 leaves so far 3676 problems 0
+state (('0', 'S'), ('P', 'B'), ('P', 'S'), ('P', 'B')) succ 2 leaves so far 3677 problems 0
+state (('P', '0'), ('P', 'B'), ('P', 'S'), ('P', 'B')) succ 4 leaves so far 3679 problems 0
+state (('P', 'S'), ('P', 'B'), ('P', 'S'), ('P', 'B')) succ 32 leaves so far 3889 problems 0
+state (('P', 'B'), ('P', 'B'), ('P', 'S'), ('P', 'B')) succ 5 leaves so far 3893 problems 0
+state (('P', 'B'), ('0', 'S'), ('P', 'B'), ('P', 'B')) succ 5 leaves so far 3897 problems 0
+state (('0', 'S'), ('P', '0'), ('P', 'B'), ('P', 'B')) succ 3 leaves so far 3899 problems 0
+state (('P', '0'), ('P', '0'), ('P', 'B'), ('P', 'B')) succ 4 leaves so far 3901 problems 0
+state (('P', 'S'), ('P', '0'), ('P', 'B'), ('P', 'B')) succ 14 leaves so far 3915 problems 0
+state (('P', 'B'), ('P', '0'), ('P', 'B'), ('P', 'B')) succ 5 leaves so far 3919 problems 0
+state (('0', 'S'), ('P', 'S'), ('P', 'B'), ('P', 'B')) succ 12 leaves so far 3939 problems 0
+state (('P', '0'), ('P', 'S'), ('P', 'B'), ('P', 'B')) succ 4 leaves so far 3941 problems 0
+state (('P', 'S'), ('P', 'S'), ('P', 'B'), ('P', 'B')) succ 90 leaves so far 4384 problems 0
+state (('P', 'B'), ('P', 'S'), ('P', 'B'), ('P', 'B')) succ 5 leaves so far 4388 problems 0
+state (('0', 'S'), ('P', 'B'), ('P', 'B'), ('P', 'B')) succ 2 leaves so far 4389 problems 0
+state (('P', '0'), ('P', 'B'), ('P', 'B'), ('P', 'B')) succ 4 leaves so far 4391 problems 0
+state (('P', 'S'), ('P', 'B'), ('P', 'B'), ('P', 'B')) succ 23 leaves so far 4433 problems 0
+state (('P', 'B'), ('P', 'B'), ('P', 'B'), ('P', 'B')) succ 5 leaves so far 4437 problems 0
+state (('0', 'B'), ('P', 'S'), ('P', '0')) succ 4 leaves so far 4441 problems 0
+state (('0', 'B'), ('P', 'S'), ('P', 'S')) succ 4 leaves so far 4445 problems 0
+state (('P', 'B'), ('0', 'B'), ('P', '0')) succ 5 leaves so far 4449 problems 0
+state (('0', '0'), ('P', 'B'), ('P', '0')) succ 3 leaves so far 4451 problems 0
+state (('P', 'B'), ('0', 'B'), ('P', 'S')) succ 5 leaves so far 4455 problems 0
+state (('0', '0'), ('P', 'B'), ('P', 'S')) succ 3 leaves so far 4457 problems 0
+state (('0', 'B'), ('P', 'B'), ('P', '0')) succ 4 leaves so far 4461 problems 0
+state (('0', 'B'), ('P', 'B'), ('P', 'S')) succ 4 leaves so far 4465 problems 0
+state (('P', '0'), ('0', 'B'), ('P', 'B')) succ 3 leaves so far 4466 problems 0
+state (('P', 'S'), ('0', 'B'), ('P', 'B')) succ 24 leaves so far 4496 problems 0
+state (('0', 'B'), ('0', 'B'), ('P', 'B')) succ 5 leaves so far 4500 problems 0
+state (('0', '0'), ('0', '0'), ('P', 'B')) succ 2 leaves so far 4501 problems 0
+state (('0', 'S'), ('0', '0'), ('P', 'B')) succ 3 leaves so far 4503 problems 0
+state (('P', '0'), ('0', 'B'), ('0', 'B')) succ 3 leaves so far 4504 problems 0
+state (('P', 'S'), ('0', 'B'), ('0', 'B')) succ 26 leaves so far 4533 problems 0
+state (('0', 'B'), ('0', 'B'), ('0', 'B')) succ 5 leaves so far 4537 problems 0
+state (('P', 'B'), ('0', '0'), ('0', 'B')) succ 5 leaves so far 4541 problems 0
+state (('0', '0'), ('P', '0'), ('0', 'B')) succ 3 leaves so far 4543 problems 0
+state (('P', 'B'), ('0', 'S'), ('0', 'B')) succ 5 leaves so far 4547 problems 0
+state (('0', '0'), ('P', 'S'), ('0', 'B')) succ 3 leaves so far 4549 problems 0
+state (('0', 'B'), ('P', '0'), ('0', 'B')) succ 4 leaves so far 4553 problems 0
+state (('0', 'B'), ('P', 'S'), ('0', 'B')) succ 4 leaves so far 4557 problems 0
+state (('P', 'B'), ('0', '0'), ('0', 'S'), ('P', 'B')) succ 5 leaves so far 4561 problems 0
+state (('0', '0'), ('P', '0'), ('0', 'S'), ('P', 'B')) succ 3 leaves so far 4563 problems 0
+state (('0', 'B'), ('P', '0'), ('0', 'S'), ('P', 'B')) succ 4 leaves so far 4567 problems 0
+state (('P', '0'), ('0', '0'), ('P', '0')) succ 3 leaves so far 4568 problems 0
+state (('P', 'S'), ('0', '0'), ('P', '0')) succ 14 leaves so far 4582 problems 0
+state (('0', 'B'), ('0', '0'), ('P', '0')) succ 5 leaves so far 4586 problems 0
+state (('P', '0'), ('0', '0'), ('P', 'S')) succ 3 leaves so far 4587 problems 0
+state (('P', 'S'), ('0', '0'), ('P', 'S')) succ 14 leaves so far 4601 problems 0
+state (('0', 'B'), ('0', '0'), ('P', 'S')) succ 5 leaves so far 4605 problems 0
+state (('P', 'B'), ('0', 'B'), ('0', 'S')) succ 5 leaves so far 4609 problems 0
+state (('0', '0'), ('P', 'B'), ('0', 'S')) succ 3 leaves so far 4611 problems 0
+state (('0', 'S'), ('P', '0'), ('0', 'S')) succ 2 leaves so far 4612 problems 0
+state (('0', 'S'), ('P', 'S'), ('0', 'S')) succ 2 leaves so far 4614 problems 0
+state (('P', '0'), ('P', '0'), ('0', 'S')) succ 4 leaves so far 4616 problems 0
+state (('P', '0'), ('P', 'S'), ('0', 'S')) succ 4 leaves so far 4618 problems 0
+state (('P', 'S'), ('P', '0'), ('0', 'S')) succ 8 leaves so far 4625 problems 0
+state (('P', 'S'), ('P', 'S'), ('0', 'S')) succ 13 leaves so far 4641 problems 0
+state (('P', 'B'), ('P', '0'), ('0', 'S')) succ 5 leaves so far 4645 problems 0
+state (('P', 'B'), ('P', 'S'), ('0', 'S')) succ 5 leaves so far 4649 problems 0
+state (('0', 'B'), ('P', 'B'), ('0', 'S')) succ 4 leaves so far 4653 problems 0
+state (('0', '0'), ('0', 'S'), ('P', '0'), ('P', 'B')) succ 2 leaves so far 4654 problems 0
+state (('0', '0'), ('0', 'S'), ('P', 'S'), ('P', 'B')) succ 2 leaves so far 4655 problems 0
+state (('0', '0'), ('0', 'S'), ('P', 'B'), ('P', 'B')) succ 2 leaves so far 4656 problems 0
+state (('0', 'S'), ('0', 'S'), ('P', '0'), ('P', 'B')) succ 3 leaves so far 4658 problems 0
+state (('0', 'S'), ('P', '0'), ('0', 'S'), ('P', '0')) succ 2 leaves so far 4659 problems 0
+state (('0', 'S'), ('P', '0'), ('0', 'S'), ('P', 'S')) succ 2 leaves so far 4660 problems 0
+state (('P', '0'), ('P', '0'), ('0', 'S'), ('P', '0')) succ 4 leaves so far 4662 problems 0
+state (('P', '0'), ('P', '0'), ('0', 'S'), ('P', 'S')) succ 4 leaves so far 4664 problems 0
+state (('P', 'S'), ('P', '0'), ('0', 'S'), ('P', '0')) succ 8 leaves so far 4671 problems 0
+state (('P', 'S'), ('P', '0'), ('0', 'S'), ('P', 'S')) succ 8 leaves so far 4678 problems 0
+state (('P', 'B'), ('P', '0'), ('0', 'S'), ('P', '0')) succ 5 leaves so far 4682 problems 0
+state (('P', 'B'), ('P', '0'), ('0', 'S'), ('P', 'S')) succ 5 leaves so far 4686 problems 0
+state (('0', 'S'), ('0', 'S'), ('P', 'S'), ('P', 'B')) succ 10 leaves so far 4706 problems 0
+state (('0', 'S'), ('0', 'S'), ('P', 'B'), ('P', 'B')) succ 5 leaves so far 4710 problems 0
+state (('P', 'B'), ('0', 'S'), ('0', 'S'), ('P', 'B')) succ 5 leaves so far 4714 problems 0
+state (('0', '0'), ('P', 'S'), ('0', 'S'), ('P', 'B')) succ 3 leaves so far 4716 problems 0
+state (('0', 'B'), ('P', 'S'), ('0', 'S'), ('P', 'B')) succ 4 leaves so far 4720 problems 0
+state (('P', 'B'), ('0', 'B'), ('0', 'S'), ('P', 'B')) succ 5 leaves so far 4724 problems 0
+state (('0', '0'), ('P', 'B'), ('0', 'S'), ('P', 'B')) succ 3 leaves so far 4726 problems 0
+state (('0', 'B'), ('P', 'B'), ('0', 'S'), ('P', 'B')) succ 4 leaves so far 4730 problems 0
+state (('0', 'B'), ('0', 'S'), ('P', '0'), ('P', 'B')) succ 5 leaves so far 4734 problems 0
+state (('P', 'B'), ('0', '0'), ('P', '0'), ('P', 'B')) succ 5 leaves so far 4738 problems 0
+state (('0', '0'), ('P', '0'), ('P', '0'), ('P', 'B')) succ 3 leaves so far 4740 problems 0
+state (('0', 'S'), ('P', 'B'), ('0', '0'), ('P', 'B')) succ 2 leaves so far 4741 problems 0
+state (('P', '0'), ('P', 'B'), ('0', '0'), ('P', 'B')) succ 4 leaves so far 4743 problems 0
+state (('P', 'S'), ('P', 'B'), ('0', '0'), ('P', 'B')) succ 24 leaves so far 4778 problems 0
+state (('P', 'B'), ('P', 'B'), ('0', '0'), ('P', 'B')) succ 5 leaves so far 4782 problems 0
+state (('0', 'B'), ('P', '0'), ('P', '0'), ('P', 'B')) succ 4 leaves so far 4786 problems 0
+state (('P', '0'), ('0', 'S'), ('P', 'B'), ('0', 'B')) succ 3 leaves so far 4787 problems 0
+state (('0', '0'), ('P', 'S'), ('P', '0'), ('P', 'B')) succ 3 leaves so far 4789 problems 0
+state (('P', 'S'), ('0', 'S'), ('P', 'B'), ('0', 'B')) succ 6 leaves so far 4797 problems 0
+state (('P', 'B'), ('0', 'S'), ('P', 'B'), ('0', 'B')) succ 5 leaves so far 4801 problems 0
+state (('0', 'S'), ('P', '0'), ('P', 'B'), ('0', 'B')) succ 3 leaves so far 4803 problems 0
+state (('P', '0'), ('P', '0'), ('P', 'B'), ('0', 'B')) succ 4 leaves so far 4805 problems 0
+state (('P', 'S'), ('P', '0'), ('P', 'B'), ('0', 'B')) succ 14 leaves so far 4819 problems 0
+state (('P', 'B'), ('P', '0'), ('P', 'B'), ('0', 'B')) succ 5 leaves so far 4823 problems 0
+state (('0', 'S'), ('P', 'S'), ('P', 'B'), ('0', 'B')) succ 13 leaves so far 4843 problems 0
+state (('P', '0'), ('P', 'S'), ('P', 'B'), ('0', 'B')) succ 4 leaves so far 4845 problems 0
+state (('P', 'S'), ('P', 'S'), ('P', 'B'), ('0', 'B')) succ 99 leaves so far 5259 problems 0
+state (('P', 'B'), ('P', 'S'), ('P', 'B'), ('0', 'B')) succ 5 leaves so far 5263 problems 0
+state (('0', 'S'), ('P', 'B'), ('P', 'B'), ('0', 'B')) succ 2 leaves so far 5264 problems 0
+state (('P', '0'), ('P', 'B'), ('P', 'B'), ('0', 'B')) succ 4 leaves so far 5266 problems 0
+state (('P', 'S'), ('P', 'B'), ('P', 'B'), ('0', 'B')) succ 24 leaves so far 5308 problems 0
+state (('P', 'B'), ('P', 'B'), ('P', 'B'), ('0', 'B')) succ 5 leaves so far 5312 problems 0
+state (('0', 'B'), ('P', 'S'), ('P', '0'), ('P', 'B')) succ 4 leaves so far 5316 problems 0
+state (('P', 'B'), ('0', 'B'), ('P', '0'), ('P', 'B')) succ 5 leaves so far 5320 problems 0
+state (('0', '0'), ('P', 'B'), ('P', '0'), ('P', 'B')) succ 3 leaves so far 5322 problems 0
+state (('0', 'B'), ('P', 'B'), ('P', '0'), ('P', 'B')) succ 4 leaves so far 5326 problems 0
+state (('0', 'B'), ('0', 'S'), ('P', 'S'), ('P', 'B')) succ 5 leaves so far 5330 problems 0
+state (('P', 'B'), ('0', '0'), ('P', 'S'), ('P', 'B')) succ 5 leaves so far 5334 problems 0
+state (('0', '0'), ('P', '0'), ('P', 'S'), ('P', 'B')) succ 3 leaves so far 5336 problems 0
+state (('0', 'B'), ('P', '0'), ('P', 'S'), ('P', 'B')) succ 4 leaves so far 5340 problems 0
+state (('P', '0'), ('0', 'S'), ('P', '0'), ('P', '0')) succ 3 leaves so far 5341 problems 0
+state (('P', '0'), ('0', 'S'), ('P', '0'), ('P', 'S')) succ 3 leaves so far 5342 problems 0
+state (('P', '0'), ('0', 'S'), ('P', 'S'), ('P', '0')) succ 3 leaves so far 5343 problems 0
+state (('P', '0'), ('0', 'S'), ('P', 'S'), ('P', 'S')) succ 3 leaves so far 5344 problems 0
+state (('P', '0'), ('0', 'S'), ('P', 'B'), ('P', '0')) succ 3 leaves so far 5345 problems 0
+state (('P', '0'), ('0', 'S'), ('P', 'B'), ('P', 'S')) succ 3 leaves so far 5346 problems 0
+state (('0', '0'), ('P', 'S'), ('P', 'S'), ('P', 'B')) succ 3 leaves so far 5348 problems 0
+state (('P', 'S'), ('0', 'S'), ('P', '0'), ('P', '0')) succ 6 leaves so far 5352 problems 0
+state (('P', 'S'), ('0', 'S'), ('P', '0'), ('P', 'S')) succ 6 leaves so far 5356 problems 0
+state (('P', 'S'), ('0', 'S'), ('P', 'S'), ('P', '0')) succ 23 leaves so far 5394 problems 0
+state (('P', 'S'), ('0', 'S'), ('P', 'S'), ('P', 'S')) succ 37 leaves so far 5533 problems 12
+state (('P', 'S'), ('0', 'S'), ('P', 'B'), ('P', '0')) succ 6 leaves so far 5541 problems 12
+state (('P', 'S'), ('0', 'S'), ('P', 'B'), ('P', 'S')) succ 6 leaves so far 5549 problems 12
+state (('0', 'S'), ('P', 'S'), ('0', 'S'), ('P', '0')) succ 2 leaves so far 5551 problems 12
+state (('0', 'S'), ('P', 'S'), ('0', 'S'), ('P', 'S')) succ 8 leaves so far 5579 problems 13
+state (('P', '0'), ('P', 'S'), ('0', 'S'), ('P', '0')) succ 4 leaves so far 5581 problems 13
+state (('P', '0'), ('P', 'S'), ('0', 'S'), ('P', 'S')) succ 4 leaves so far 5583 problems 13
+state (('P', 'S'), ('P', 'S'), ('0', 'S'), ('P', '0')) succ 12 leaves so far 5599 problems 13
+state (('P', 'S'), ('P', 'S'), ('0', 'S'), ('P', 'S')) succ 37 leaves so far 5782 problems 27
+state (('P', 'B'), ('P', 'S'), ('0', 'S'), ('P', '0')) succ 5 leaves so far 5786 problems 27
+state (('P', 'B'), ('P', 'S'), ('0', 'S'), ('P', 'S')) succ 5 leaves so far 5790 problems 27
+state (('0', 'S'), ('P', 'B'), ('0', 'S'), ('P', '0')) succ 2 leaves so far 5791 problems 27
+state (('0', 'S'), ('P', 'B'), ('0', 'S'), ('P', 'S')) succ 2 leaves so far 5792 problems 27
+state (('P', '0'), ('P', 'B'), ('0', 'S'), ('P', '0')) succ 4 leaves so far 5794 problems 27
+state (('P', '0'), ('P', 'B'), ('0', 'S'), ('P', 'S')) succ 4 leaves so far 5796 problems 27
+state (('P', 'S'), ('P', 'B'), ('0', 'S'), ('P', '0')) succ 22 leaves so far 5823 problems 27
+state (('P', 'S'), ('P', 'B'), ('0', 'S'), ('P', 'S')) succ 29 leaves so far 5891 problems 27
+state (('P', 'B'), ('P', 'B'), ('0', 'S'), ('P', '0')) succ 5 leaves so far 5895 problems 27
+state (('P', 'B'), ('P', 'B'), ('0', 'S'), ('P', 'S')) succ 5 leaves so far 5899 problems 27
+state (('P', 'B'), ('0', 'S'), ('P', '0'), ('P', '0')) succ 5 leaves so far 5903 problems 27
+state (('P', 'B'), ('0', 'S'), ('P', '0'), ('P', 'S')) succ 5 leaves so far 5907 problems 27
+state (('0', 'S'), ('P', '0'), ('P', '0'), ('P', '0')) succ 3 leaves so far 5909 problems 27
+state (('0', 'S'), ('P', '0'), ('P', '0'), ('P', 'S')) succ 3 leaves so far 5911 problems 27
+state (('P', '0'), ('P', '0'), ('P', '0'), ('P', '0')) succ 4 leaves so far 5913 problems 27
+state (('P', '0'), ('P', '0'), ('P', '0'), ('P', 'S')) succ 4 leaves so far 5915 problems 27
+state (('P', 'S'), ('P', '0'), ('P', '0'), ('P', '0')) succ 14 leaves so far 5929 problems 27
+state (('P', 'S'), ('P', '0'), ('P', '0'), ('P', 'S')) succ 14 leaves so far 5943 problems 27
+state (('P', 'B'), ('P', '0'), ('P', '0'), ('P', '0')) succ 5 leaves so far 5947 problems 27
+state (('P', 'B'), ('P', '0'), ('P', '0'), ('P', 'S')) succ 5 leaves so far 5951 problems 27
+state (('0', 'S'), ('P', 'S'), ('P', '0'), ('P', '0')) succ 8 leaves so far 5966 problems 27
+state (('0', 'S'), ('P', 'S'), ('P', '0'), ('P', 'S')) succ 8 leaves so far 5981 problems 27
+state (('P', '0'), ('P', 'S'), ('P', '0'), ('P', '0')) succ 4 leaves so far 5983 problems 27
+state (('P', '0'), ('P', 'S'), ('P', '0'), ('P', 'S')) succ 4 leaves so far 5985 problems 27
+state (('P', 'S'), ('P', 'S'), ('P', '0'), ('P', '0')) succ 42 leaves so far 6069 problems 27
+state (('P', 'S'), ('P', 'S'), ('P', '0'), ('P', 'S')) succ 42 leaves so far 6153 problems 27
+state (('P', 'B'), ('P', 'S'), ('P', '0'), ('P', '0')) succ 5 leaves so far 6157 problems 27
+state (('P', 'B'), ('P', 'S'), ('P', '0'), ('P', 'S')) succ 5 leaves so far 6161 problems 27
+state (('0', 'S'), ('P', 'B'), ('P', '0'), ('P', '0')) succ 2 leaves so far 6162 problems 27
+state (('0', 'S'), ('P', 'B'), ('P', '0'), ('P', 'S')) succ 2 leaves so far 6163 problems 27
+state (('P', '0'), ('P', 'B'), ('P', '0'), ('P', '0')) succ 4 leaves so far 6165 problems 27
+state (('P', '0'), ('P', 'B'), ('P', '0'), ('P', 'S')) succ 4 leaves so far 6167 problems 27
+state (('P', 'S'), ('P', 'B'), ('P', '0'), ('P', '0')) succ 22 leaves so far 6203 problems 27
+state (('P', 'S'), ('P', 'B'), ('P', '0'), ('P', 'S')) succ 22 leaves so far 6239 problems 27
+state (('P', 'B'), ('P', 'B'), ('P', '0'), ('P', '0')) succ 5 leaves so far 6243 problems 27
+state (('P', 'B'), ('P', 'B'), ('P', '0'), ('P', 'S')) succ 5 leaves so far 6247 problems 27
+state (('P', 'B'), ('0', 'S'), ('P', 'S'), ('P', '0')) succ 5 leaves so far 6251 problems 27
+state (('P', 'B'), ('0', 'S'), ('P', 'S'), ('P', 'S')) succ 5 leaves so far 6255 problems 27
+state (('0', 'S'), ('P', '0'), ('P', 'S'), ('P', '0')) succ 3 leaves so far 6257 problems 27
+state (('0', 'S'), ('P', '0'), ('P', 'S'), ('P', 'S')) succ 3 leaves so far 6259 problems 27
+state (('P', '0'), ('P', '0'), ('P', 'S'), ('P', '0')) succ 4 leaves so far 6261 problems 27
+state (('P', '0'), ('P', '0'), ('P', 'S'), ('P', 'S')) succ 4 leaves so far 6263 problems 27
+state (('P', 'S'), ('P', '0'), ('P', 'S'), ('P', '0')) succ 14 leaves so far 6277 problems 27
+state (('P', 'S'), ('P', '0'), ('P', 'S'), ('P', 'S')) succ 14 leaves so far 6291 problems 27
+state (('P', 'B'), ('P', '0'), ('P', 'S'), ('P', '0')) succ 5 leaves so far 6295 problems 27
+state (('P', 'B'), ('P', '0'), ('P', 'S'), ('P', 'S')) succ 5 leaves so far 6299 problems 27
+state (('0', 'S'), ('P', 'S'), ('P', 'S'), ('P', '0')) succ 16 leaves so far 6343 problems 27
+state (('0', 'S'), ('P', 'S'), ('P', 'S'), ('P', 'S')) succ 50 leaves so far 6603 problems 38
+state (('P', '0'), ('P', 'S'), ('P', 'S'), ('P', '0')) succ 4 leaves so far 6605 problems 38
+state (('P', '0'), ('P', 'S'), ('P', 'S'), ('P', 'S')) succ 4 leaves so far 6607 problems 38
+state (('P', 'S'), ('P', 'S'), ('P', 'S'), ('P', '0')) succ 82 leaves so far 6923 problems 38
+state (('P', 'S'), ('P', 'S'), ('P', 'S'), ('P', 'S')) succ 127 leaves so far 8491 problems 216
+state (('P', 'B'), ('P', 'S'), ('P', 'S'), ('P', '0')) succ 5 leaves so far 8495 problems 216
+state (('P', 'B'), ('P', 'S'), ('P', 'S'), ('P', 'S')) succ 5 leaves so far 8499 problems 216
+state (('0', 'S'), ('P', 'B'), ('P', 'S'), ('P', '0')) succ 2 leaves so far 8500 problems 216
+state (('0', 'S'), ('P', 'B'), ('P', 'S'), ('P', 'S')) succ 2 leaves so far 8501 problems 216
+state (('P', '0'), ('P', 'B'), ('P', 'S'), ('P', '0')) succ 4 leaves so far 8503 problems 216
+state (('P', '0'), ('P', 'B'), ('P', 'S'), ('P', 'S')) succ 4 leaves so far 8505 problems 216
+state (('P', 'S'), ('P', 'B'), ('P', 'S'), ('P', '0')) succ 24 leaves so far 8571 problems 216
+state (('P', 'S'), ('P', 'B'), ('P', 'S'), ('P', 'S')) succ 48 leaves so far 8855 problems 216
+state (('P', 'B'), ('P', 'B'), ('P', 'S'), ('P', '0')) succ 5 leaves so far 8859 problems 216
+state (('P', 'B'), ('P', 'B'), ('P', 'S'), ('P', 'S')) succ 5 leaves so far 8863 problems 216
+state (('P', 'B'), ('0', 'S'), ('P', 'B'), ('P', '0')) succ 5 leaves so far 8867 problems 216
+state (('P', 'B'), ('0', 'S'), ('P', 'B'), ('P', 'S')) succ 5 leaves so far 8871 problems 216
+state (('0', 'S'), ('P', '0'), ('P', 'B'), ('P', '0')) succ 3 leaves so far 8873 problems 216
+state (('0', 'S'), ('P', '0'), ('P', 'B'), ('P', 'S')) succ 3 leaves so far 8875 problems 216
+state (('P', '0'), ('P', '0'), ('P', 'B'), ('P', '0')) succ 4 leaves so far 8877 problems 216
+state (('P', '0'), ('P', '0'), ('P', 'B'), ('P', 'S')) succ 4 leaves so far 8879 problems 216
+state (('P', 'S'), ('P', '0'), ('P', 'B'), ('P', '0')) succ 14 leaves so far 8893 problems 216
+state (('P', 'S'), ('P', '0'), ('P', 'B'), ('P', 'S')) succ 14 leaves so far 8907 problems 216
+state (('P', 'B'), ('P', '0'), ('P', 'B'), ('P', '0')) succ 5 leaves so far 8911 problems 216
+state (('P', 'B'), ('P', '0'), ('P', 'B'), ('P', 'S')) succ 5 leaves so far 8915 problems 216
+state (('0', 'S'), ('P', 'S'), ('P', 'B'), ('P', '0')) succ 12 leaves so far 8935 problems 216
+state (('0', 'S'), ('P', 'S'), ('P', 'B'), ('P', 'S')) succ 12 leaves so far 8955 problems 216
+state (('P', '0'), ('P', 'S'), ('P', 'B'), ('P', '0')) succ 4 leaves so far 8957 problems 216
+state (('P', '0'), ('P', 'S'), ('P', 'B'), ('P', 'S')) succ 4 leaves so far 8959 problems 216
+state (('P', 'S'), ('P', 'S'), ('P', 'B'), ('P', '0')) succ 74 leaves so far 9207 problems 216
+state (('P', 'S'), ('P', 'S'), ('P', 'B'), ('P', 'S')) succ 110 leaves so far 9950 problems 216
+state (('P', 'B'), ('P', 'S'), ('P', 'B'), ('P', '0')) succ 5 leaves so far 9954 problems 216
+state (('P', 'B'), ('P', 'S'), ('P', 'B'), ('P', 'S')) succ 5 leaves so far 9958 problems 216
+state (('0', 'S'), ('P', 'B'), ('P', 'B'), ('P', '0')) succ 2 leaves so far 9959 problems 216
+state (('0', 'S'), ('P', 'B'), ('P', 'B'), ('P', 'S')) succ 2 leaves so far 9960 problems 216
+state (('P', '0'), ('P', 'B'), ('P', 'B'), ('P', '0')) succ 4 leaves so far 9962 problems 216
+state (('P', '0'), ('P', 'B'), ('P', 'B'), ('P', 'S')) succ 4 leaves so far 9964 problems 216
+state (('P', 'S'), ('P', 'B'), ('P', 'B'), ('P', '0')) succ 23 leaves so far 10006 problems 216
+state (('P', 'S'), ('P', 'B'), ('P', 'B'), ('P', 'S')) succ 23 leaves so far 10048 problems 216
+state (('P', 'B'), ('P', 'B'), ('P', 'B'), ('P', '0')) succ 5 leaves so far 10052 problems 216
+state (('P', 'B'), ('P', 'B'), ('P', 'B'), ('P', 'S')) succ 5 leaves so far 10056 problems 216
+state (('0', 'B'), ('P', 'S'), ('P', 'S'), ('P', 'B')) succ 4 leaves so far 10060 problems 216
+state (('P', 'B'), ('0', 'B'), ('P', 'S'), ('P', 'B')) succ 5 leaves so far 10064 problems 216
+state (('0', '0'), ('P', 'B'), ('P', 'S'), ('P', 'B')) succ 3 leaves so far 10066 problems 216
+state (('0', 'B'), ('P', 'B'), ('P', 'S'), ('P', 'B')) succ 4 leaves so far 10070 problems 216
+state (('0', 'B'), ('0', 'S'), ('P', 'B'), ('P', 'B')) succ 5 leaves so far 10074 problems 216
+state (('P', 'B'), ('0', '0'), ('P', 'B'), ('P', 'B')) succ 5 leaves so far 10078 problems 216
+state (('0', '0'), ('P', '0'), ('P', 'B'), ('P', 'B')) succ 3 leaves so far 10080 problems 216
+state (('0', 'S'), ('P', 'B'), ('0', 'B'), ('P', 'B')) succ 2 leaves so far 10081 problems 216
+state (('P', '0'), ('P', 'B'), ('0', 'B'), ('P', 'B')) succ 4 leaves so far 10083 problems 216
+state (('P', 'S'), ('P', 'B'), ('0', 'B'), ('P', 'B')) succ 25 leaves so far 10124 problems 216
+state (('P', 'B'), ('P', 'B'), ('0', 'B'), ('P', 'B')) succ 5 leaves so far 10128 problems 216
+state (('0', 'B'), ('P', '0'), ('P', 'B'), ('P', 'B')) succ 4 leaves so far 10132 problems 216
+state (('0', '0'), ('P', 'S'), ('P', 'B'), ('P', 'B')) succ 3 leaves so far 10134 problems 216
+state (('0', 'B'), ('P', 'S'), ('P', 'B'), ('P', 'B')) succ 4 leaves so far 10138 problems 216
+state (('P', 'B'), ('0', 'B'), ('P', 'B'), ('P', 'B')) succ 5 leaves so far 10142 problems 216
+state (('0', '0'), ('P', 'B'), ('P', 'B'), ('P', 'B')) succ 3 leaves so far 10144 problems 216
+state (('0', 'B'), ('P', 'B'), ('P', 'B'), ('P', 'B')) succ 4 leaves so far 10148 problems 216
+state (('P', '0'), ('0', 'B'), ('P', '0')) succ 3 leaves so far 10149 problems 216
+state (('P', 'S'), ('0', 'B'), ('P', '0')) succ 21 leaves so far 10173 problems 216
+state (('0', 'B'), ('0', 'B'), ('P', '0')) succ 5 leaves so far 10177 problems 216
+state (('P', '0'), ('0', 'B'), ('P', 'S')) succ 3 leaves so far 10178 problems 216
+state (('P', 'S'), ('0', 'B'), ('P', 'S')) succ 27 leaves so far 10214 problems 216
+state (('0', 'B'), ('0', 'B'), ('P', 'S')) succ 5 leaves so far 10218 problems 216
+state (('0', '0'), ('0', 'B'), ('P', 'B')) succ 2 leaves so far 10219 problems 216
+state (('0', 'S'), ('0', 'B'), ('P', 'B')) succ 2 leaves so far 10220 problems 216
+state (('0', '0'), ('0', 'B'), ('0', 'B')) succ 2 leaves so far 10221 problems 216
+state (('0', 'S'), ('0', 'B'), ('0', 'B')) succ 2 leaves so far 10222 problems 216
+state (('P', '0'), ('0', '0'), ('0', 'B')) succ 3 leaves so far 10223 problems 216
+state (('P', 'S'), ('0', '0'), ('0', 'B')) succ 8 leaves so far 10230 problems 216
+state (('0', 'B'), ('0', '0'), ('0', 'B')) succ 5 leaves so far 10234 problems 216
+state (('P', '0'), ('0', 'S'), ('0', 'B')) succ 3 leaves so far 10235 problems 216
+state (('P', 'S'), ('0', 'S'), ('0', 'B')) succ 5 leaves so far 10243 problems 216
+state (('0', 'B'), ('0', 'S'), ('0', 'B')) succ 5 leaves so far 10247 problems 216
+state (('P', '0'), ('0', '0'), ('0', 'S'), ('P', 'B')) succ 3 leaves so far 10248 problems 216
+state (('P', 'S'), ('0', '0'), ('0', 'S'), ('P', 'B')) succ 8 leaves so far 10255 problems 216
+state (('0', 'B'), ('0', '0'), ('0', 'S'), ('P', 'B')) succ 5 leaves so far 10259 problems 216
+state (('0', '0'), ('0', '0'), ('P', '0')) succ 2 leaves so far 10260 problems 216
+state (('0', 'S'), ('0', '0'), ('P', '0')) succ 3 leaves so far 10262 problems 216
+state (('0', '0'), ('0', '0'), ('P', 'S')) succ 2 leaves so far 10263 problems 216
+state (('0', 'S'), ('0', '0'), ('P', 'S')) succ 3 leaves so far 10265 problems 216
+state (('P', '0'), ('0', 'B'), ('0', 'S')) succ 3 leaves so far 10266 problems 216
+state (('P', 'S'), ('0', 'B'), ('0', 'S')) succ 24 leaves so far 10289 problems 216
+state (('0', 'B'), ('0', 'B'), ('0', 'S')) succ 5 leaves so far 10293 problems 216
+state (('P', 'B'), ('0', '0'), ('0', 'S')) succ 5 leaves so far 10297 problems 216
+state (('0', '0'), ('P', '0'), ('0', 'S')) succ 3 leaves so far 10299 problems 216
+state (('P', 'B'), ('0', 'S'), ('0', 'S')) succ 5 leaves so far 10303 problems 216
+state (('0', '0'), ('P', 'S'), ('0', 'S')) succ 3 leaves so far 10305 problems 216
+state (('0', 'B'), ('P', '0'), ('0', 'S')) succ 4 leaves so far 10309 problems 216
+state (('0', 'B'), ('P', 'S'), ('0', 'S')) succ 4 leaves so far 10313 problems 216
+state (('P', 'B'), ('0', '0'), ('0', 'S'), ('P', '0')) succ 5 leaves so far 10317 problems 216
+state (('0', '0'), ('P', '0'), ('0', 'S'), ('P', '0')) succ 3 leaves so far 10319 problems 216
+state (('P', 'B'), ('0', '0'), ('0', 'S'), ('P', 'S')) succ 5 leaves so far 10323 problems 216
+state (('0', '0'), ('P', '0'), ('0', 'S'), ('P', 'S')) succ 3 leaves so far 10325 problems 216
+state (('0', 'B'), ('P', '0'), ('0', 'S'), ('P', '0')) succ 4 leaves so far 10329 problems 216
+state (('0', 'B'), ('P', '0'), ('0', 'S'), ('P', 'S')) succ 4 leaves so far 10333 problems 216
+state (('P', '0'), ('0', 'S'), ('0', 'S'), ('P', 'B')) succ 3 leaves so far 10334 problems 216
+state (('P', 'S'), ('0', 'S'), ('0', 'S'), ('P', 'B')) succ 17 leaves so far 10362 problems 216
+state (('0', 'B'), ('0', 'S'), ('0', 'S'), ('P', 'B')) succ 5 leaves so far 10366 problems 216
+state (('P', '0'), ('0', 'B'), ('0', 'S'), ('P', 'B')) succ 3 leaves so far 10367 problems 216
+state (('P', 'S'), ('0', 'B'), ('0', 'S'), ('P', 'B')) succ 28 leaves so far 10396 problems 216
+state (('0', 'B'), ('0', 'B'), ('0', 'S'), ('P', 'B')) succ 5 leaves so far 10400 problems 216
+state (('P', '0'), ('0', '0'), ('P', '0'), ('P', 'B')) succ 3 leaves so far 10401 problems 216
+state (('P', 'S'), ('0', '0'), ('P', '0'), ('P', 'B')) succ 14 leaves so far 10415 problems 216
+state (('0', 'B'), ('0', '0'), ('P', '0'), ('P', 'B')) succ 5 leaves so far 10419 problems 216
+state (('P', 'B'), ('0', 'B'), ('0', '0'), ('P', 'B')) succ 5 leaves so far 10423 problems 216
+state (('0', '0'), ('P', 'B'), ('0', '0'), ('P', 'B')) succ 3 leaves so far 10425 problems 216
+state (('0', 'S'), ('P', '0'), ('0', '0'), ('P', 'B')) succ 2 leaves so far 10426 problems 216
+state (('0', 'S'), ('P', 'S'), ('0', '0'), ('P', 'B')) succ 9 leaves so far 10446 problems 216
+state (('P', '0'), ('P', '0'), ('0', '0'), ('P', 'B')) succ 4 leaves so far 10448 problems 216
+state (('P', '0'), ('P', 'S'), ('0', '0'), ('P', 'B')) succ 4 leaves so far 10450 problems 216
+state (('P', 'S'), ('P', '0'), ('0', '0'), ('P', 'B')) succ 8 leaves so far 10457 problems 216
+state (('P', 'S'), ('P', 'S'), ('0', '0'), ('P', 'B')) succ 46 leaves so far 10561 problems 216
+state (('P', 'B'), ('P', '0'), ('0', '0'), ('P', 'B')) succ 5 leaves so far 10565 problems 216
+state (('P', 'B'), ('P', 'S'), ('0', '0'), ('P', 'B')) succ 5 leaves so far 10569 problems 216
+state (('0', 'B'), ('P', 'B'), ('0', '0'), ('P', 'B')) succ 4 leaves so far 10573 problems 216
+state (('0', '0'), ('0', 'S'), ('P', 'B'), ('0', 'B')) succ 2 leaves so far 10574 problems 216
+state (('0', 'S'), ('0', 'S'), ('P', 'B'), ('0', 'B')) succ 5 leaves so far 10578 problems 216
+state (('0', 'B'), ('0', 'S'), ('P', 'B'), ('0', 'B')) succ 5 leaves so far 10582 problems 216
+state (('P', 'B'), ('0', '0'), ('P', 'B'), ('0', 'B')) succ 5 leaves so far 10586 problems 216
+state (('0', '0'), ('P', '0'), ('P', 'B'), ('0', 'B')) succ 3 leaves so far 10588 problems 216
+state (('0', 'S'), ('P', 'B'), ('0', 'B'), ('0', 'B')) succ 2 leaves so far 10589 problems 216
+state (('P', '0'), ('P', 'B'), ('0', 'B'), ('0', 'B')) succ 4 leaves so far 10591 problems 216
+state (('P', 'S'), ('P', 'B'), ('0', 'B'), ('0', 'B')) succ 26 leaves so far 10632 problems 216
+state (('P', 'B'), ('P', 'B'), ('0', 'B'), ('0', 'B')) succ 5 leaves so far 10636 problems 216
+state (('0', 'B'), ('P', '0'), ('P', 'B'), ('0', 'B')) succ 4 leaves so far 10640 problems 216
+state (('P', '0'), ('0', 'S'), ('P', '0'), ('0', 'B')) succ 3 leaves so far 10641 problems 216
+state (('P', '0'), ('0', 'S'), ('P', 'S'), ('0', 'B')) succ 3 leaves so far 10642 problems 216
+state (('0', '0'), ('P', 'S'), ('P', 'B'), ('0', 'B')) succ 3 leaves so far 10644 problems 216
+state (('P', 'S'), ('0', 'S'), ('P', '0'), ('0', 'B')) succ 4 leaves so far 10646 problems 216
+state (('P', 'S'), ('0', 'S'), ('P', 'S'), ('0', 'B')) succ 29 leaves so far 10706 problems 216
+state (('P', 'B'), ('0', 'S'), ('P', '0'), ('0', 'B')) succ 5 leaves so far 10710 problems 216
+state (('P', 'B'), ('0', 'S'), ('P', 'S'), ('0', 'B')) succ 5 leaves so far 10714 problems 216
+state (('0', 'S'), ('P', '0'), ('P', '0'), ('0', 'B')) succ 3 leaves so far 10716 problems 216
+state (('0', 'S'), ('P', '0'), ('P', 'S'), ('0', 'B')) succ 3 leaves so far 10718 problems 216
+state (('P', '0'), ('P', '0'), ('P', '0'), ('0', 'B')) succ 4 leaves so far 10720 problems 216
+state (('P', '0'), ('P', '0'), ('P', 'S'), ('0', 'B')) succ 4 leaves so far 10722 problems 216
+state (('P', 'S'), ('P', '0'), ('P', '0'), ('0', 'B')) succ 14 leaves so far 10736 problems 216
+state (('P', 'S'), ('P', '0'), ('P', 'S'), ('0', 'B')) succ 14 leaves so far 10750 problems 216
+state (('P', 'B'), ('P', '0'), ('P', '0'), ('0', 'B')) succ 5 leaves so far 10754 problems 216
+state (('P', 'B'), ('P', '0'), ('P', 'S'), ('0', 'B')) succ 5 leaves so far 10758 problems 216
+state (('0', 'S'), ('P', 'S'), ('P', '0'), ('0', 'B')) succ 4 leaves so far 10766 problems 216
+state (('0', 'S'), ('P', 'S'), ('P', 'S'), ('0', 'B')) succ 44 leaves so far 10937 problems 216
+state (('P', '0'), ('P', 'S'), ('P', '0'), ('0', 'B')) succ 4 leaves so far 10939 problems 216
+state (('P', '0'), ('P', 'S'), ('P', 'S'), ('0', 'B')) succ 4 leaves so far 10941 problems 216
+state (('P', 'S'), ('P', 'S'), ('P', '0'), ('0', 'B')) succ 22 leaves so far 10985 problems 216
+state (('P', 'S'), ('P', 'S'), ('P', 'S'), ('0', 'B')) succ 217 leaves so far 12090 problems 216
+state (('P', 'B'), ('P', 'S'), ('P', '0'), ('0', 'B')) succ 5 leaves so far 12094 problems 216
+state (('P', 'B'), ('P', 'S'), ('P', 'S'), ('0', 'B')) succ 5 leaves so far 12098 problems 216
+state (('0', 'S'), ('P', 'B'), ('P', '0'), ('0', 'B')) succ 2 leaves so far 12099 problems 216
+state (('0', 'S'), ('P', 'B'), ('P', 'S'), ('0', 'B')) succ 2 leaves so far 12100 problems 216
+state (('P', '0'), ('P', 'B'), ('P', '0'), ('0', 'B')) succ 4 leaves so far 12102 problems 216
+state (('P', '0'), ('P', 'B'), ('P', 'S'), ('0', 'B')) succ 4 leaves so far 12104 problems 216
+state (('P', 'S'), ('P', 'B'), ('P', '0'), ('0', 'B')) succ 20 leaves so far 12133 problems 216
+state (('P', 'S'), ('P', 'B'), ('P', 'S'), ('0', 'B')) succ 35 leaves so far 12303 problems 216
+state (('P', 'B'), ('P', 'B'), ('P', '0'), ('0', 'B')) succ 5 leaves so far 12307 problems 216
+state (('P', 'B'), ('P', 'B'), ('P', 'S'), ('0', 'B')) succ 5 leaves so far 12311 problems 216
+state (('0', 'B'), ('P', 'S'), ('P', 'B'), ('0', 'B')) succ 4 leaves so far 12315 problems 216
+state (('P', 'B'), ('0', 'B'), ('P', 'B'), ('0', 'B')) succ 5 leaves so far 12319 problems 216
+state (('0', '0'), ('P', 'B'), ('P', 'B'), ('0', 'B')) succ 3 leaves so far 12321 problems 216
+state (('0', 'B'), ('P', 'B'), ('P', 'B'), ('0', 'B')) succ 4 leaves so far 12325 problems 216
+state (('P', '0'), ('0', 'B'), ('P', '0'), ('P', 'B')) succ 3 leaves so far 12326 problems 216
+state (('P', 'S'), ('0', 'B'), ('P', '0'), ('P', 'B')) succ 24 leaves so far 12352 problems 216
+state (('0', 'B'), ('0', 'B'), ('P', '0'), ('P', 'B')) succ 5 leaves so far 12356 problems 216
+state (('P', '0'), ('0', '0'), ('P', 'S'), ('P', 'B')) succ 3 leaves so far 12357 problems 216
+state (('P', 'S'), ('0', '0'), ('P', 'S'), ('P', 'B')) succ 14 leaves so far 12371 problems 216
+state (('0', 'B'), ('0', '0'), ('P', 'S'), ('P', 'B')) succ 5 leaves so far 12375 problems 216
+state (('0', '0'), ('0', 'S'), ('P', '0'), ('P', '0')) succ 2 leaves so far 12376 problems 216
+state (('0', '0'), ('0', 'S'), ('P', '0'), ('P', 'S')) succ 2 leaves so far 12377 problems 216
+state (('0', '0'), ('0', 'S'), ('P', 'S'), ('P', '0')) succ 2 leaves so far 12378 problems 216
+state (('0', '0'), ('0', 'S'), ('P', 'S'), ('P', 'S')) succ 2 leaves so far 12379 problems 216
+state (('0', '0'), ('0', 'S'), ('P', 'B'), ('P', '0')) succ 2 leaves so far 12380 problems 216
+state (('0', '0'), ('0', 'S'), ('P', 'B'), ('P', 'S')) succ 2 leaves so far 12381 problems 216
+state (('0', 'S'), ('0', 'S'), ('P', '0'), ('P', '0')) succ 3 leaves so far 12383 problems 216
+state (('0', 'S'), ('0', 'S'), ('P', '0'), ('P', 'S')) succ 3 leaves so far 12385 problems 216
+state (('0', 'S'), ('0', 'S'), ('P', 'S'), ('P', '0')) succ 8 leaves so far 12395 problems 216
+state (('0', 'S'), ('0', 'S'), ('P', 'S'), ('P', 'S')) succ 20 leaves so far 12437 problems 216
+state (('0', 'S'), ('0', 'S'), ('P', 'B'), ('P', '0')) succ 5 leaves so far 12441 problems 216
+state (('0', 'S'), ('0', 'S'), ('P', 'B'), ('P', 'S')) succ 5 leaves so far 12445 problems 216
+state (('P', 'B'), ('0', 'S'), ('0', 'S'), ('P', '0')) succ 5 leaves so far 12449 problems 216
+state (('0', '0'), ('P', 'S'), ('0', 'S'), ('P', '0')) succ 3 leaves so far 12451 problems 216
+state (('P', 'B'), ('0', 'S'), ('0', 'S'), ('P', 'S')) succ 5 leaves so far 12455 problems 216
+state (('0', '0'), ('P', 'S'), ('0', 'S'), ('P', 'S')) succ 3 leaves so far 12457 problems 216
+state (('0', 'B'), ('P', 'S'), ('0', 'S'), ('P', '0')) succ 4 leaves so far 12461 problems 216
+state (('0', 'B'), ('P', 'S'), ('0', 'S'), ('P', 'S')) succ 4 leaves so far 12465 problems 216
+state (('P', 'B'), ('0', 'B'), ('0', 'S'), ('P', '0')) succ 5 leaves so far 12469 problems 216
+state (('0', '0'), ('P', 'B'), ('0', 'S'), ('P', '0')) succ 3 leaves so far 12471 problems 216
+state (('P', 'B'), ('0', 'B'), ('0', 'S'), ('P', 'S')) succ 5 leaves so far 12475 problems 216
+state (('0', '0'), ('P', 'B'), ('0', 'S'), ('P', 'S')) succ 3 leaves so far 12477 problems 216
+state (('0', 'B'), ('P', 'B'), ('0', 'S'), ('P', '0')) succ 4 leaves so far 12481 problems 216
+state (('0', 'B'), ('P', 'B'), ('0', 'S'), ('P', 'S')) succ 4 leaves so far 12485 problems 216
+state (('0', 'B'), ('0', 'S'), ('P', '0'), ('P', '0')) succ 5 leaves so far 12489 problems 216
+state (('0', 'B'), ('0', 'S'), ('P', '0'), ('P', 'S')) succ 5 leaves so far 12493 problems 216
+state (('P', 'B'), ('0', '0'), ('P', '0'), ('P', '0')) succ 5 leaves so far 12497 problems 216
+state (('0', '0'), ('P', '0'), ('P', '0'), ('P', '0')) succ 3 leaves so far 12499 problems 216
+state (('P', 'B'), ('0', '0'), ('P', '0'), ('P', 'S')) succ 5 leaves so far 12503 problems 216
+state (('0', '0'), ('P', '0'), ('P', '0'), ('P', 'S')) succ 3 leaves so far 12505 problems 216
+state (('0', 'S'), ('P', 'B'), ('0', '0'), ('P', '0')) succ 2 leaves so far 12506 problems 216
+state (('P', '0'), ('P', 'B'), ('0', '0'), ('P', '0')) succ 4 leaves so far 12508 problems 216
+state (('P', 'S'), ('P', 'B'), ('0', '0'), ('P', '0')) succ 24 leaves so far 12543 problems 216
+state (('P', 'B'), ('P', 'B'), ('0', '0'), ('P', '0')) succ 5 leaves so far 12547 problems 216
+state (('0', 'S'), ('P', 'B'), ('0', '0'), ('P', 'S')) succ 2 leaves so far 12548 problems 216
+state (('P', '0'), ('P', 'B'), ('0', '0'), ('P', 'S')) succ 4 leaves so far 12550 problems 216
+state (('P', 'S'), ('P', 'B'), ('0', '0'), ('P', 'S')) succ 24 leaves so far 12585 problems 216
+state (('P', 'B'), ('P', 'B'), ('0', '0'), ('P', 'S')) succ 5 leaves so far 12589 problems 216
+state (('0', 'B'), ('P', '0'), ('P', '0'), ('P', '0')) succ 4 leaves so far 12593 problems 216
+state (('0', 'B'), ('P', '0'), ('P', '0'), ('P', 'S')) succ 4 leaves so far 12597 problems 216
+state (('P', '0'), ('0', 'S'), ('P', 'B'), ('0', 'S')) succ 3 leaves so far 12598 problems 216
+state (('0', '0'), ('P', 'S'), ('P', '0'), ('P', '0')) succ 3 leaves so far 12600 problems 216
+state (('0', '0'), ('P', 'S'), ('P', '0'), ('P', 'S')) succ 3 leaves so far 12602 problems 216
+state (('P', 'S'), ('0', 'S'), ('P', 'B'), ('0', 'S')) succ 6 leaves so far 12610 problems 216
+state (('P', 'B'), ('0', 'S'), ('P', 'B'), ('0', 'S')) succ 5 leaves so far 12614 problems 216
+state (('0', 'S'), ('P', '0'), ('P', 'B'), ('0', 'S')) succ 3 leaves so far 12616 problems 216
+state (('P', '0'), ('P', '0'), ('P', 'B'), ('0', 'S')) succ 4 leaves so far 12618 problems 216
+state (('P', 'S'), ('P', '0'), ('P', 'B'), ('0', 'S')) succ 14 leaves so far 12632 problems 216
+state (('P', 'B'), ('P', '0'), ('P', 'B'), ('0', 'S')) succ 5 leaves so far 12636 problems 216
+state (('0', 'S'), ('P', 'S'), ('P', 'B'), ('0', 'S')) succ 13 leaves so far 12656 problems 216
+state (('P', '0'), ('P', 'S'), ('P', 'B'), ('0', 'S')) succ 4 leaves so far 12658 problems 216
+state (('P', 'S'), ('P', 'S'), ('P', 'B'), ('0', 'S')) succ 89 leaves so far 12878 problems 216
+state (('P', 'B'), ('P', 'S'), ('P', 'B'), ('0', 'S')) succ 5 leaves so far 12882 problems 216
+state (('0', 'S'), ('P', 'B'), ('P', 'B'), ('0', 'S')) succ 2 leaves so far 12883 problems 216
+state (('P', '0'), ('P', 'B'), ('P', 'B'), ('0', 'S')) succ 4 leaves so far 12885 problems 216
+state (('P', 'S'), ('P', 'B'), ('P', 'B'), ('0', 'S')) succ 24 leaves so far 12927 problems 216
+state (('P', 'B'), ('P', 'B'), ('P', 'B'), ('0', 'S')) succ 5 leaves so far 12931 problems 216
+state (('0', 'B'), ('P', 'S'), ('P', '0'), ('P', '0')) succ 4 leaves so far 12935 problems 216
+state (('0', 'B'), ('P', 'S'), ('P', '0'), ('P', 'S')) succ 4 leaves so far 12939 problems 216
+state (('P', 'B'), ('0', 'B'), ('P', '0'), ('P', '0')) succ 5 leaves so far 12943 problems 216
+state (('0', '0'), ('P', 'B'), ('P', '0'), ('P', '0')) succ 3 leaves so far 12945 problems 216
+state (('P', 'B'), ('0', 'B'), ('P', '0'), ('P', 'S')) succ 5 leaves so far 12949 problems 216
+state (('0', '0'), ('P', 'B'), ('P', '0'), ('P', 'S')) succ 3 leaves so far 12951 problems 216
+state (('0', 'B'), ('P', 'B'), ('P', '0'), ('P', '0')) succ 4 leaves so far 12955 problems 216
+state (('0', 'B'), ('P', 'B'), ('P', '0'), ('P', 'S')) succ 4 leaves so far 12959 problems 216
+state (('0', 'B'), ('0', 'S'), ('P', 'S'), ('P', '0')) succ 5 leaves so far 12963 problems 216
+state (('0', 'B'), ('0', 'S'), ('P', 'S'), ('P', 'S')) succ 5 leaves so far 12967 problems 216
+state (('P', 'B'), ('0', '0'), ('P', 'S'), ('P', '0')) succ 5 leaves so far 12971 problems 216
+state (('0', '0'), ('P', '0'), ('P', 'S'), ('P', '0')) succ 3 leaves so far 12973 problems 216
+state (('P', 'B'), ('0', '0'), ('P', 'S'), ('P', 'S')) succ 5 leaves so far 12977 problems 216
+state (('0', '0'), ('P', '0'), ('P', 'S'), ('P', 'S')) succ 3 leaves so far 12979 problems 216
+state (('0', 'B'), ('P', '0'), ('P', 'S'), ('P', '0')) succ 4 leaves so far 12983 problems 216
+state (('0', 'B'), ('P', '0'), ('P', 'S'), ('P', 'S')) succ 4 leaves so far 12987 problems 216
+state (('0', '0'), ('P', 'S'), ('P', 'S'), ('P', '0')) succ 3 leaves so far 12989 problems 216
+state (('0', '0'), ('P', 'S'), ('P', 'S'), ('P', 'S')) succ 3 leaves so far 12991 problems 216
+state (('0', 'B'), ('P', 'S'), ('P', 'S'), ('P', '0')) succ 4 leaves so far 12995 problems 216
+state (('0', 'B'), ('P', 'S'), ('P', 'S'), ('P', 'S')) succ 4 leaves so far 12999 problems 216
+state (('P', 'B'), ('0', 'B'), ('P', 'S'), ('P', '0')) succ 5 leaves so far 13003 problems 216
+state (('0', '0'), ('P', 'B'), ('P', 'S'), ('P', '0')) succ 3 leaves so far 13005 problems 216
+state (('P', 'B'), ('0', 'B'), ('P', 'S'), ('P', 'S')) succ 5 leaves so far 13009 problems 216
+state (('0', '0'), ('P', 'B'), ('P', 'S'), ('P', 'S')) succ 3 leaves so far 13011 problems 216
+state (('0', 'B'), ('P', 'B'), ('P', 'S'), ('P', '0')) succ 4 leaves so far 13015 problems 216
+state (('0', 'B'), ('P', 'B'), ('P', 'S'), ('P', 'S')) succ 4 leaves so far 13019 problems 216
+state (('0', 'B'), ('0', 'S'), ('P', 'B'), ('P', '0')) succ 5 leaves so far 13023 problems 216
+state (('0', 'B'), ('0', 'S'), ('P', 'B'), ('P', 'S')) succ 5 leaves so far 13027 problems 216
+state (('P', 'B'), ('0', '0'), ('P', 'B'), ('P', '0')) succ 5 leaves so far 13031 problems 216
+state (('0', '0'), ('P', '0'), ('P', 'B'), ('P', '0')) succ 3 leaves so far 13033 problems 216
+state (('P', 'B'), ('0', '0'), ('P', 'B'), ('P', 'S')) succ 5 leaves so far 13037 problems 216
+state (('0', '0'), ('P', '0'), ('P', 'B'), ('P', 'S')) succ 3 leaves so far 13039 problems 216
+state (('0', 'S'), ('P', 'B'), ('0', 'B'), ('P', '0')) succ 2 leaves so far 13040 problems 216
+state (('P', '0'), ('P', 'B'), ('0', 'B'), ('P', '0')) succ 4 leaves so far 13042 problems 216
+state (('P', 'S'), ('P', 'B'), ('0', 'B'), ('P', '0')) succ 25 leaves so far 13083 problems 216
+state (('P', 'B'), ('P', 'B'), ('0', 'B'), ('P', '0')) succ 5 leaves so far 13087 problems 216
+state (('0', 'S'), ('P', 'B'), ('0', 'B'), ('P', 'S')) succ 2 leaves so far 13088 problems 216
+state (('P', '0'), ('P', 'B'), ('0', 'B'), ('P', 'S')) succ 4 leaves so far 13090 problems 216
+state (('P', 'S'), ('P', 'B'), ('0', 'B'), ('P', 'S')) succ 25 leaves so far 13131 problems 216
+state (('P', 'B'), ('P', 'B'), ('0', 'B'), ('P', 'S')) succ 5 leaves so far 13135 problems 216
+state (('0', 'B'), ('P', '0'), ('P', 'B'), ('P', '0')) succ 4 leaves so far 13139 problems 216
+state (('0', 'B'), ('P', '0'), ('P', 'B'), ('P', 'S')) succ 4 leaves so far 13143 problems 216
+state (('0', '0'), ('P', 'S'), ('P', 'B'), ('P', '0')) succ 3 leaves so far 13145 problems 216
+state (('0', '0'), ('P', 'S'), ('P', 'B'), ('P', 'S')) succ 3 leaves so far 13147 problems 216
+state (('0', 'B'), ('P', 'S'), ('P', 'B'), ('P', '0')) succ 4 leaves so far 13151 problems 216
+state (('0', 'B'), ('P', 'S'), ('P', 'B'), ('P', 'S')) succ 4 leaves so far 13155 problems 216
+state (('P', 'B'), ('0', 'B'), ('P', 'B'), ('P', '0')) succ 5 leaves so far 13159 problems 216
+state (('0', '0'), ('P', 'B'), ('P', 'B'), ('P', '0')) succ 3 leaves so far 13161 problems 216
+state (('P', 'B'), ('0', 'B'), ('P', 'B'), ('P', 'S')) succ 5 leaves so far 13165 problems 216
+state (('0', '0'), ('P', 'B'), ('P', 'B'), ('P', 'S')) succ 3 leaves so far 13167 problems 216
+state (('0', 'B'), ('P', 'B'), ('P', 'B'), ('P', '0')) succ 4 leaves so far 13171 problems 216
+state (('0', 'B'), ('P', 'B'), ('P', 'B'), ('P', 'S')) succ 4 leaves so far 13175 problems 216
+state (('P', '0'), ('0', 'B'), ('P', 'S'), ('P', 'B')) succ 3 leaves so far 13176 problems 216
+state (('P', 'S'), ('0', 'B'), ('P', 'S'), ('P', 'B')) succ 35 leaves so far 13246 problems 216
+state (('0', 'B'), ('0', 'B'), ('P', 'S'), ('P', 'B')) succ 5 leaves so far 13250 problems 216
+state (('P', '0'), ('0', '0'), ('P', 'B'), ('P', 'B')) succ 3 leaves so far 13251 problems 216
+state (('P', 'S'), ('0', '0'), ('P', 'B'), ('P', 'B')) succ 14 leaves so far 13265 problems 216
+state (('0', 'B'), ('0', '0'), ('P', 'B'), ('P', 'B')) succ 5 leaves so far 13269 problems 216
+state (('P', 'B'), ('0', 'B'), ('0', 'B'), ('P', 'B')) succ 5 leaves so far 13273 problems 216
+state (('0', '0'), ('P', 'B'), ('0', 'B'), ('P', 'B')) succ 3 leaves so far 13275 problems 216
+state (('0', 'S'), ('P', '0'), ('0', 'B'), ('P', 'B')) succ 2 leaves so far 13276 problems 216
+state (('0', 'S'), ('P', 'S'), ('0', 'B'), ('P', 'B')) succ 12 leaves so far 13296 problems 216
+state (('P', '0'), ('P', '0'), ('0', 'B'), ('P', 'B')) succ 4 leaves so far 13298 problems 216
+state (('P', '0'), ('P', 'S'), ('0', 'B'), ('P', 'B')) succ 4 leaves so far 13300 problems 216
+state (('P', 'S'), ('P', '0'), ('0', 'B'), ('P', 'B')) succ 8 leaves so far 13307 problems 216
+state (('P', 'S'), ('P', 'S'), ('0', 'B'), ('P', 'B')) succ 92 leaves so far 13585 problems 216
+state (('P', 'B'), ('P', '0'), ('0', 'B'), ('P', 'B')) succ 5 leaves so far 13589 problems 216
+state (('P', 'B'), ('P', 'S'), ('0', 'B'), ('P', 'B')) succ 5 leaves so far 13593 problems 216
+state (('0', 'B'), ('P', 'B'), ('0', 'B'), ('P', 'B')) succ 4 leaves so far 13597 problems 216
+state (('P', '0'), ('0', 'B'), ('P', 'B'), ('P', 'B')) succ 3 leaves so far 13598 problems 216
+state (('P', 'S'), ('0', 'B'), ('P', 'B'), ('P', 'B')) succ 25 leaves so far 13628 problems 216
+state (('0', 'B'), ('0', 'B'), ('P', 'B'), ('P', 'B')) succ 5 leaves so far 13632 problems 216
+state (('0', '0'), ('0', 'B'), ('P', '0')) succ 2 leaves so far 13633 problems 216
+state (('0', 'S'), ('0', 'B'), ('P', '0')) succ 2 leaves so far 13634 problems 216
+state (('0', '0'), ('0', 'B'), ('P', 'S')) succ 2 leaves so far 13635 problems 216
+state (('0', 'S'), ('0', 'B'), ('P', 'S')) succ 2 leaves so far 13636 problems 216
+state (('0', '0'), ('0', '0'), ('0', 'B')) succ 2 leaves so far 13637 problems 216
+state (('0', 'S'), ('0', '0'), ('0', 'B')) succ 2 leaves so far 13638 problems 216
+state (('0', '0'), ('0', 'S'), ('0', 'B')) succ 2 leaves so far 13639 problems 216
+state (('0', 'S'), ('0', 'S'), ('0', 'B')) succ 4 leaves so far 13643 problems 216
+state (('0', '0'), ('0', '0'), ('0', 'S'), ('P', 'B')) succ 2 leaves so far 13644 problems 216
+state (('0', 'S'), ('0', '0'), ('0', 'S'), ('P', 'B')) succ 2 leaves so far 13645 problems 216
+state (('0', '0'), ('0', 'B'), ('0', 'S')) succ 2 leaves so far 13646 problems 216
+state (('0', 'S'), ('0', 'B'), ('0', 'S')) succ 2 leaves so far 13647 problems 216
+state (('P', '0'), ('0', '0'), ('0', 'S')) succ 3 leaves so far 13648 problems 216
+state (('P', 'S'), ('0', '0'), ('0', 'S')) succ 8 leaves so far 13655 problems 216
+state (('0', 'B'), ('0', '0'), ('0', 'S')) succ 5 leaves so far 13659 problems 216
+state (('P', '0'), ('0', 'S'), ('0', 'S')) succ 3 leaves so far 13660 problems 216
+state (('P', 'S'), ('0', 'S'), ('0', 'S')) succ 8 leaves so far 13667 problems 216
+state (('0', 'B'), ('0', 'S'), ('0', 'S')) succ 5 leaves so far 13671 problems 216
+state (('P', '0'), ('0', '0'), ('0', 'S'), ('P', '0')) succ 3 leaves so far 13672 problems 216
+state (('P', 'S'), ('0', '0'), ('0', 'S'), ('P', '0')) succ 8 leaves so far 13679 problems 216
+state (('0', 'B'), ('0', '0'), ('0', 'S'), ('P', '0')) succ 5 leaves so far 13683 problems 216
+state (('P', '0'), ('0', '0'), ('0', 'S'), ('P', 'S')) succ 3 leaves so far 13684 problems 216
+state (('P', 'S'), ('0', '0'), ('0', 'S'), ('P', 'S')) succ 8 leaves so far 13691 problems 216
+state (('0', 'B'), ('0', '0'), ('0', 'S'), ('P', 'S')) succ 5 leaves so far 13695 problems 216
+state (('0', '0'), ('0', 'S'), ('0', 'S'), ('P', 'B')) succ 2 leaves so far 13696 problems 216
+state (('0', 'S'), ('0', 'S'), ('0', 'S'), ('P', 'B')) succ 2 leaves so far 13697 problems 216
+state (('0', '0'), ('0', 'B'), ('0', 'S'), ('P', 'B')) succ 2 leaves so far 13698 problems 216
+state (('0', 'S'), ('0', 'B'), ('0', 'S'), ('P', 'B')) succ 2 leaves so far 13699 problems 216
+state (('0', '0'), ('0', '0'), ('P', '0'), ('P', 'B')) succ 2 leaves so far 13700 problems 216
+state (('0', 'S'), ('0', '0'), ('P', '0'), ('P', 'B')) succ 3 leaves so far 13702 problems 216
+state (('P', '0'), ('0', 'B'), ('0', '0'), ('P', 'B')) succ 3 leaves so far 13703 problems 216
+state (('P', 'S'), ('0', 'B'), ('0', '0'), ('P', 'B')) succ 26 leaves so far 13728 problems 216
+state (('0', 'B'), ('0', 'B'), ('0', '0'), ('P', 'B')) succ 5 leaves so far 13732 problems 216
+state (('P', 'B'), ('0', '0'), ('0', '0'), ('P', 'B')) succ 5 leaves so far 13736 problems 216
+state (('0', '0'), ('P', '0'), ('0', '0'), ('P', 'B')) succ 3 leaves so far 13738 problems 216
+state (('P', 'B'), ('0', 'S'), ('0', '0'), ('P', 'B')) succ 5 leaves so far 13742 problems 216
+state (('0', '0'), ('P', 'S'), ('0', '0'), ('P', 'B')) succ 3 leaves so far 13744 problems 216
+state (('0', 'B'), ('P', '0'), ('0', '0'), ('P', 'B')) succ 4 leaves so far 13748 problems 216
+state (('0', 'B'), ('P', 'S'), ('0', '0'), ('P', 'B')) succ 4 leaves so far 13752 problems 216
+state (('P', '0'), ('0', '0'), ('P', 'B'), ('0', 'B')) succ 3 leaves so far 13753 problems 216
+state (('P', 'S'), ('0', '0'), ('P', 'B'), ('0', 'B')) succ 14 leaves so far 13767 problems 216
+state (('0', 'B'), ('0', '0'), ('P', 'B'), ('0', 'B')) succ 5 leaves so far 13771 problems 216
+state (('P', 'B'), ('0', 'B'), ('0', 'B'), ('0', 'B')) succ 5 leaves so far 13775 problems 216
+state (('0', '0'), ('P', 'B'), ('0', 'B'), ('0', 'B')) succ 3 leaves so far 13777 problems 216
+state (('0', 'S'), ('P', '0'), ('0', 'B'), ('0', 'B')) succ 2 leaves so far 13778 problems 216
+state (('0', 'S'), ('P', 'S'), ('0', 'B'), ('0', 'B')) succ 13 leaves so far 13798 problems 216
+state (('P', '0'), ('P', '0'), ('0', 'B'), ('0', 'B')) succ 4 leaves so far 13800 problems 216
+state (('P', '0'), ('P', 'S'), ('0', 'B'), ('0', 'B')) succ 4 leaves so far 13802 problems 216
+state (('P', 'S'), ('P', '0'), ('0', 'B'), ('0', 'B')) succ 8 leaves so far 13809 problems 216
+state (('P', 'S'), ('P', 'S'), ('0', 'B'), ('0', 'B')) succ 101 leaves so far 14058 problems 216
+state (('P', 'B'), ('P', '0'), ('0', 'B'), ('0', 'B')) succ 5 leaves so far 14062 problems 216
+state (('P', 'B'), ('P', 'S'), ('0', 'B'), ('0', 'B')) succ 5 leaves so far 14066 problems 216
+state (('0', 'B'), ('P', 'B'), ('0', 'B'), ('0', 'B')) succ 4 leaves so far 14070 problems 216
+state (('0', '0'), ('0', 'S'), ('P', '0'), ('0', 'B')) succ 2 leaves so far 14071 problems 216
+state (('0', '0'), ('0', 'S'), ('P', 'S'), ('0', 'B')) succ 2 leaves so far 14072 problems 216
+state (('0', 'S'), ('0', 'S'), ('P', '0'), ('0', 'B')) succ 2 leaves so far 14073 problems 216
+state (('0', 'S'), ('0', 'S'), ('P', 'S'), ('0', 'B')) succ 10 leaves so far 14093 problems 216
+state (('0', 'B'), ('0', 'S'), ('P', '0'), ('0', 'B')) succ 5 leaves so far 14097 problems 216
+state (('0', 'B'), ('0', 'S'), ('P', 'S'), ('0', 'B')) succ 5 leaves so far 14101 problems 216
+state (('P', 'B'), ('0', '0'), ('P', '0'), ('0', 'B')) succ 5 leaves so far 14105 problems 216
+state (('0', '0'), ('P', '0'), ('P', '0'), ('0', 'B')) succ 3 leaves so far 14107 problems 216
+state (('P', 'B'), ('0', '0'), ('P', 'S'), ('0', 'B')) succ 5 leaves so far 14111 problems 216
+state (('0', '0'), ('P', '0'), ('P', 'S'), ('0', 'B')) succ 3 leaves so far 14113 problems 216
+state (('0', 'S'), ('P', 'B'), ('0', '0'), ('0', 'B')) succ 2 leaves so far 14114 problems 216
+state (('P', '0'), ('P', 'B'), ('0', '0'), ('0', 'B')) succ 4 leaves so far 14116 problems 216
+state (('P', 'S'), ('P', 'B'), ('0', '0'), ('0', 'B')) succ 23 leaves so far 14144 problems 216
+state (('P', 'B'), ('P', 'B'), ('0', '0'), ('0', 'B')) succ 5 leaves so far 14148 problems 216
+state (('0', 'S'), ('P', 'B'), ('0', 'S'), ('0', 'B')) succ 2 leaves so far 14149 problems 216
+state (('P', '0'), ('P', 'B'), ('0', 'S'), ('0', 'B')) succ 4 leaves so far 14151 problems 216
+state (('P', 'S'), ('P', 'B'), ('0', 'S'), ('0', 'B')) succ 27 leaves so far 14188 problems 216
+state (('P', 'B'), ('P', 'B'), ('0', 'S'), ('0', 'B')) succ 5 leaves so far 14192 problems 216
+state (('0', 'B'), ('P', '0'), ('P', '0'), ('0', 'B')) succ 4 leaves so far 14196 problems 216
+state (('0', 'B'), ('P', '0'), ('P', 'S'), ('0', 'B')) succ 4 leaves so far 14200 problems 216
+state (('0', '0'), ('P', 'S'), ('P', '0'), ('0', 'B')) succ 3 leaves so far 14202 problems 216
+state (('0', '0'), ('P', 'S'), ('P', 'S'), ('0', 'B')) succ 3 leaves so far 14204 problems 216
+state (('0', 'B'), ('P', 'S'), ('P', '0'), ('0', 'B')) succ 4 leaves so far 14208 problems 216
+state (('0', 'B'), ('P', 'S'), ('P', 'S'), ('0', 'B')) succ 4 leaves so far 14212 problems 216
+state (('P', 'B'), ('0', 'B'), ('P', '0'), ('0', 'B')) succ 5 leaves so far 14216 problems 216
+state (('0', '0'), ('P', 'B'), ('P', '0'), ('0', 'B')) succ 3 leaves so far 14218 problems 216
+state (('P', 'B'), ('0', 'B'), ('P', 'S'), ('0', 'B')) succ 5 leaves so far 14222 problems 216
+state (('0', '0'), ('P', 'B'), ('P', 'S'), ('0', 'B')) succ 3 leaves so far 14224 problems 216
+state (('0', 'B'), ('P', 'B'), ('P', '0'), ('0', 'B')) succ 4 leaves so far 14228 problems 216
+state (('0', 'B'), ('P', 'B'), ('P', 'S'), ('0', 'B')) succ 4 leaves so far 14232 problems 216
+state (('P', '0'), ('0', 'B'), ('P', 'B'), ('0', 'B')) succ 3 leaves so far 14233 problems 216
+state (('P', 'S'), ('0', 'B'), ('P', 'B'), ('0', 'B')) succ 26 leaves so far 14263 problems 216
+state (('0', 'B'), ('0', 'B'), ('P', 'B'), ('0', 'B')) succ 5 leaves so far 14267 problems 216
+state (('0', '0'), ('0', 'B'), ('P', '0'), ('P', 'B')) succ 2 leaves so far 14268 problems 216
+state (('0', 'S'), ('0', 'B'), ('P', '0'), ('P', 'B')) succ 2 leaves so far 14269 problems 216
+state (('0', '0'), ('0', '0'), ('P', 'S'), ('P', 'B')) succ 2 leaves so far 14270 problems 216
+state (('0', 'S'), ('0', '0'), ('P', 'S'), ('P', 'B')) succ 3 leaves so far 14272 problems 216
+state (('P', '0'), ('0', 'S'), ('0', 'S'), ('P', '0')) succ 3 leaves so far 14273 problems 216
+state (('P', 'S'), ('0', 'S'), ('0', 'S'), ('P', '0')) succ 8 leaves so far 14280 problems 216
+state (('0', 'B'), ('0', 'S'), ('0', 'S'), ('P', '0')) succ 5 leaves so far 14284 problems 216
+state (('P', '0'), ('0', 'S'), ('0', 'S'), ('P', 'S')) succ 3 leaves so far 14285 problems 216
+state (('P', 'S'), ('0', 'S'), ('0', 'S'), ('P', 'S')) succ 16 leaves so far 14319 problems 216
+state (('0', 'B'), ('0', 'S'), ('0', 'S'), ('P', 'S')) succ 5 leaves so far 14323 problems 216
+state (('P', '0'), ('0', 'B'), ('0', 'S'), ('P', '0')) succ 3 leaves so far 14324 problems 216
+state (('P', 'S'), ('0', 'B'), ('0', 'S'), ('P', '0')) succ 24 leaves so far 14347 problems 216
+state (('0', 'B'), ('0', 'B'), ('0', 'S'), ('P', '0')) succ 5 leaves so far 14351 problems 216
+state (('P', '0'), ('0', 'B'), ('0', 'S'), ('P', 'S')) succ 3 leaves so far 14352 problems 216
+state (('P', 'S'), ('0', 'B'), ('0', 'S'), ('P', 'S')) succ 32 leaves so far 14387 problems 216
+state (('0', 'B'), ('0', 'B'), ('0', 'S'), ('P', 'S')) succ 5 leaves so far 14391 problems 216
+state (('P', '0'), ('0', '0'), ('P', '0'), ('P', '0')) succ 3 leaves so far 14392 problems 216
+state (('P', 'S'), ('0', '0'), ('P', '0'), ('P', '0')) succ 14 leaves so far 14406 problems 216
+state (('0', 'B'), ('0', '0'), ('P', '0'), ('P', '0')) succ 5 leaves so far 14410 problems 216
+state (('P', '0'), ('0', '0'), ('P', '0'), ('P', 'S')) succ 3 leaves so far 14411 problems 216
+state (('P', 'S'), ('0', '0'), ('P', '0'), ('P', 'S')) succ 14 leaves so far 14425 problems 216
+state (('0', 'B'), ('0', '0'), ('P', '0'), ('P', 'S')) succ 5 leaves so far 14429 problems 216
+state (('P', 'B'), ('0', 'B'), ('0', '0'), ('P', '0')) succ 5 leaves so far 14433 problems 216
+state (('0', '0'), ('P', 'B'), ('0', '0'), ('P', '0')) succ 3 leaves so far 14435 problems 216
+state (('0', 'S'), ('P', '0'), ('0', '0'), ('P', '0')) succ 2 leaves so far 14436 problems 216
+state (('0', 'S'), ('P', 'S'), ('0', '0'), ('P', '0')) succ 8 leaves so far 14449 problems 216
+state (('P', '0'), ('P', '0'), ('0', '0'), ('P', '0')) succ 4 leaves so far 14451 problems 216
+state (('P', '0'), ('P', 'S'), ('0', '0'), ('P', '0')) succ 4 leaves so far 14453 problems 216
+state (('P', 'S'), ('P', '0'), ('0', '0'), ('P', '0')) succ 8 leaves so far 14460 problems 216
+state (('P', 'S'), ('P', 'S'), ('0', '0'), ('P', '0')) succ 44 leaves so far 14536 problems 216
+state (('P', 'B'), ('P', '0'), ('0', '0'), ('P', '0')) succ 5 leaves so far 14540 problems 216
+state (('P', 'B'), ('P', 'S'), ('0', '0'), ('P', '0')) succ 5 leaves so far 14544 problems 216
+state (('0', 'B'), ('P', 'B'), ('0', '0'), ('P', '0')) succ 4 leaves so far 14548 problems 216
+state (('P', 'B'), ('0', 'B'), ('0', '0'), ('P', 'S')) succ 5 leaves so far 14552 problems 216
+state (('0', '0'), ('P', 'B'), ('0', '0'), ('P', 'S')) succ 3 leaves so far 14554 problems 216
+state (('0', 'S'), ('P', '0'), ('0', '0'), ('P', 'S')) succ 2 leaves so far 14555 problems 216
+state (('0', 'S'), ('P', 'S'), ('0', '0'), ('P', 'S')) succ 15 leaves so far 14575 problems 216
+state (('P', '0'), ('P', '0'), ('0', '0'), ('P', 'S')) succ 4 leaves so far 14577 problems 216
+state (('P', '0'), ('P', 'S'), ('0', '0'), ('P', 'S')) succ 4 leaves so far 14579 problems 216
+state (('P', 'S'), ('P', '0'), ('0', '0'), ('P', 'S')) succ 8 leaves so far 14586 problems 216
+state (('P', 'S'), ('P', 'S'), ('0', '0'), ('P', 'S')) succ 51 leaves so far 14690 problems 216
+state (('P', 'B'), ('P', '0'), ('0', '0'), ('P', 'S')) succ 5 leaves so far 14694 problems 216
+state (('P', 'B'), ('P', 'S'), ('0', '0'), ('P', 'S')) succ 5 leaves so far 14698 problems 216
+state (('0', 'B'), ('P', 'B'), ('0', '0'), ('P', 'S')) succ 4 leaves so far 14702 problems 216
+state (('0', '0'), ('0', 'S'), ('P', 'B'), ('0', 'S')) succ 2 leaves so far 14703 problems 216
+state (('0', 'S'), ('0', 'S'), ('P', 'B'), ('0', 'S')) succ 5 leaves so far 14707 problems 216
+state (('0', 'B'), ('0', 'S'), ('P', 'B'), ('0', 'S')) succ 5 leaves so far 14711 problems 216
+state (('P', 'B'), ('0', '0'), ('P', 'B'), ('0', 'S')) succ 5 leaves so far 14715 problems 216
+state (('0', '0'), ('P', '0'), ('P', 'B'), ('0', 'S')) succ 3 leaves so far 14717 problems 216
+state (('0', 'S'), ('P', 'B'), ('0', 'B'), ('0', 'S')) succ 2 leaves so far 14718 problems 216
+state (('P', '0'), ('P', 'B'), ('0', 'B'), ('0', 'S')) succ 4 leaves so far 14720 problems 216
+state (('P', 'S'), ('P', 'B'), ('0', 'B'), ('0', 'S')) succ 26 leaves so far 14761 problems 216
+state (('P', 'B'), ('P', 'B'), ('0', 'B'), ('0', 'S')) succ 5 leaves so far 14765 problems 216
+state (('0', 'B'), ('P', '0'), ('P', 'B'), ('0', 'S')) succ 4 leaves so far 14769 problems 216
+state (('P', '0'), ('0', 'S'), ('P', '0'), ('0', 'S')) succ 3 leaves so far 14770 problems 216
+state (('P', '0'), ('0', 'S'), ('P', 'S'), ('0', 'S')) succ 3 leaves so far 14771 problems 216
+state (('0', '0'), ('P', 'S'), ('P', 'B'), ('0', 'S')) succ 3 leaves so far 14773 problems 216
+state (('P', 'S'), ('0', 'S'), ('P', '0'), ('0', 'S')) succ 4 leaves so far 14775 problems 216
+state (('P', 'S'), ('0', 'S'), ('P', 'S'), ('0', 'S')) succ 4 leaves so far 14779 problems 216
+state (('P', 'B'), ('0', 'S'), ('P', '0'), ('0', 'S')) succ 5 leaves so far 14783 problems 216
+state (('P', 'B'), ('0', 'S'), ('P', 'S'), ('0', 'S')) succ 5 leaves so far 14787 problems 216
+state (('0', 'S'), ('P', '0'), ('P', '0'), ('0', 'S')) succ 3 leaves so far 14789 problems 216
+state (('0', 'S'), ('P', '0'), ('P', 'S'), ('0', 'S')) succ 3 leaves so far 14791 problems 216
+state (('P', '0'), ('P', '0'), ('P', '0'), ('0', 'S')) succ 4 leaves so far 14793 problems 216
+state (('P', '0'), ('P', '0'), ('P', 'S'), ('0', 'S')) succ 4 leaves so far 14795 problems 216
+state (('P', 'S'), ('P', '0'), ('P', '0'), ('0', 'S')) succ 14 leaves so far 14809 problems 216
+state (('P', 'S'), ('P', '0'), ('P', 'S'), ('0', 'S')) succ 14 leaves so far 14823 problems 216
+state (('P', 'B'), ('P', '0'), ('P', '0'), ('0', 'S')) succ 5 leaves so far 14827 problems 216
+state (('P', 'B'), ('P', '0'), ('P', 'S'), ('0', 'S')) succ 5 leaves so far 14831 problems 216
+state (('0', 'S'), ('P', 'S'), ('P', '0'), ('0', 'S')) succ 5 leaves so far 14839 problems 216
+state (('0', 'S'), ('P', 'S'), ('P', 'S'), ('0', 'S')) succ 9 leaves so far 14856 problems 216
+state (('P', '0'), ('P', 'S'), ('P', '0'), ('0', 'S')) succ 4 leaves so far 14858 problems 216
+state (('P', '0'), ('P', 'S'), ('P', 'S'), ('0', 'S')) succ 4 leaves so far 14860 problems 216
+state (('P', 'S'), ('P', 'S'), ('P', '0'), ('0', 'S')) succ 23 leaves so far 14904 problems 216
+state (('P', 'S'), ('P', 'S'), ('P', 'S'), ('0', 'S')) succ 46 leaves so far 15009 problems 216
+state (('P', 'B'), ('P', 'S'), ('P', '0'), ('0', 'S')) succ 5 leaves so far 15013 problems 216
+state (('P', 'B'), ('P', 'S'), ('P', 'S'), ('0', 'S')) succ 5 leaves so far 15017 problems 216
+state (('0', 'S'), ('P', 'B'), ('P', '0'), ('0', 'S')) succ 2 leaves so far 15018 problems 216
+state (('0', 'S'), ('P', 'B'), ('P', 'S'), ('0', 'S')) succ 2 leaves so far 15019 problems 216
+state (('P', '0'), ('P', 'B'), ('P', '0'), ('0', 'S')) succ 4 leaves so far 15021 problems 216
+state (('P', '0'), ('P', 'B'), ('P', 'S'), ('0', 'S')) succ 4 leaves so far 15023 problems 216
+state (('P', 'S'), ('P', 'B'), ('P', '0'), ('0', 'S')) succ 20 leaves so far 15052 problems 216
+state (('P', 'S'), ('P', 'B'), ('P', 'S'), ('0', 'S')) succ 21 leaves so far 15088 problems 216
+state (('P', 'B'), ('P', 'B'), ('P', '0'), ('0', 'S')) succ 5 leaves so far 15092 problems 216
+state (('P', 'B'), ('P', 'B'), ('P', 'S'), ('0', 'S')) succ 5 leaves so far 15096 problems 216
+state (('0', 'B'), ('P', 'S'), ('P', 'B'), ('0', 'S')) succ 4 leaves so far 15100 problems 216
+state (('P', 'B'), ('0', 'B'), ('P', 'B'), ('0', 'S')) succ 5 leaves so far 15104 problems 216
+state (('0', '0'), ('P', 'B'), ('P', 'B'), ('0', 'S')) succ 3 leaves so far 15106 problems 216
+state (('0', 'B'), ('P', 'B'), ('P', 'B'), ('0', 'S')) succ 4 leaves so far 15110 problems 216
+state (('P', '0'), ('0', 'B'), ('P', '0'), ('P', '0')) succ 3 leaves so far 15111 problems 216
+state (('P', 'S'), ('0', 'B'), ('P', '0'), ('P', '0')) succ 24 leaves so far 15137 problems 216
+state (('0', 'B'), ('0', 'B'), ('P', '0'), ('P', '0')) succ 5 leaves so far 15141 problems 216
+state (('P', '0'), ('0', 'B'), ('P', '0'), ('P', 'S')) succ 3 leaves so far 15142 problems 216
+state (('P', 'S'), ('0', 'B'), ('P', '0'), ('P', 'S')) succ 24 leaves so far 15168 problems 216
+state (('0', 'B'), ('0', 'B'), ('P', '0'), ('P', 'S')) succ 5 leaves so far 15172 problems 216
+state (('P', '0'), ('0', '0'), ('P', 'S'), ('P', '0')) succ 3 leaves so far 15173 problems 216
+state (('P', 'S'), ('0', '0'), ('P', 'S'), ('P', '0')) succ 14 leaves so far 15187 problems 216
+state (('0', 'B'), ('0', '0'), ('P', 'S'), ('P', '0')) succ 5 leaves so far 15191 problems 216
+state (('P', '0'), ('0', '0'), ('P', 'S'), ('P', 'S')) succ 3 leaves so far 15192 problems 216
+state (('P', 'S'), ('0', '0'), ('P', 'S'), ('P', 'S')) succ 14 leaves so far 15206 problems 216
+state (('0', 'B'), ('0', '0'), ('P', 'S'), ('P', 'S')) succ 5 leaves so far 15210 problems 216
+state (('P', '0'), ('0', 'B'), ('P', 'S'), ('P', '0')) succ 3 leaves so far 15211 problems 216
+state (('P', 'S'), ('0', 'B'), ('P', 'S'), ('P', '0')) succ 26 leaves so far 15247 problems 216
+state (('0', 'B'), ('0', 'B'), ('P', 'S'), ('P', '0')) succ 5 leaves so far 15251 problems 216
+state (('P', '0'), ('0', 'B'), ('P', 'S'), ('P', 'S')) succ 3 leaves so far 15252 problems 216
+state (('P', 'S'), ('0', 'B'), ('P', 'S'), ('P', 'S')) succ 51 leaves so far 15352 problems 216
+state (('0', 'B'), ('0', 'B'), ('P', 'S'), ('P', 'S')) succ 5 leaves so far 15356 problems 216
+state (('P', '0'), ('0', '0'), ('P', 'B'), ('P', '0')) succ 3 leaves so far 15357 problems 216
+state (('P', 'S'), ('0', '0'), ('P', 'B'), ('P', '0')) succ 14 leaves so far 15371 problems 216
+state (('0', 'B'), ('0', '0'), ('P', 'B'), ('P', '0')) succ 5 leaves so far 15375 problems 216
+state (('P', '0'), ('0', '0'), ('P', 'B'), ('P', 'S')) succ 3 leaves so far 15376 problems 216
+state (('P', 'S'), ('0', '0'), ('P', 'B'), ('P', 'S')) succ 14 leaves so far 15390 problems 216
+state (('0', 'B'), ('0', '0'), ('P', 'B'), ('P', 'S')) succ 5 leaves so far 15394 problems 216
+state (('P', 'B'), ('0', 'B'), ('0', 'B'), ('P', '0')) succ 5 leaves so far 15398 problems 216
+state (('0', '0'), ('P', 'B'), ('0', 'B'), ('P', '0')) succ 3 leaves so far 15400 problems 216
+state (('0', 'S'), ('P', '0'), ('0', 'B'), ('P', '0')) succ 2 leaves so far 15401 problems 216
+state (('0', 'S'), ('P', 'S'), ('0', 'B'), ('P', '0')) succ 12 leaves so far 15421 problems 216
+state (('P', '0'), ('P', '0'), ('0', 'B'), ('P', '0')) succ 4 leaves so far 15423 problems 216
+state (('P', '0'), ('P', 'S'), ('0', 'B'), ('P', '0')) succ 4 leaves so far 15425 problems 216
+state (('P', 'S'), ('P', '0'), ('0', 'B'), ('P', '0')) succ 8 leaves so far 15432 problems 216
+state (('P', 'S'), ('P', 'S'), ('0', 'B'), ('P', '0')) succ 76 leaves so far 15613 problems 216
+state (('P', 'B'), ('P', '0'), ('0', 'B'), ('P', '0')) succ 5 leaves so far 15617 problems 216
+state (('P', 'B'), ('P', 'S'), ('0', 'B'), ('P', '0')) succ 5 leaves so far 15621 problems 216
+state (('0', 'B'), ('P', 'B'), ('0', 'B'), ('P', '0')) succ 4 leaves so far 15625 problems 216
+state (('P', 'B'), ('0', 'B'), ('0', 'B'), ('P', 'S')) succ 5 leaves so far 15629 problems 216
+state (('0', '0'), ('P', 'B'), ('0', 'B'), ('P', 'S')) succ 3 leaves so far 15631 problems 216
+state (('0', 'S'), ('P', '0'), ('0', 'B'), ('P', 'S')) succ 2 leaves so far 15632 problems 216
+state (('0', 'S'), ('P', 'S'), ('0', 'B'), ('P', 'S')) succ 12 leaves so far 15652 problems 216
+state (('P', '0'), ('P', '0'), ('0', 'B'), ('P', 'S')) succ 4 leaves so far 15654 problems 216
+state (('P', '0'), ('P', 'S'), ('0', 'B'), ('P', 'S')) succ 4 leaves so far 15656 problems 216
+state (('P', 'S'), ('P', '0'), ('0', 'B'), ('P', 'S')) succ 8 leaves so far 15663 problems 216
+state (('P', 'S'), ('P', 'S'), ('0', 'B'), ('P', 'S')) succ 112 leaves so far 16010 problems 216
+state (('P', 'B'), ('P', '0'), ('0', 'B'), ('P', 'S')) succ 5 leaves so far 16014 problems 216
+state (('P', 'B'), ('P', 'S'), ('0', 'B'), ('P', 'S')) succ 5 leaves so far 16018 problems 216
+state (('0', 'B'), ('P', 'B'), ('0', 'B'), ('P', 'S')) succ 4 leaves so far 16022 problems 216
+state (('P', '0'), ('0', 'B'), ('P', 'B'), ('P', '0')) succ 3 leaves so far 16023 problems 216
+state (('P', 'S'), ('0', 'B'), ('P', 'B'), ('P', '0')) succ 25 leaves so far 16053 problems 216
+state (('0', 'B'), ('0', 'B'), ('P', 'B'), ('P', '0')) succ 5 leaves so far 16057 problems 216
+state (('P', '0'), ('0', 'B'), ('P', 'B'), ('P', 'S')) succ 3 leaves so far 16058 problems 216
+state (('P', 'S'), ('0', 'B'), ('P', 'B'), ('P', 'S')) succ 25 leaves so far 16088 problems 216
+state (('0', 'B'), ('0', 'B'), ('P', 'B'), ('P', 'S')) succ 5 leaves so far 16092 problems 216
+state (('0', '0'), ('0', 'B'), ('P', 'S'), ('P', 'B')) succ 2 leaves so far 16093 problems 216
+state (('0', 'S'), ('0', 'B'), ('P', 'S'), ('P', 'B')) succ 2 leaves so far 16094 problems 216
+state (('0', '0'), ('0', '0'), ('P', 'B'), ('P', 'B')) succ 2 leaves so far 16095 problems 216
+state (('0', 'S'), ('0', '0'), ('P', 'B'), ('P', 'B')) succ 3 leaves so far 16097 problems 216
+state (('P', '0'), ('0', 'B'), ('0', 'B'), ('P', 'B')) succ 3 leaves so far 16098 problems 216
+state (('P', 'S'), ('0', 'B'), ('0', 'B'), ('P', 'B')) succ 27 leaves so far 16127 problems 216
+state (('0', 'B'), ('0', 'B'), ('0', 'B'), ('P', 'B')) succ 5 leaves so far 16131 problems 216
+state (('P', 'B'), ('0', '0'), ('0', 'B'), ('P', 'B')) succ 5 leaves so far 16135 problems 216
+state (('0', '0'), ('P', '0'), ('0', 'B'), ('P', 'B')) succ 3 leaves so far 16137 problems 216
+state (('P', 'B'), ('0', 'S'), ('0', 'B'), ('P', 'B')) succ 5 leaves so far 16141 problems 216
+state (('0', '0'), ('P', 'S'), ('0', 'B'), ('P', 'B')) succ 3 leaves so far 16143 problems 216
+state (('0', 'B'), ('P', '0'), ('0', 'B'), ('P', 'B')) succ 4 leaves so far 16147 problems 216
+state (('0', 'B'), ('P', 'S'), ('0', 'B'), ('P', 'B')) succ 4 leaves so far 16151 problems 216
+state (('0', '0'), ('0', 'B'), ('P', 'B'), ('P', 'B')) succ 2 leaves so far 16152 problems 216
+state (('0', 'S'), ('0', 'B'), ('P', 'B'), ('P', 'B')) succ 2 leaves so far 16153 problems 216
+state (('0', '0'), ('0', '0'), ('0', 'S')) succ 2 leaves so far 16154 problems 216
+state (('0', 'S'), ('0', '0'), ('0', 'S')) succ 2 leaves so far 16155 problems 216
+state (('0', '0'), ('0', 'S'), ('0', 'S')) succ 2 leaves so far 16156 problems 216
+state (('0', 'S'), ('0', 'S'), ('0', 'S')) succ 2 leaves so far 16157 problems 216
+state (('0', '0'), ('0', '0'), ('0', 'S'), ('P', '0')) succ 2 leaves so far 16158 problems 216
+state (('0', 'S'), ('0', '0'), ('0', 'S'), ('P', '0')) succ 2 leaves so far 16159 problems 216
+state (('0', '0'), ('0', '0'), ('0', 'S'), ('P', 'S')) succ 2 leaves so far 16160 problems 216
+state (('0', 'S'), ('0', '0'), ('0', 'S'), ('P', 'S')) succ 2 leaves so far 16161 problems 216
+state (('0', '0'), ('0', 'B'), ('0', '0'), ('P', 'B')) succ 2 leaves so far 16162 problems 216
+state (('0', 'S'), ('0', 'B'), ('0', '0'), ('P', 'B')) succ 2 leaves so far 16163 problems 216
+state (('P', '0'), ('0', '0'), ('0', '0'), ('P', 'B')) succ 3 leaves so far 16164 problems 216
+state (('P', 'S'), ('0', '0'), ('0', '0'), ('P', 'B')) succ 7 leaves so far 16171 problems 216
+state (('0', 'B'), ('0', '0'), ('0', '0'), ('P', 'B')) succ 5 leaves so far 16175 problems 216
+state (('P', '0'), ('0', 'S'), ('0', '0'), ('P', 'B')) succ 3 leaves so far 16176 problems 216
+state (('P', 'S'), ('0', 'S'), ('0', '0'), ('P', 'B')) succ 6 leaves so far 16180 problems 216
+state (('0', 'B'), ('0', 'S'), ('0', '0'), ('P', 'B')) succ 5 leaves so far 16184 problems 216
+state (('0', '0'), ('0', '0'), ('P', 'B'), ('0', 'B')) succ 2 leaves so far 16185 problems 216
+state (('0', 'S'), ('0', '0'), ('P', 'B'), ('0', 'B')) succ 3 leaves so far 16187 problems 216
+state (('P', '0'), ('0', 'B'), ('0', 'B'), ('0', 'B')) succ 3 leaves so far 16188 problems 216
+state (('P', 'S'), ('0', 'B'), ('0', 'B'), ('0', 'B')) succ 28 leaves so far 16217 problems 216
+state (('0', 'B'), ('0', 'B'), ('0', 'B'), ('0', 'B')) succ 5 leaves so far 16221 problems 216
+state (('P', 'B'), ('0', '0'), ('0', 'B'), ('0', 'B')) succ 5 leaves so far 16225 problems 216
+state (('0', '0'), ('P', '0'), ('0', 'B'), ('0', 'B')) succ 3 leaves so far 16227 problems 216
+state (('P', 'B'), ('0', 'S'), ('0', 'B'), ('0', 'B')) succ 5 leaves so far 16231 problems 216
+state (('0', '0'), ('P', 'S'), ('0', 'B'), ('0', 'B')) succ 3 leaves so far 16233 problems 216
+state (('0', 'B'), ('P', '0'), ('0', 'B'), ('0', 'B')) succ 4 leaves so far 16237 problems 216
+state (('0', 'B'), ('P', 'S'), ('0', 'B'), ('0', 'B')) succ 4 leaves so far 16241 problems 216
+state (('P', '0'), ('0', '0'), ('P', '0'), ('0', 'B')) succ 3 leaves so far 16242 problems 216
+state (('P', 'S'), ('0', '0'), ('P', '0'), ('0', 'B')) succ 14 leaves so far 16256 problems 216
+state (('0', 'B'), ('0', '0'), ('P', '0'), ('0', 'B')) succ 5 leaves so far 16260 problems 216
+state (('P', '0'), ('0', '0'), ('P', 'S'), ('0', 'B')) succ 3 leaves so far 16261 problems 216
+state (('P', 'S'), ('0', '0'), ('P', 'S'), ('0', 'B')) succ 14 leaves so far 16275 problems 216
+state (('0', 'B'), ('0', '0'), ('P', 'S'), ('0', 'B')) succ 5 leaves so far 16279 problems 216
+state (('P', 'B'), ('0', 'B'), ('0', '0'), ('0', 'B')) succ 5 leaves so far 16283 problems 216
+state (('0', '0'), ('P', 'B'), ('0', '0'), ('0', 'B')) succ 3 leaves so far 16285 problems 216
+state (('0', 'S'), ('P', '0'), ('0', '0'), ('0', 'B')) succ 2 leaves so far 16286 problems 216
+state (('0', 'S'), ('P', 'S'), ('0', '0'), ('0', 'B')) succ 6 leaves so far 16295 problems 216
+state (('P', '0'), ('P', '0'), ('0', '0'), ('0', 'B')) succ 4 leaves so far 16297 problems 216
+state (('P', '0'), ('P', 'S'), ('0', '0'), ('0', 'B')) succ 4 leaves so far 16299 problems 216
+state (('P', 'S'), ('P', '0'), ('0', '0'), ('0', 'B')) succ 8 leaves so far 16306 problems 216
+state (('P', 'S'), ('P', 'S'), ('0', '0'), ('0', 'B')) succ 24 leaves so far 16354 problems 216
+state (('P', 'B'), ('P', '0'), ('0', '0'), ('0', 'B')) succ 5 leaves so far 16358 problems 216
+state (('P', 'B'), ('P', 'S'), ('0', '0'), ('0', 'B')) succ 5 leaves so far 16362 problems 216
+state (('0', 'B'), ('P', 'B'), ('0', '0'), ('0', 'B')) succ 4 leaves so far 16366 problems 216
+state (('P', 'B'), ('0', 'B'), ('0', 'S'), ('0', 'B')) succ 5 leaves so far 16370 problems 216
+state (('0', '0'), ('P', 'B'), ('0', 'S'), ('0', 'B')) succ 3 leaves so far 16372 problems 216
+state (('0', 'S'), ('P', '0'), ('0', 'S'), ('0', 'B')) succ 2 leaves so far 16373 problems 216
+state (('0', 'S'), ('P', 'S'), ('0', 'S'), ('0', 'B')) succ 2 leaves so far 16375 problems 216
+state (('P', '0'), ('P', '0'), ('0', 'S'), ('0', 'B')) succ 4 leaves so far 16377 problems 216
+state (('P', '0'), ('P', 'S'), ('0', 'S'), ('0', 'B')) succ 4 leaves so far 16379 problems 216
+state (('P', 'S'), ('P', '0'), ('0', 'S'), ('0', 'B')) succ 8 leaves so far 16386 problems 216
+state (('P', 'S'), ('P', 'S'), ('0', 'S'), ('0', 'B')) succ 17 leaves so far 16433 problems 216
+state (('P', 'B'), ('P', '0'), ('0', 'S'), ('0', 'B')) succ 5 leaves so far 16437 problems 216
+state (('P', 'B'), ('P', 'S'), ('0', 'S'), ('0', 'B')) succ 5 leaves so far 16441 problems 216
+state (('0', 'B'), ('P', 'B'), ('0', 'S'), ('0', 'B')) succ 4 leaves so far 16445 problems 216
+state (('P', '0'), ('0', 'B'), ('P', '0'), ('0', 'B')) succ 3 leaves so far 16446 problems 216
+state (('P', 'S'), ('0', 'B'), ('P', '0'), ('0', 'B')) succ 22 leaves so far 16470 problems 216
+state (('0', 'B'), ('0', 'B'), ('P', '0'), ('0', 'B')) succ 5 leaves so far 16474 problems 216
+state (('P', '0'), ('0', 'B'), ('P', 'S'), ('0', 'B')) succ 3 leaves so far 16475 problems 216
+state (('P', 'S'), ('0', 'B'), ('P', 'S'), ('0', 'B')) succ 37 leaves so far 16540 problems 216
+state (('0', 'B'), ('0', 'B'), ('P', 'S'), ('0', 'B')) succ 5 leaves so far 16544 problems 216
+state (('0', '0'), ('0', 'B'), ('P', 'B'), ('0', 'B')) succ 2 leaves so far 16545 problems 216
+state (('0', 'S'), ('0', 'B'), ('P', 'B'), ('0', 'B')) succ 2 leaves so far 16546 problems 216
+state (('0', '0'), ('0', 'S'), ('0', 'S'), ('P', '0')) succ 2 leaves so far 16547 problems 216
+state (('0', 'S'), ('0', 'S'), ('0', 'S'), ('P', '0')) succ 2 leaves so far 16548 problems 216
+state (('0', '0'), ('0', 'S'), ('0', 'S'), ('P', 'S')) succ 2 leaves so far 16549 problems 216
+state (('0', 'S'), ('0', 'S'), ('0', 'S'), ('P', 'S')) succ 6 leaves so far 16556 problems 216
+state (('0', '0'), ('0', 'B'), ('0', 'S'), ('P', '0')) succ 2 leaves so far 16557 problems 216
+state (('0', 'S'), ('0', 'B'), ('0', 'S'), ('P', '0')) succ 2 leaves so far 16558 problems 216
+state (('0', '0'), ('0', 'B'), ('0', 'S'), ('P', 'S')) succ 2 leaves so far 16559 problems 216
+state (('0', 'S'), ('0', 'B'), ('0', 'S'), ('P', 'S')) succ 2 leaves so far 16560 problems 216
+state (('0', '0'), ('0', '0'), ('P', '0'), ('P', '0')) succ 2 leaves so far 16561 problems 216
+state (('0', 'S'), ('0', '0'), ('P', '0'), ('P', '0')) succ 3 leaves so far 16563 problems 216
+state (('0', '0'), ('0', '0'), ('P', '0'), ('P', 'S')) succ 2 leaves so far 16564 problems 216
+state (('0', 'S'), ('0', '0'), ('P', '0'), ('P', 'S')) succ 3 leaves so far 16566 problems 216
+state (('P', '0'), ('0', 'B'), ('0', '0'), ('P', '0')) succ 3 leaves so far 16567 problems 216
+state (('P', 'S'), ('0', 'B'), ('0', '0'), ('P', '0')) succ 26 leaves so far 16592 problems 216
+state (('0', 'B'), ('0', 'B'), ('0', '0'), ('P', '0')) succ 5 leaves so far 16596 problems 216
+state (('P', 'B'), ('0', '0'), ('0', '0'), ('P', '0')) succ 5 leaves so far 16600 problems 216
+state (('0', '0'), ('P', '0'), ('0', '0'), ('P', '0')) succ 3 leaves so far 16602 problems 216
+state (('P', 'B'), ('0', 'S'), ('0', '0'), ('P', '0')) succ 5 leaves so far 16606 problems 216
+state (('0', '0'), ('P', 'S'), ('0', '0'), ('P', '0')) succ 3 leaves so far 16608 problems 216
+state (('0', 'B'), ('P', '0'), ('0', '0'), ('P', '0')) succ 4 leaves so far 16612 problems 216
+state (('0', 'B'), ('P', 'S'), ('0', '0'), ('P', '0')) succ 4 leaves so far 16616 problems 216
+state (('P', '0'), ('0', 'B'), ('0', '0'), ('P', 'S')) succ 3 leaves so far 16617 problems 216
+state (('P', 'S'), ('0', 'B'), ('0', '0'), ('P', 'S')) succ 26 leaves so far 16642 problems 216
+state (('0', 'B'), ('0', 'B'), ('0', '0'), ('P', 'S')) succ 5 leaves so far 16646 problems 216
+state (('P', 'B'), ('0', '0'), ('0', '0'), ('P', 'S')) succ 5 leaves so far 16650 problems 216
+state (('0', '0'), ('P', '0'), ('0', '0'), ('P', 'S')) succ 3 leaves so far 16652 problems 216
+state (('P', 'B'), ('0', 'S'), ('0', '0'), ('P', 'S')) succ 5 leaves so far 16656 problems 216
+state (('0', '0'), ('P', 'S'), ('0', '0'), ('P', 'S')) succ 3 leaves so far 16658 problems 216
+state (('0', 'B'), ('P', '0'), ('0', '0'), ('P', 'S')) succ 4 leaves so far 16662 problems 216
+state (('0', 'B'), ('P', 'S'), ('0', '0'), ('P', 'S')) succ 4 leaves so far 16666 problems 216
+state (('P', '0'), ('0', '0'), ('P', 'B'), ('0', 'S')) succ 3 leaves so far 16667 problems 216
+state (('P', 'S'), ('0', '0'), ('P', 'B'), ('0', 'S')) succ 14 leaves so far 16681 problems 216
+state (('0', 'B'), ('0', '0'), ('P', 'B'), ('0', 'S')) succ 5 leaves so far 16685 problems 216
+state (('P', 'B'), ('0', 'B'), ('0', 'B'), ('0', 'S')) succ 5 leaves so far 16689 problems 216
+state (('0', '0'), ('P', 'B'), ('0', 'B'), ('0', 'S')) succ 3 leaves so far 16691 problems 216
+state (('0', 'S'), ('P', '0'), ('0', 'B'), ('0', 'S')) succ 2 leaves so far 16692 problems 216
+state (('0', 'S'), ('P', 'S'), ('0', 'B'), ('0', 'S')) succ 13 leaves so far 16712 problems 216
+state (('P', '0'), ('P', '0'), ('0', 'B'), ('0', 'S')) succ 4 leaves so far 16714 problems 216
+state (('P', '0'), ('P', 'S'), ('0', 'B'), ('0', 'S')) succ 4 leaves so far 16716 problems 216
+state (('P', 'S'), ('P', '0'), ('0', 'B'), ('0', 'S')) succ 8 leaves so far 16723 problems 216
+state (('P', 'S'), ('P', 'S'), ('0', 'B'), ('0', 'S')) succ 91 leaves so far 16890 problems 216
+state (('P', 'B'), ('P', '0'), ('0', 'B'), ('0', 'S')) succ 5 leaves so far 16894 problems 216
+state (('P', 'B'), ('P', 'S'), ('0', 'B'), ('0', 'S')) succ 5 leaves so far 16898 problems 216
+state (('0', 'B'), ('P', 'B'), ('0', 'B'), ('0', 'S')) succ 4 leaves so far 16902 problems 216
+state (('0', '0'), ('0', 'S'), ('P', '0'), ('0', 'S')) succ 2 leaves so far 16903 problems 216
+state (('0', '0'), ('0', 'S'), ('P', 'S'), ('0', 'S')) succ 2 leaves so far 16904 problems 216
+state (('0', 'S'), ('0', 'S'), ('P', '0'), ('0', 'S')) succ 2 leaves so far 16905 problems 216
+state (('0', 'S'), ('0', 'S'), ('P', 'S'), ('0', 'S')) succ 2 leaves so far 16907 problems 216
+state (('0', 'B'), ('0', 'S'), ('P', '0'), ('0', 'S')) succ 5 leaves so far 16911 problems 216
+state (('0', 'B'), ('0', 'S'), ('P', 'S'), ('0', 'S')) succ 5 leaves so far 16915 problems 216
+state (('P', 'B'), ('0', '0'), ('P', '0'), ('0', 'S')) succ 5 leaves so far 16919 problems 216
+state (('0', '0'), ('P', '0'), ('P', '0'), ('0', 'S')) succ 3 leaves so far 16921 problems 216
+state (('P', 'B'), ('0', '0'), ('P', 'S'), ('0', 'S')) succ 5 leaves so far 16925 problems 216
+state (('0', '0'), ('P', '0'), ('P', 'S'), ('0', 'S')) succ 3 leaves so far 16927 problems 216
+state (('0', 'S'), ('P', 'B'), ('0', '0'), ('0', 'S')) succ 2 leaves so far 16928 problems 216
+state (('P', '0'), ('P', 'B'), ('0', '0'), ('0', 'S')) succ 4 leaves so far 16930 problems 216
+state (('P', 'S'), ('P', 'B'), ('0', '0'), ('0', 'S')) succ 23 leaves so far 16958 problems 216
+state (('P', 'B'), ('P', 'B'), ('0', '0'), ('0', 'S')) succ 5 leaves so far 16962 problems 216
+state (('0', 'S'), ('P', 'B'), ('0', 'S'), ('0', 'S')) succ 2 leaves so far 16963 problems 216
+state (('P', '0'), ('P', 'B'), ('0', 'S'), ('0', 'S')) succ 4 leaves so far 16965 problems 216
+state (('P', 'S'), ('P', 'B'), ('0', 'S'), ('0', 'S')) succ 23 leaves so far 16993 problems 216
+state (('P', 'B'), ('P', 'B'), ('0', 'S'), ('0', 'S')) succ 5 leaves so far 16997 problems 216
+state (('0', 'B'), ('P', '0'), ('P', '0'), ('0', 'S')) succ 4 leaves so far 17001 problems 216
+state (('0', 'B'), ('P', '0'), ('P', 'S'), ('0', 'S')) succ 4 leaves so far 17005 problems 216
+state (('0', '0'), ('P', 'S'), ('P', '0'), ('0', 'S')) succ 3 leaves so far 17007 problems 216
+state (('0', '0'), ('P', 'S'), ('P', 'S'), ('0', 'S')) succ 3 leaves so far 17009 problems 216
+state (('0', 'B'), ('P', 'S'), ('P', '0'), ('0', 'S')) succ 4 leaves so far 17013 problems 216
+state (('0', 'B'), ('P', 'S'), ('P', 'S'), ('0', 'S')) succ 4 leaves so far 17017 problems 216
+state (('P', 'B'), ('0', 'B'), ('P', '0'), ('0', 'S')) succ 5 leaves so far 17021 problems 216
+state (('0', '0'), ('P', 'B'), ('P', '0'), ('0', 'S')) succ 3 leaves so far 17023 problems 216
+state (('P', 'B'), ('0', 'B'), ('P', 'S'), ('0', 'S')) succ 5 leaves so far 17027 problems 216
+state (('0', '0'), ('P', 'B'), ('P', 'S'), ('0', 'S')) succ 3 leaves so far 17029 problems 216
+state (('0', 'B'), ('P', 'B'), ('P', '0'), ('0', 'S')) succ 4 leaves so far 17033 problems 216
+state (('0', 'B'), ('P', 'B'), ('P', 'S'), ('0', 'S')) succ 4 leaves so far 17037 problems 216
+state (('P', '0'), ('0', 'B'), ('P', 'B'), ('0', 'S')) succ 3 leaves so far 17038 problems 216
+state (('P', 'S'), ('0', 'B'), ('P', 'B'), ('0', 'S')) succ 26 leaves so far 17068 problems 216
+state (('0', 'B'), ('0', 'B'), ('P', 'B'), ('0', 'S')) succ 5 leaves so far 17072 problems 216
+state (('0', '0'), ('0', 'B'), ('P', '0'), ('P', '0')) succ 2 leaves so far 17073 problems 216
+state (('0', 'S'), ('0', 'B'), ('P', '0'), ('P', '0')) succ 2 leaves so far 17074 problems 216
+state (('0', '0'), ('0', 'B'), ('P', '0'), ('P', 'S')) succ 2 leaves so far 17075 problems 216
+state (('0', 'S'), ('0', 'B'), ('P', '0'), ('P', 'S')) succ 2 leaves so far 17076 problems 216
+state (('0', '0'), ('0', '0'), ('P', 'S'), ('P', '0')) succ 2 leaves so far 17077 problems 216
+state (('0', 'S'), ('0', '0'), ('P', 'S'), ('P', '0')) succ 3 leaves so far 17079 problems 216
+state (('0', '0'), ('0', '0'), ('P', 'S'), ('P', 'S')) succ 2 leaves so far 17080 problems 216
+state (('0', 'S'), ('0', '0'), ('P', 'S'), ('P', 'S')) succ 3 leaves so far 17082 problems 216
+state (('0', '0'), ('0', 'B'), ('P', 'S'), ('P', '0')) succ 2 leaves so far 17083 problems 216
+state (('0', 'S'), ('0', 'B'), ('P', 'S'), ('P', '0')) succ 2 leaves so far 17084 problems 216
+state (('0', '0'), ('0', 'B'), ('P', 'S'), ('P', 'S')) succ 2 leaves so far 17085 problems 216
+state (('0', 'S'), ('0', 'B'), ('P', 'S'), ('P', 'S')) succ 2 leaves so far 17086 problems 216
+state (('0', '0'), ('0', '0'), ('P', 'B'), ('P', '0')) succ 2 leaves so far 17087 problems 216
+state (('0', 'S'), ('0', '0'), ('P', 'B'), ('P', '0')) succ 3 leaves so far 17089 problems 216
+state (('0', '0'), ('0', '0'), ('P', 'B'), ('P', 'S')) succ 2 leaves so far 17090 problems 216
+state (('0', 'S'), ('0', '0'), ('P', 'B'), ('P', 'S')) succ 3 leaves so far 17092 problems 216
+state (('P', '0'), ('0', 'B'), ('0', 'B'), ('P', '0')) succ 3 leaves so far 17093 problems 216
+state (('P', 'S'), ('0', 'B'), ('0', 'B'), ('P', '0')) succ 27 leaves so far 17122 problems 216
+state (('0', 'B'), ('0', 'B'), ('0', 'B'), ('P', '0')) succ 5 leaves so far 17126 problems 216
+state (('P', 'B'), ('0', '0'), ('0', 'B'), ('P', '0')) succ 5 leaves so far 17130 problems 216
+state (('0', '0'), ('P', '0'), ('0', 'B'), ('P', '0')) succ 3 leaves so far 17132 problems 216
+state (('P', 'B'), ('0', 'S'), ('0', 'B'), ('P', '0')) succ 5 leaves so far 17136 problems 216
+state (('0', '0'), ('P', 'S'), ('0', 'B'), ('P', '0')) succ 3 leaves so far 17138 problems 216
+state (('0', 'B'), ('P', '0'), ('0', 'B'), ('P', '0')) succ 4 leaves so far 17142 problems 216
+state (('0', 'B'), ('P', 'S'), ('0', 'B'), ('P', '0')) succ 4 leaves so far 17146 problems 216
+state (('P', '0'), ('0', 'B'), ('0', 'B'), ('P', 'S')) succ 3 leaves so far 17147 problems 216
+state (('P', 'S'), ('0', 'B'), ('0', 'B'), ('P', 'S')) succ 27 leaves so far 17176 problems 216
+state (('0', 'B'), ('0', 'B'), ('0', 'B'), ('P', 'S')) succ 5 leaves so far 17180 problems 216
+state (('P', 'B'), ('0', '0'), ('0', 'B'), ('P', 'S')) succ 5 leaves so far 17184 problems 216
+state (('0', '0'), ('P', '0'), ('0', 'B'), ('P', 'S')) succ 3 leaves so far 17186 problems 216
+state (('P', 'B'), ('0', 'S'), ('0', 'B'), ('P', 'S')) succ 5 leaves so far 17190 problems 216
+state (('0', '0'), ('P', 'S'), ('0', 'B'), ('P', 'S')) succ 3 leaves so far 17192 problems 216
+state (('0', 'B'), ('P', '0'), ('0', 'B'), ('P', 'S')) succ 4 leaves so far 17196 problems 216
+state (('0', 'B'), ('P', 'S'), ('0', 'B'), ('P', 'S')) succ 4 leaves so far 17200 problems 216
+state (('0', '0'), ('0', 'B'), ('P', 'B'), ('P', '0')) succ 2 leaves so far 17201 problems 216
+state (('0', 'S'), ('0', 'B'), ('P', 'B'), ('P', '0')) succ 2 leaves so far 17202 problems 216
+state (('0', '0'), ('0', 'B'), ('P', 'B'), ('P', 'S')) succ 2 leaves so far 17203 problems 216
+state (('0', 'S'), ('0', 'B'), ('P', 'B'), ('P', 'S')) succ 2 leaves so far 17204 problems 216
+state (('0', '0'), ('0', 'B'), ('0', 'B'), ('P', 'B')) succ 2 leaves so far 17205 problems 216
+state (('0', 'S'), ('0', 'B'), ('0', 'B'), ('P', 'B')) succ 2 leaves so far 17206 problems 216
+state (('P', '0'), ('0', '0'), ('0', 'B'), ('P', 'B')) succ 3 leaves so far 17207 problems 216
+state (('P', 'S'), ('0', '0'), ('0', 'B'), ('P', 'B')) succ 8 leaves so far 17214 problems 216
+state (('0', 'B'), ('0', '0'), ('0', 'B'), ('P', 'B')) succ 5 leaves so far 17218 problems 216
+state (('P', '0'), ('0', 'S'), ('0', 'B'), ('P', 'B')) succ 3 leaves so far 17219 problems 216
+state (('P', 'S'), ('0', 'S'), ('0', 'B'), ('P', 'B')) succ 6 leaves so far 17227 problems 216
+state (('0', 'B'), ('0', 'S'), ('0', 'B'), ('P', 'B')) succ 5 leaves so far 17231 problems 216
+state (('0', '0'), ('0', '0'), ('0', '0'), ('P', 'B')) succ 2 leaves so far 17232 problems 216
+state (('0', 'S'), ('0', '0'), ('0', '0'), ('P', 'B')) succ 2 leaves so far 17233 problems 216
+state (('0', '0'), ('0', 'S'), ('0', '0'), ('P', 'B')) succ 2 leaves so far 17234 problems 216
+state (('0', 'S'), ('0', 'S'), ('0', '0'), ('P', 'B')) succ 3 leaves so far 17236 problems 216
+state (('0', '0'), ('0', 'B'), ('0', 'B'), ('0', 'B')) succ 2 leaves so far 17237 problems 216
+state (('0', 'S'), ('0', 'B'), ('0', 'B'), ('0', 'B')) succ 2 leaves so far 17238 problems 216
+state (('P', '0'), ('0', '0'), ('0', 'B'), ('0', 'B')) succ 3 leaves so far 17239 problems 216
+state (('P', 'S'), ('0', '0'), ('0', 'B'), ('0', 'B')) succ 8 leaves so far 17246 problems 216
+state (('0', 'B'), ('0', '0'), ('0', 'B'), ('0', 'B')) succ 5 leaves so far 17250 problems 216
+state (('P', '0'), ('0', 'S'), ('0', 'B'), ('0', 'B')) succ 3 leaves so far 17251 problems 216
+state (('P', 'S'), ('0', 'S'), ('0', 'B'), ('0', 'B')) succ 6 leaves so far 17259 problems 216
+state (('0', 'B'), ('0', 'S'), ('0', 'B'), ('0', 'B')) succ 5 leaves so far 17263 problems 216
+state (('0', '0'), ('0', '0'), ('P', '0'), ('0', 'B')) succ 2 leaves so far 17264 problems 216
+state (('0', 'S'), ('0', '0'), ('P', '0'), ('0', 'B')) succ 3 leaves so far 17266 problems 216
+state (('0', '0'), ('0', '0'), ('P', 'S'), ('0', 'B')) succ 2 leaves so far 17267 problems 216
+state (('0', 'S'), ('0', '0'), ('P', 'S'), ('0', 'B')) succ 3 leaves so far 17269 problems 216
+state (('P', '0'), ('0', 'B'), ('0', '0'), ('0', 'B')) succ 3 leaves so far 17270 problems 216
+state (('P', 'S'), ('0', 'B'), ('0', '0'), ('0', 'B')) succ 25 leaves so far 17293 problems 216
+state (('0', 'B'), ('0', 'B'), ('0', '0'), ('0', 'B')) succ 5 leaves so far 17297 problems 216
+state (('P', 'B'), ('0', '0'), ('0', '0'), ('0', 'B')) succ 5 leaves so far 17301 problems 216
+state (('0', '0'), ('P', '0'), ('0', '0'), ('0', 'B')) succ 3 leaves so far 17303 problems 216
+state (('P', 'B'), ('0', 'S'), ('0', '0'), ('0', 'B')) succ 5 leaves so far 17307 problems 216
+state (('0', '0'), ('P', 'S'), ('0', '0'), ('0', 'B')) succ 3 leaves so far 17309 problems 216
+state (('0', 'B'), ('P', '0'), ('0', '0'), ('0', 'B')) succ 4 leaves so far 17313 problems 216
+state (('0', 'B'), ('P', 'S'), ('0', '0'), ('0', 'B')) succ 4 leaves so far 17317 problems 216
+state (('P', '0'), ('0', 'B'), ('0', 'S'), ('0', 'B')) succ 3 leaves so far 17318 problems 216
+state (('P', 'S'), ('0', 'B'), ('0', 'S'), ('0', 'B')) succ 29 leaves so far 17347 problems 216
+state (('0', 'B'), ('0', 'B'), ('0', 'S'), ('0', 'B')) succ 5 leaves so far 17351 problems 216
+state (('P', 'B'), ('0', '0'), ('0', 'S'), ('0', 'B')) succ 5 leaves so far 17355 problems 216
+state (('0', '0'), ('P', '0'), ('0', 'S'), ('0', 'B')) succ 3 leaves so far 17357 problems 216
+state (('P', 'B'), ('0', 'S'), ('0', 'S'), ('0', 'B')) succ 5 leaves so far 17361 problems 216
+state (('0', '0'), ('P', 'S'), ('0', 'S'), ('0', 'B')) succ 3 leaves so far 17363 problems 216
+state (('0', 'B'), ('P', '0'), ('0', 'S'), ('0', 'B')) succ 4 leaves so far 17367 problems 216
+state (('0', 'B'), ('P', 'S'), ('0', 'S'), ('0', 'B')) succ 4 leaves so far 17371 problems 216
+state (('0', '0'), ('0', 'B'), ('P', '0'), ('0', 'B')) succ 2 leaves so far 17372 problems 216
+state (('0', 'S'), ('0', 'B'), ('P', '0'), ('0', 'B')) succ 2 leaves so far 17373 problems 216
+state (('0', '0'), ('0', 'B'), ('P', 'S'), ('0', 'B')) succ 2 leaves so far 17374 problems 216
+state (('0', 'S'), ('0', 'B'), ('P', 'S'), ('0', 'B')) succ 2 leaves so far 17375 problems 216
+state (('0', '0'), ('0', 'B'), ('0', '0'), ('P', '0')) succ 2 leaves so far 17376 problems 216
+state (('0', 'S'), ('0', 'B'), ('0', '0'), ('P', '0')) succ 2 leaves so far 17377 problems 216
+state (('P', '0'), ('0', '0'), ('0', '0'), ('P', '0')) succ 3 leaves so far 17378 problems 216
+state (('P', 'S'), ('0', '0'), ('0', '0'), ('P', '0')) succ 7 leaves so far 17385 problems 216
+state (('0', 'B'), ('0', '0'), ('0', '0'), ('P', '0')) succ 5 leaves so far 17389 problems 216
+state (('P', '0'), ('0', 'S'), ('0', '0'), ('P', '0')) succ 3 leaves so far 17390 problems 216
+state (('P', 'S'), ('0', 'S'), ('0', '0'), ('P', '0')) succ 6 leaves so far 17394 problems 216
+state (('0', 'B'), ('0', 'S'), ('0', '0'), ('P', '0')) succ 5 leaves so far 17398 problems 216
+state (('0', '0'), ('0', 'B'), ('0', '0'), ('P', 'S')) succ 2 leaves so far 17399 problems 216
+state (('0', 'S'), ('0', 'B'), ('0', '0'), ('P', 'S')) succ 2 leaves so far 17400 problems 216
+state (('P', '0'), ('0', '0'), ('0', '0'), ('P', 'S')) succ 3 leaves so far 17401 problems 216
+state (('P', 'S'), ('0', '0'), ('0', '0'), ('P', 'S')) succ 7 leaves so far 17408 problems 216
+state (('0', 'B'), ('0', '0'), ('0', '0'), ('P', 'S')) succ 5 leaves so far 17412 problems 216
+state (('P', '0'), ('0', 'S'), ('0', '0'), ('P', 'S')) succ 3 leaves so far 17413 problems 216
+state (('P', 'S'), ('0', 'S'), ('0', '0'), ('P', 'S')) succ 6 leaves so far 17417 problems 216
+state (('0', 'B'), ('0', 'S'), ('0', '0'), ('P', 'S')) succ 5 leaves so far 17421 problems 216
+state (('0', '0'), ('0', '0'), ('P', 'B'), ('0', 'S')) succ 2 leaves so far 17422 problems 216
+state (('0', 'S'), ('0', '0'), ('P', 'B'), ('0', 'S')) succ 3 leaves so far 17424 problems 216
+state (('P', '0'), ('0', 'B'), ('0', 'B'), ('0', 'S')) succ 3 leaves so far 17425 problems 216
+state (('P', 'S'), ('0', 'B'), ('0', 'B'), ('0', 'S')) succ 28 leaves so far 17454 problems 216
+state (('0', 'B'), ('0', 'B'), ('0', 'B'), ('0', 'S')) succ 5 leaves so far 17458 problems 216
+state (('P', 'B'), ('0', '0'), ('0', 'B'), ('0', 'S')) succ 5 leaves so far 17462 problems 216
+state (('0', '0'), ('P', '0'), ('0', 'B'), ('0', 'S')) succ 3 leaves so far 17464 problems 216
+state (('P', 'B'), ('0', 'S'), ('0', 'B'), ('0', 'S')) succ 5 leaves so far 17468 problems 216
+state (('0', '0'), ('P', 'S'), ('0', 'B'), ('0', 'S')) succ 3 leaves so far 17470 problems 216
+state (('0', 'B'), ('P', '0'), ('0', 'B'), ('0', 'S')) succ 4 leaves so far 17474 problems 216
+state (('0', 'B'), ('P', 'S'), ('0', 'B'), ('0', 'S')) succ 4 leaves so far 17478 problems 216
+state (('P', '0'), ('0', '0'), ('P', '0'), ('0', 'S')) succ 3 leaves so far 17479 problems 216
+state (('P', 'S'), ('0', '0'), ('P', '0'), ('0', 'S')) succ 14 leaves so far 17493 problems 216
+state (('0', 'B'), ('0', '0'), ('P', '0'), ('0', 'S')) succ 5 leaves so far 17497 problems 216
+state (('P', '0'), ('0', '0'), ('P', 'S'), ('0', 'S')) succ 3 leaves so far 17498 problems 216
+state (('P', 'S'), ('0', '0'), ('P', 'S'), ('0', 'S')) succ 14 leaves so far 17512 problems 216
+state (('0', 'B'), ('0', '0'), ('P', 'S'), ('0', 'S')) succ 5 leaves so far 17516 problems 216
+state (('P', 'B'), ('0', 'B'), ('0', '0'), ('0', 'S')) succ 5 leaves so far 17520 problems 216
+state (('0', '0'), ('P', 'B'), ('0', '0'), ('0', 'S')) succ 3 leaves so far 17522 problems 216
+state (('0', 'S'), ('P', '0'), ('0', '0'), ('0', 'S')) succ 2 leaves so far 17523 problems 216
+state (('0', 'S'), ('P', 'S'), ('0', '0'), ('0', 'S')) succ 5 leaves so far 17530 problems 216
+state (('P', '0'), ('P', '0'), ('0', '0'), ('0', 'S')) succ 4 leaves so far 17532 problems 216
+state (('P', '0'), ('P', 'S'), ('0', '0'), ('0', 'S')) succ 4 leaves so far 17534 problems 216
+state (('P', 'S'), ('P', '0'), ('0', '0'), ('0', 'S')) succ 8 leaves so far 17541 problems 216
+state (('P', 'S'), ('P', 'S'), ('0', '0'), ('0', 'S')) succ 23 leaves so far 17581 problems 216
+state (('P', 'B'), ('P', '0'), ('0', '0'), ('0', 'S')) succ 5 leaves so far 17585 problems 216
+state (('P', 'B'), ('P', 'S'), ('0', '0'), ('0', 'S')) succ 5 leaves so far 17589 problems 216
+state (('0', 'B'), ('P', 'B'), ('0', '0'), ('0', 'S')) succ 4 leaves so far 17593 problems 216
+state (('P', 'B'), ('0', 'B'), ('0', 'S'), ('0', 'S')) succ 5 leaves so far 17597 problems 216
+state (('0', '0'), ('P', 'B'), ('0', 'S'), ('0', 'S')) succ 3 leaves so far 17599 problems 216
+state (('0', 'S'), ('P', '0'), ('0', 'S'), ('0', 'S')) succ 2 leaves so far 17600 problems 216
+state (('0', 'S'), ('P', 'S'), ('0', 'S'), ('0', 'S')) succ 5 leaves so far 17607 problems 216
+state (('P', '0'), ('P', '0'), ('0', 'S'), ('0', 'S')) succ 4 leaves so far 17609 problems 216
+state (('P', '0'), ('P', 'S'), ('0', 'S'), ('0', 'S')) succ 4 leaves so far 17611 problems 216
+state (('P', 'S'), ('P', '0'), ('0', 'S'), ('0', 'S')) succ 8 leaves so far 17618 problems 216
+state (('P', 'S'), ('P', 'S'), ('0', 'S'), ('0', 'S')) succ 25 leaves so far 17662 problems 216
+state (('P', 'B'), ('P', '0'), ('0', 'S'), ('0', 'S')) succ 5 leaves so far 17666 problems 216
+state (('P', 'B'), ('P', 'S'), ('0', 'S'), ('0', 'S')) succ 5 leaves so far 17670 problems 216
+state (('0', 'B'), ('P', 'B'), ('0', 'S'), ('0', 'S')) succ 4 leaves so far 17674 problems 216
+state (('P', '0'), ('0', 'B'), ('P', '0'), ('0', 'S')) succ 3 leaves so far 17675 problems 216
+state (('P', 'S'), ('0', 'B'), ('P', '0'), ('0', 'S')) succ 22 leaves so far 17699 problems 216
+state (('0', 'B'), ('0', 'B'), ('P', '0'), ('0', 'S')) succ 5 leaves so far 17703 problems 216
+state (('P', '0'), ('0', 'B'), ('P', 'S'), ('0', 'S')) succ 3 leaves so far 17704 problems 216
+state (('P', 'S'), ('0', 'B'), ('P', 'S'), ('0', 'S')) succ 23 leaves so far 17730 problems 216
+state (('0', 'B'), ('0', 'B'), ('P', 'S'), ('0', 'S')) succ 5 leaves so far 17734 problems 216
+state (('0', '0'), ('0', 'B'), ('P', 'B'), ('0', 'S')) succ 2 leaves so far 17735 problems 216
+state (('0', 'S'), ('0', 'B'), ('P', 'B'), ('0', 'S')) succ 2 leaves so far 17736 problems 216
+state (('0', '0'), ('0', 'B'), ('0', 'B'), ('P', '0')) succ 2 leaves so far 17737 problems 216
+state (('0', 'S'), ('0', 'B'), ('0', 'B'), ('P', '0')) succ 2 leaves so far 17738 problems 216
+state (('P', '0'), ('0', '0'), ('0', 'B'), ('P', '0')) succ 3 leaves so far 17739 problems 216
+state (('P', 'S'), ('0', '0'), ('0', 'B'), ('P', '0')) succ 8 leaves so far 17746 problems 216
+state (('0', 'B'), ('0', '0'), ('0', 'B'), ('P', '0')) succ 5 leaves so far 17750 problems 216
+state (('P', '0'), ('0', 'S'), ('0', 'B'), ('P', '0')) succ 3 leaves so far 17751 problems 216
+state (('P', 'S'), ('0', 'S'), ('0', 'B'), ('P', '0')) succ 6 leaves so far 17759 problems 216
+state (('0', 'B'), ('0', 'S'), ('0', 'B'), ('P', '0')) succ 5 leaves so far 17763 problems 216
+state (('0', '0'), ('0', 'B'), ('0', 'B'), ('P', 'S')) succ 2 leaves so far 17764 problems 216
+state (('0', 'S'), ('0', 'B'), ('0', 'B'), ('P', 'S')) succ 2 leaves so far 17765 problems 216
+state (('P', '0'), ('0', '0'), ('0', 'B'), ('P', 'S')) succ 3 leaves so far 17766 problems 216
+state (('P', 'S'), ('0', '0'), ('0', 'B'), ('P', 'S')) succ 8 leaves so far 17773 problems 216
+state (('0', 'B'), ('0', '0'), ('0', 'B'), ('P', 'S')) succ 5 leaves so far 17777 problems 216
+state (('P', '0'), ('0', 'S'), ('0', 'B'), ('P', 'S')) succ 3 leaves so far 17778 problems 216
+state (('P', 'S'), ('0', 'S'), ('0', 'B'), ('P', 'S')) succ 6 leaves so far 17786 problems 216
+state (('0', 'B'), ('0', 'S'), ('0', 'B'), ('P', 'S')) succ 5 leaves so far 17790 problems 216
+state (('0', '0'), ('0', '0'), ('0', 'B'), ('P', 'B')) succ 2 leaves so far 17791 problems 216
+state (('0', 'S'), ('0', '0'), ('0', 'B'), ('P', 'B')) succ 2 leaves so far 17792 problems 216
+state (('0', '0'), ('0', 'S'), ('0', 'B'), ('P', 'B')) succ 2 leaves so far 17793 problems 216
+state (('0', 'S'), ('0', 'S'), ('0', 'B'), ('P', 'B')) succ 5 leaves so far 17797 problems 216
+state (('0', '0'), ('0', '0'), ('0', 'B'), ('0', 'B')) succ 2 leaves so far 17798 problems 216
+state (('0', 'S'), ('0', '0'), ('0', 'B'), ('0', 'B')) succ 2 leaves so far 17799 problems 216
+state (('0', '0'), ('0', 'S'), ('0', 'B'), ('0', 'B')) succ 2 leaves so far 17800 problems 216
+state (('0', 'S'), ('0', 'S'), ('0', 'B'), ('0', 'B')) succ 5 leaves so far 17804 problems 216
+state (('0', '0'), ('0', 'B'), ('0', '0'), ('0', 'B')) succ 2 leaves so far 17805 problems 216
+state (('0', 'S'), ('0', 'B'), ('0', '0'), ('0', 'B')) succ 2 leaves so far 17806 problems 216
+state (('P', '0'), ('0', '0'), ('0', '0'), ('0', 'B')) succ 3 leaves so far 17807 problems 216
+state (('P', 'S'), ('0', '0'), ('0', '0'), ('0', 'B')) succ 8 leaves so far 17814 problems 216
+state (('0', 'B'), ('0', '0'), ('0', '0'), ('0', 'B')) succ 5 leaves so far 17818 problems 216
+state (('P', '0'), ('0', 'S'), ('0', '0'), ('0', 'B')) succ 3 leaves so far 17819 problems 216
+state (('P', 'S'), ('0', 'S'), ('0', '0'), ('0', 'B')) succ 4 leaves so far 17821 problems 216
+state (('0', 'B'), ('0', 'S'), ('0', '0'), ('0', 'B')) succ 5 leaves so far 17825 problems 216
+state (('0', '0'), ('0', 'B'), ('0', 'S'), ('0', 'B')) succ 2 leaves so far 17826 problems 216
+state (('0', 'S'), ('0', 'B'), ('0', 'S'), ('0', 'B')) succ 2 leaves so far 17827 problems 216
+state (('P', '0'), ('0', '0'), ('0', 'S'), ('0', 'B')) succ 3 leaves so far 17828 problems 216
+state (('P', 'S'), ('0', '0'), ('0', 'S'), ('0', 'B')) succ 8 leaves so far 17835 problems 216
+state (('0', 'B'), ('0', '0'), ('0', 'S'), ('0', 'B')) succ 5 leaves so far 17839 problems 216
+state (('P', '0'), ('0', 'S'), ('0', 'S'), ('0', 'B')) succ 3 leaves so far 17840 problems 216
+state (('P', 'S'), ('0', 'S'), ('0', 'S'), ('0', 'B')) succ 17 leaves so far 17863 problems 216
+state (('0', 'B'), ('0', 'S'), ('0', 'S'), ('0', 'B')) succ 5 leaves so far 17867 problems 216
+state (('0', '0'), ('0', '0'), ('0', '0'), ('P', '0')) succ 2 leaves so far 17868 problems 216
+state (('0', 'S'), ('0', '0'), ('0', '0'), ('P', '0')) succ 2 leaves so far 17869 problems 216
+state (('0', '0'), ('0', 'S'), ('0', '0'), ('P', '0')) succ 2 leaves so far 17870 problems 216
+state (('0', 'S'), ('0', 'S'), ('0', '0'), ('P', '0')) succ 3 leaves so far 17872 problems 216
+state (('0', '0'), ('0', '0'), ('0', '0'), ('P', 'S')) succ 2 leaves so far 17873 problems 216
+state (('0', 'S'), ('0', '0'), ('0', '0'), ('P', 'S')) succ 2 leaves so far 17874 problems 216
+state (('0', '0'), ('0', 'S'), ('0', '0'), ('P', 'S')) succ 2 leaves so far 17875 problems 216
+state (('0', 'S'), ('0', 'S'), ('0', '0'), ('P', 'S')) succ 3 leaves so far 17877 problems 216
+state (('0', '0'), ('0', 'B'), ('0', 'B'), ('0', 'S')) succ 2 leaves so far 17878 problems 216
+state (('0', 'S'), ('0', 'B'), ('0', 'B'), ('0', 'S')) succ 2 leaves so far 17879 problems 216
+state (('P', '0'), ('0', '0'), ('0', 'B'), ('0', 'S')) succ 3 leaves so far 17880 problems 216
+state (('P', 'S'), ('0', '0'), ('0', 'B'), ('0', 'S')) succ 8 leaves so far 17887 problems 216
+state (('0', 'B'), ('0', '0'), ('0', 'B'), ('0', 'S')) succ 5 leaves so far 17891 problems 216
+state (('P', '0'), ('0', 'S'), ('0', 'B'), ('0', 'S')) succ 3 leaves so far 17892 problems 216
+state (('P', 'S'), ('0', 'S'), ('0', 'B'), ('0', 'S')) succ 6 leaves so far 17900 problems 216
+state (('0', 'B'), ('0', 'S'), ('0', 'B'), ('0', 'S')) succ 5 leaves so far 17904 problems 216
+state (('0', '0'), ('0', '0'), ('P', '0'), ('0', 'S')) succ 2 leaves so far 17905 problems 216
+state (('0', 'S'), ('0', '0'), ('P', '0'), ('0', 'S')) succ 3 leaves so far 17907 problems 216
+state (('0', '0'), ('0', '0'), ('P', 'S'), ('0', 'S')) succ 2 leaves so far 17908 problems 216
+state (('0', 'S'), ('0', '0'), ('P', 'S'), ('0', 'S')) succ 3 leaves so far 17910 problems 216
+state (('P', '0'), ('0', 'B'), ('0', '0'), ('0', 'S')) succ 3 leaves so far 17911 problems 216
+state (('P', 'S'), ('0', 'B'), ('0', '0'), ('0', 'S')) succ 25 leaves so far 17934 problems 216
+state (('0', 'B'), ('0', 'B'), ('0', '0'), ('0', 'S')) succ 5 leaves so far 17938 problems 216
+state (('P', 'B'), ('0', '0'), ('0', '0'), ('0', 'S')) succ 5 leaves so far 17942 problems 216
+state (('0', '0'), ('P', '0'), ('0', '0'), ('0', 'S')) succ 3 leaves so far 17944 problems 216
+state (('P', 'B'), ('0', 'S'), ('0', '0'), ('0', 'S')) succ 5 leaves so far 17948 problems 216
+state (('0', '0'), ('P', 'S'), ('0', '0'), ('0', 'S')) succ 3 leaves so far 17950 problems 216
+state (('0', 'B'), ('P', '0'), ('0', '0'), ('0', 'S')) succ 4 leaves so far 17954 problems 216
+state (('0', 'B'), ('P', 'S'), ('0', '0'), ('0', 'S')) succ 4 leaves so far 17958 problems 216
+state (('P', '0'), ('0', 'B'), ('0', 'S'), ('0', 'S')) succ 3 leaves so far 17959 problems 216
+state (('P', 'S'), ('0', 'B'), ('0', 'S'), ('0', 'S')) succ 25 leaves so far 17982 problems 216
+state (('0', 'B'), ('0', 'B'), ('0', 'S'), ('0', 'S')) succ 5 leaves so far 17986 problems 216
+state (('P', 'B'), ('0', '0'), ('0', 'S'), ('0', 'S')) succ 5 leaves so far 17990 problems 216
+state (('0', '0'), ('P', '0'), ('0', 'S'), ('0', 'S')) succ 3 leaves so far 17992 problems 216
+state (('P', 'B'), ('0', 'S'), ('0', 'S'), ('0', 'S')) succ 5 leaves so far 17996 problems 216
+state (('0', '0'), ('P', 'S'), ('0', 'S'), ('0', 'S')) succ 3 leaves so far 17998 problems 216
+state (('0', 'B'), ('P', '0'), ('0', 'S'), ('0', 'S')) succ 4 leaves so far 18002 problems 216
+state (('0', 'B'), ('P', 'S'), ('0', 'S'), ('0', 'S')) succ 4 leaves so far 18006 problems 216
+state (('0', '0'), ('0', 'B'), ('P', '0'), ('0', 'S')) succ 2 leaves so far 18007 problems 216
+state (('0', 'S'), ('0', 'B'), ('P', '0'), ('0', 'S')) succ 2 leaves so far 18008 problems 216
+state (('0', '0'), ('0', 'B'), ('P', 'S'), ('0', 'S')) succ 2 leaves so far 18009 problems 216
+state (('0', 'S'), ('0', 'B'), ('P', 'S'), ('0', 'S')) succ 2 leaves so far 18010 problems 216
+state (('0', '0'), ('0', '0'), ('0', 'B'), ('P', '0')) succ 2 leaves so far 18011 problems 216
+state (('0', 'S'), ('0', '0'), ('0', 'B'), ('P', '0')) succ 2 leaves so far 18012 problems 216
+state (('0', '0'), ('0', 'S'), ('0', 'B'), ('P', '0')) succ 2 leaves so far 18013 problems 216
+state (('0', 'S'), ('0', 'S'), ('0', 'B'), ('P', '0')) succ 5 leaves so far 18017 problems 216
+state (('0', '0'), ('0', '0'), ('0', 'B'), ('P', 'S')) succ 2 leaves so far 18018 problems 216
+state (('0', 'S'), ('0', '0'), ('0', 'B'), ('P', 'S')) succ 2 leaves so far 18019 problems 216
+state (('0', '0'), ('0', 'S'), ('0', 'B'), ('P', 'S')) succ 2 leaves so far 18020 problems 216
+state (('0', 'S'), ('0', 'S'), ('0', 'B'), ('P', 'S')) succ 5 leaves so far 18024 problems 216
+state (('0', '0'), ('0', '0'), ('0', '0'), ('0', 'B')) succ 2 leaves so far 18025 problems 216
+state (('0', 'S'), ('0', '0'), ('0', '0'), ('0', 'B')) succ 2 leaves so far 18026 problems 216
+state (('0', '0'), ('0', 'S'), ('0', '0'), ('0', 'B')) succ 2 leaves so far 18027 problems 216
+state (('0', 'S'), ('0', 'S'), ('0', '0'), ('0', 'B')) succ 2 leaves so far 18028 problems 216
+state (('0', '0'), ('0', '0'), ('0', 'S'), ('0', 'B')) succ 2 leaves so far 18029 problems 216
+state (('0', 'S'), ('0', '0'), ('0', 'S'), ('0', 'B')) succ 2 leaves so far 18030 problems 216
+state (('0', '0'), ('0', 'S'), ('0', 'S'), ('0', 'B')) succ 2 leaves so far 18031 problems 216
+state (('0', 'S'), ('0', 'S'), ('0', 'S'), ('0', 'B')) succ 2 leaves so far 18032 problems 216
+state (('0', '0'), ('0', '0'), ('0', 'B'), ('0', 'S')) succ 2 leaves so far 18033 problems 216
+state (('0', 'S'), ('0', '0'), ('0', 'B'), ('0', 'S')) succ 2 leaves so far 18034 problems 216
+state (('0', '0'), ('0', 'S'), ('0', 'B'), ('0', 'S')) succ 2 leaves so far 18035 problems 216
+state (('0', 'S'), ('0', 'S'), ('0', 'B'), ('0', 'S')) succ 5 leaves so far 18039 problems 216
+state (('0', '0'), ('0', 'B'), ('0', '0'), ('0', 'S')) succ 2 leaves so far 18040 problems 216
+state (('0', 'S'), ('0', 'B'), ('0', '0'), ('0', 'S')) succ 2 leaves so far 18041 problems 216
+state (('P', '0'), ('0', '0'), ('0', '0'), ('0', 'S')) succ 3 leaves so far 18042 problems 216
+state (('P', 'S'), ('0', '0'), ('0', '0'), ('0', 'S')) succ 8 leaves so far 18049 problems 216
+state (('0', 'B'), ('0', '0'), ('0', '0'), ('0', 'S')) succ 5 leaves so far 18053 problems 216
+state (('P', '0'), ('0', 'S'), ('0', '0'), ('0', 'S')) succ 3 leaves so far 18054 problems 216
+state (('P', 'S'), ('0', 'S'), ('0', '0'), ('0', 'S')) succ 4 leaves so far 18056 problems 216
+state (('0', 'B'), ('0', 'S'), ('0', '0'), ('0', 'S')) succ 5 leaves so far 18060 problems 216
+state (('0', '0'), ('0', 'B'), ('0', 'S'), ('0', 'S')) succ 2 leaves so far 18061 problems 216
+state (('0', 'S'), ('0', 'B'), ('0', 'S'), ('0', 'S')) succ 2 leaves so far 18062 problems 216
+state (('P', '0'), ('0', '0'), ('0', 'S'), ('0', 'S')) succ 3 leaves so far 18063 problems 216
+state (('P', 'S'), ('0', '0'), ('0', 'S'), ('0', 'S')) succ 8 leaves so far 18070 problems 216
+state (('0', 'B'), ('0', '0'), ('0', 'S'), ('0', 'S')) succ 5 leaves so far 18074 problems 216
+state (('P', '0'), ('0', 'S'), ('0', 'S'), ('0', 'S')) succ 3 leaves so far 18075 problems 216
+state (('P', 'S'), ('0', 'S'), ('0', 'S'), ('0', 'S')) succ 4 leaves so far 18077 problems 216
+state (('0', 'B'), ('0', 'S'), ('0', 'S'), ('0', 'S')) succ 5 leaves so far 18081 problems 216
+state (('0', '0'), ('0', '0'), ('0', '0'), ('0', 'S')) succ 2 leaves so far 18082 problems 216
+state (('0', 'S'), ('0', '0'), ('0', '0'), ('0', 'S')) succ 2 leaves so far 18083 problems 216
+state (('0', '0'), ('0', 'S'), ('0', '0'), ('0', 'S')) succ 2 leaves so far 18084 problems 216
+state (('0', 'S'), ('0', 'S'), ('0', '0'), ('0', 'S')) succ 2 leaves so far 18085 problems 216
+state (('0', '0'), ('0', '0'), ('0', 'S'), ('0', 'S')) succ 2 leaves so far 18086 problems 216
+state (('0', 'S'), ('0', '0'), ('0', 'S'), ('0', 'S')) succ 2 leaves so far 18087 problems 216
+state (('0', '0'), ('0', 'S'), ('0', 'S'), ('0', 'S')) succ 2 leaves so far 18088 problems 216
+state (('0', 'S'), ('0', 'S'), ('0', 'S'), ('0', 'S')) succ 2 leaves so far 18089 problems 216
+STATES 1297 LEAVES 18089 PROBLEMS 216
+('TOOMANY', [(('lit', 3), ('lit', 2)), (('lit', 0), ('lit', 2)), (('lit', 3), ('lit', 2)), (('lit', 5), ('lit', 2))], [('0', 'S'), ('P', '0'), ('0', 'S'), ('P', '0'), ('P', 'B')])
+('TOOMANY', [(('lit', 5), ('lit', 2)), (('lit', 0), ('lit', 2)), (('lit', 3), ('lit', 2)), (('lit', 5), ('lit', 2))], [('P', '0'), ('P', '0'), ('0', 'S'), ('P', '0'), ('P', 'B')])
+('TOOMANY', [(('lit', 6), ('lit', 2)), (('lit', 0), ('lit', 2)), (('lit', 3), ('lit', 2)), (('lit', 5), ('lit', 2))], [('P', 'S'), ('P', '0'), ('0', 'S'), ('P', '0'), ('P', 'B')])
+('TOOMANY', [(('sym', 7), ('lit', 2)), (('lit', 0), ('lit', 2)), (('lit', 3), ('lit', 2)), (('lit', 5), ('lit', 2))], [('P', 'B'), ('P', '0'), ('0', 'S'), ('P', '0'), ('P', 'B')])
+('TOOMANY', [(('lit', 3), ('lit', 2)), (('lit', 0), ('lit', 2)), (('lit', 3), ('lit', 2)), (('lit', 6), ('lit', 2))], [('0', 'S'), ('P', '0'), ('0', 'S'), ('P', 'S'), ('P', 'B')])
+('TOOMANY', [(('lit', 5), ('lit', 2)), (('lit', 0), ('lit', 2)), (('lit', 3), ('lit', 2)), (('lit', 6), ('lit', 2))], [('P', '0'), ('P', '0'), ('0', 'S'), ('P', 'S'), ('P', 'B')])
+('TOOMANY', [(('lit', 6), ('lit', 2)), (('lit', 0), ('lit', 2)), (('lit', 3), ('lit', 2)), (('lit', 6), ('lit', 2))], [('P', 'S'), ('P', '0'), ('0', 'S'), ('P', 'S'), ('P', 'B')])
+('TOOMANY', [(('sym', 7), ('lit', 2)), (('lit', 0), ('lit', 2)), (('lit', 3), ('lit', 2)), (('lit', 6), ('lit', 2))], [('P', 'B'), ('P', '0'), ('0', 'S'), ('P', 'S'), ('P', 'B')])
+('TOOMANY', [(('lit', 3), ('lit', 2)), (('lit', 0), ('lit', 2)), (('lit', 3), ('lit', 2)), (('sym', 7), ('lit', 2))], [('0', 'S'), ('P', '0'), ('0', 'S'), ('P', 'B'), ('P', 'B')])
+('TOOMANY', [(('lit', 5), ('lit', 2)), (('lit', 0), ('lit', 2)), (('lit', 3), ('lit', 2)), (('sym', 7), ('lit', 2))], [('P', '0'), ('P', '0'), ('0', 'S'), ('P', 'B'), ('P', 'B')])
+('TOOMANY', [(('lit', 6), ('lit', 2)), (('lit', 0), ('lit', 2)), (('lit', 3), ('lit', 2)), (('sym', 7), ('lit', 2))], [('P', 'S'), ('P', '0'), ('0', 'S'), ('P', 'B'), ('P', 'B')])
+('TOOMANY', [(('sym', 7), ('lit', 2)), (('lit', 0), ('lit', 2)), (('lit', 3), ('lit', 2)), (('sym', 7), ('lit', 2))], [('P', 'B'), ('P', '0'), ('0', 'S'), ('P', 'B'), ('P', 'B')])
+('TOOMANY', [(('lit', 0), ('lit', 2)), (('lit', 3), ('lit', 2)), (('lit', 0), ('lit', 2)), (('lit', 3), ('lit', 2))], [('P', '0'), ('0', 'S'), ('P', '0'), ('0', 'S'), ('P', 'B')])
+('TOOMANY', [(('lit', 1), ('lit', 2)), (('lit', 3), ('lit', 2)), (('lit', 0), ('lit', 2)), (('lit', 3), ('lit', 2))], [('P', 'S'), ('0', 'S'), ('P', '0'), ('0', 'S'), ('P', 'B')])
+('TOOMANY', [(('sym', 2), ('lit', 2)), (('lit', 3), ('lit', 2)), (('lit', 0), ('lit', 2)), (('lit', 3), ('lit', 2))], [('P', 'B'), ('0', 'S'), ('P', '0'), ('0', 'S'), ('P', 'B')])
+('TOOMANY', [(('lit', 3), ('lit', 2)), (('lit', 5), ('lit', 2)), (('lit', 0), ('lit', 2)), (('lit', 3), ('lit', 2))], [('0', 'S'), ('P', '0'), ('P', '0'), ('0', 'S'), ('P', 'B')])
+('TOOMANY', [(('lit', 5), ('lit', 2)), (('lit', 5), ('lit', 2)), (('lit', 0), ('lit', 2)), (('lit', 3), ('lit', 2))], [('P', '0'), ('P', '0'), ('P', '0'), ('0', 'S'), ('P', 'B')])
+('TOOMANY', [(('lit', 6), ('lit', 2)), (('lit', 5), ('lit', 2)), (('lit', 0), ('lit', 2)), (('lit', 3), ('lit', 2))], [('P', 'S'), ('P', '0'), ('P', '0'), ('0', 'S'), ('P', 'B')])
+('TOOMANY', [(('sym', 7), ('lit', 2)), (('lit', 5), ('lit', 2)), (('lit', 0), ('lit', 2)), (('lit', 3), ('lit', 2))], [('P', 'B'), ('P', '0'), ('P', '0'), ('0', 'S'), ('P', 'B')])
+('TOOMANY', [(('lit', 3), ('lit', 2)), (('lit', 6), ('lit', 2)), (('lit', 0), ('lit', 2)), (('lit', 3), ('lit', 2))], [('0', 'S'), ('P', 'S'), ('P', '0'), ('0', 'S'), ('P', 'B')])
+('TOOMANY', [(('lit', 5), ('lit', 2)), (('lit', 6), ('lit', 2)), (('lit', 0), ('lit', 2)), (('lit', 3), ('lit', 2))], [('P', '0'), ('P', 'S'), ('P', '0'), ('0', 'S'), ('P', 'B')])
+('TOOMANY', [(('lit', 6), ('lit', 2)), (('lit', 6), ('lit', 2)), (('lit', 0), ('lit', 2)), (('lit', 3), ('lit', 2))], [('P', 'S'), ('P', 'S'), ('P', '0'), ('0', 'S'), ('P', 'B')])
+('TOOMANY', [(('sym', 7), ('lit', 2)), (('lit', 6), ('lit', 2)), (('lit', 0), ('lit', 2)), (('lit', 3), ('lit', 2))], [('P', 'B'), ('P', 'S'), ('P', '0'), ('0', 'S'), ('P', 'B')])
+('TOOMANY', [(('lit', 3), ('lit', 2)), (('sym', 7), ('lit', 2)), (('lit', 0), ('lit', 2)), (('lit', 3), ('lit', 2))], [('0', 'S'), ('P', 'B'), ('P', '0'), ('0', 'S'), ('P', 'B')])
+('TOOMANY', [(('lit', 5), ('lit', 2)), (('sym', 7), ('lit', 2)), (('lit', 0), ('lit', 2)), (('lit', 3), ('lit', 2))], [('P', '0'), ('P', 'B'), ('P', '0'), ('0', 'S'), ('P', 'B')])
+('TOOMANY', [(('lit', 6), ('lit', 2)), (('sym', 7), ('lit', 2)), (('lit', 0), ('lit', 2)), (('lit', 3), ('lit', 2))], [('P', 'S'), ('P', 'B'), ('P', '0'), ('0', 'S'), ('P', 'B')])
+('TOOMANY', [(('sym', 7), ('lit', 2)), (('sym', 7), ('lit', 2)), (('lit', 0), ('lit', 2)), (('lit', 3), ('lit', 2))], [('P', 'B'), ('P', 'B'), ('P', '0'), ('0', 'S'), ('P', 'B')])
+('TOOMANY', [(('lit', 0), ('lit', 2)), (('lit', 3), ('lit', 2)), (('lit', 1), ('lit', 2)), (('lit', 3), ('lit', 2))], [('P', '0'), ('0', 'S'), ('P', 'S'), ('0', 'S'), ('P', 'B')])
+('TOOMANY', [(('lit', 0), ('lit', 2)), (('lit', 3), ('lit', 2)), (('sym', 2), ('lit', 2)), (('lit', 3), ('lit', 2))], [('P', '0'), ('0', 'S'), ('P', 'B'), ('0', 'S'), ('P', 'B')])
+('TOOMANY', [(('lit', 0), ('lit', 2)), (('lit', 3), ('lit', 2)), (('lit', 5), ('lit', 2)), (('lit', 5), ('lit', 2))], [('P', '0'), ('0', 'S'), ('P', '0'), ('P', '0'), ('P', 'B')])
+done

@@ -1,0 +1,556 @@
+1RB1LB_1LC0RD_0LE1LA_0RF1RA_1LE0LA_---0RB hub A dir -1 pat 11 freq 1021 halts 43 noret 0 maxcross 4
+1RB1RF_1LC1LB_1RD1LD_1RE0RA_---0LB_0LF0RC hub C dir -1 pat 11 freq 1007 halts 103 noret 0 maxcross 18
+1RB1LD_0LC0RA_1RA1LC_1RE0LC_---1RF_0RD0RB hub B dir 1 pat 10 freq 1876 halts 16 noret 0 maxcross 22
+1RB0RE_1RC0RE_1LD1RB_1LA0LA_1RF0LC_---0RC hub C dir 1 pat 01 freq 726 halts 63 noret 0 maxcross 78
+1RB1LE_0RC1RC_0RD0RB_1RE0RF_1LA0LE_---1RB hub E dir 1 pat 10 freq 1164 halts 38 noret 0 maxcross 108
+1RB1LF_1LC1RD_1RA1LA_0RA0RE_0RC---_1RF0LC hub A dir 1 pat 10 freq 618 halts 1 noret 0 maxcross 54
+1RB---_0RC1RD_1LD1LF_1LE0RB_1RF1LD_1LA0LC hub B dir 1 pat 01 freq 406 halts 111 noret 0 maxcross 38
+1RB0LE_1RC0LB_1RD1RF_1RE0RB_1LA0RD_0RE--- hub E dir 1 pat 10 freq 1567 halts 2 noret 0 maxcross 86
+1RB0RC_1LC1RE_0LE0LD_1LC0LB_0RA0RF_1RA--- hub B dir 1 pat 10 freq 66 halts 0 noret 0 maxcross 20
+1RB0LB_1RC0LA_1RD---_0RE1LD_1LF0RF_1LA1RB hub A dir -1 pat 00 freq 618 halts 88 noret 0 maxcross 30
+1RB1LD_1LC---_1RE0LD_1LC1LD_1RF0RE_1RA0RC hub C dir -1 pat 10 freq 632 halts 44 noret 0 maxcross 202
+1RB0LE_1RC1RF_1RD0RA_1LE0RC_1LC0LD_0RD--- hub D dir 1 pat 10 freq 1609 halts 1 noret 0 maxcross 50
+1RB1RE_1LC1RE_---1LD_1LE0LB_0RF0LD_1RD1RA hub D dir 1 pat 10 freq 1089 halts 18 noret 0 maxcross 6
+1RB0LD_1RC0RF_1LA1RF_0LA0RE_1LD---_0RA0RD hub A dir -1 pat 01 freq 1555 halts 107 noret 0 maxcross 12
+1RB1RA_1LC0RF_1LD1LC_1LE0LB_0LF---_1RA1RB hub B dir 1 pat 11 freq 927 halts 83 noret 0 maxcross 6
+1RB1LD_1RC0LE_1LA1RE_0LF1LA_1RB0RB_---0LB hub C dir 1 pat 11 freq 1009 halts 102 noret 0 maxcross 14
+1RB1RE_0RC---_1RD0RD_1LE0LF_1RA0LD_1LC1RB hub D dir 1 pat 10 freq 523 halts 5 noret 0 maxcross 40
+1RB1LC_1LC1RD_1LA0LB_0RB1RE_1RF0RA_---0RC hub B dir 1 pat 01 freq 74 halts 2 noret 0 maxcross 20
+1RB0RD_0LC1LD_1RA1LA_1RE1LB_---0RF_1RA1RF hub B dir 1 pat 11 freq 518 halts 98 noret 0 maxcross 42
+1RB1LF_1LC1RB_1LF1LD_1LE0RD_1LB---_1LA0LA hub A dir -1 pat 11 freq 1174 halts 14 noret 0 maxcross 156
+1RB0LF_1LC0RB_0LD1LA_0RA1LE_0LA0RA_1LA--- hub A dir -1 pat 11 freq 453 halts 62 noret 0 maxcross 118
+1RB0LC_0RC0RF_1RD0RE_1LE0RA_0LA0LE_0RC--- hub A dir -1 pat 00 freq 1006 halts 24 noret 0 maxcross 8
+1RB0LE_1LC1RA_1RA1LD_0LC0LA_0RE1RF_0RC--- hub C dir -1 pat 01 freq 101 halts 21 noret 0 maxcross 84
+1RB1RA_1LC1LE_1RA1LD_0LB0LC_1LF0RE_1LB--- hub C dir -1 pat 01 freq 55 halts 0 noret 0 maxcross 98314
+1RB0RF_1LC0RA_1LD1LB_0LE---_1LA0LA_1RE1LD hub A dir -1 pat 10 freq 847 halts 5 noret 0 maxcross 40
+1RB0LE_1RC1RA_1RD0RF_1RE0RA_1LA1LD_1RA--- hub C dir 1 pat 11 freq 461 halts 0 noret 0 maxcross 50
+1RB1RA_0LC1LE_1LD1LC_1LA0LB_1LF1RE_---0RA hub B dir 1 pat 11 freq 1941 halts 12 noret 0 maxcross 8
+1RB0LA_0RC1RD_0LD1RE_1LA0RF_0RD0LD_1RD--- hub D dir 1 pat 01 freq 433 halts 64 noret 0 maxcross 70
+1RB---_1LC0RF_1RF0LD_0LE1LC_0RC0LC_1RB0RA hub B dir 1 pat 10 freq 472 halts 20 noret 0 maxcross 74
+1RB0LD_0RC1RB_0RD0RA_1LE0RD_1LF---_0LA1LA hub D dir 1 pat 00 freq 189 halts 123 noret 0 maxcross 256
+1RB1RF_1LC0LA_---0LD_1LE1RB_0RA0LB_1RE0RE hub B dir 1 pat 10 freq 744 halts 36 noret 0 maxcross 38
+1RB0LF_1RC1RB_1LD0RA_1LA0LE_0LC1LC_1LE--- hub A dir -1 pat 11 freq 420 halts 0 noret 0 maxcross 16
+1RB1LD_1RC1RE_1LA0RA_1RC0LB_0LA1RF_---1RB hub B dir -1 pat 01 freq 1147 halts 57 noret 0 maxcross 10
+1RB0LC_0RC0RB_1LD0RE_0LE0LF_1LA0LB_1RA--- hub C dir 1 pat 00 freq 1152 halts 20 noret 0 maxcross 8
+1RB0RC_1LC0RD_0LD0LC_1RE0LA_0RA0RF_1RC--- hub D dir -1 pat 00 freq 1176 halts 20 noret 0 maxcross 8
+1RB0LC_0LC1RF_1LE1RD_0RC1RC_0LA1LA_---1RA hub C dir 1 pat 01 freq 458 halts 18 noret 0 maxcross 72
+1RB0LC_1RC0RA_1LA0LD_1LE0RB_1RD1LF_0LA--- hub A dir -1 pat 10 freq 1747 halts 1 noret 0 maxcross 90
+1RB1RE_1LC1RC_0RF1LD_1LE0LB_1LB0RA_---1RA hub B dir -1 pat 11 freq 528 halts 68 noret 1 maxcross 38
+1RB1RC_1LC1LE_1RD0RA_1LB0RA_0LD1LF_1LD--- hub C dir 1 pat 10 freq 938 halts 22 noret 0 maxcross 4
+1RB---_0RC0LD_1LB1RC_0LE0LF_1RD1LE_1RF1RA hub E dir -1 pat 11 freq 154 halts 59 noret 0 maxcross 442
+1RB---_0RC0RE_1RD1RF_1LE0LB_1RC0LD_1RC1RA hub D dir 1 pat 11 freq 1406 halts 1 noret 0 maxcross 8
+timeout: the monitored command dumped core
+1RB0RE_0RC0RF_1LD1RA_1RE0LD_0LB1RC_1LE--- TIMEOUT
+timeout: the monitored command dumped core
+1RB0LA_1RC---_0LD1RD_0RA0RE_0RF1RC_1LF0LA TIMEOUT
+1RB0RE_0RC1RE_1RD1LE_0LE---_1RA1LF_1RF0LC hub E dir -1 pat 10 freq 1237 halts 24 noret 0 maxcross 8
+1RB0LD_1RC0RF_0LD0LE_1RF1LC_0LB1LE_0RA--- hub C dir 1 pat 11 freq 1075 halts 22 noret 0 maxcross 10
+1RB1RD_1RC1LD_0LA1RA_1LE0RC_---1LF_0LA0LB hub A dir -1 pat 01 freq 750 halts 41 noret 0 maxcross 74
+1RB0LD_1RC0RB_1RD1RF_1LE0LD_1RB1LA_---0RE hub D dir 1 pat 11 freq 185 halts 0 noret 0 maxcross 56874
+1RB0LD_1RC0RB_1LA0RD_1LA0RE_1RF---_0LC0LF hub C dir 1 pat 10 freq 41 halts 2 noret 0 maxcross 350
+1RB1LD_1RC1RE_1LA0RA_1RC0LB_0LA1RF_---1RD hub B dir -1 pat 01 freq 1228 halts 31 noret 0 maxcross 10
+1RB0RC_1LC0RD_0LD0LC_1RE0LA_0RA0RF_0RD--- hub D dir -1 pat 00 freq 1029 halts 20 noret 0 maxcross 8
+1RB---_0RC0LA_1LD0RB_1LE0RF_1LF1LC_1LB0LD hub B dir -1 pat 11 freq 717 halts 1 noret 0 maxcross 32
+1RB0RC_1LC0RD_0LD0LC_1RE0LA_0RA0RF_0LC--- hub D dir -1 pat 00 freq 970 halts 20 noret 0 maxcross 8
+timeout: the monitored command dumped core
+1RB1LE_1LC0LF_1LA1RD_1LB0RD_0LC0LA_---1RA TIMEOUT
+1RB0LC_1LC0RD_1LF1LA_1LB1RE_1RB1LE_---0LE hub E dir -1 pat 11 freq 1277 halts 28 noret 0 maxcross 50
+1RB0LD_1RC1RB_1RD0RA_0LE1LF_---1LA_1LA0LC hub A dir -1 pat 10 freq 485 halts 18 noret 0 maxcross 44
+1RB---_0LC0LB_1RF0LD_1RE0RB_1LB0RC_0RD1RA hub C dir -1 pat 00 freq 1158 halts 23 noret 0 maxcross 8
+1RB1RE_1LC1RD_1LA1LC_0RA0RB_1RF0LE_1RA--- hub B dir 1 pat 01 freq 41 halts 0 noret 0 maxcross 98314
+1RB---_0RC0RF_0RD0RA_1RE0LB_1LF0LE_1RC0LE hub F dir -1 pat 10 freq 738 halts 89 noret 0 maxcross 888
+1RB0LA_0RC1RF_0LD1RE_1LA0RB_0RD---_1RA1RD hub A dir -1 pat 01 freq 28 halts 169 noret 0 maxcross 16
+1RB0RC_1RC1RA_1LD0RA_0LE1RA_---1LF_1RB0LF hub F dir -1 pat 01 freq 1500 halts 201 noret 0 maxcross 128
+1RB1LF_1RC1RF_0LD1RE_---1LC_0RB1RE_1LA0LE hub C dir 1 pat 10 freq 192 halts 184 noret 0 maxcross 10
+1RB---_1LC0RF_0RA0LD_1LE1LA_1RF0LF_0LC0RA hub E dir -1 pat 10 freq 33 halts 104 noret 0 maxcross 22
+1RB1LE_1LC1RC_1LA1RD_1LD0RB_0LC0LF_0LB--- hub A dir -1 pat 11 freq 618 halts 107 noret 0 maxcross 20
+1RB0LE_1RC0LD_1RD1RA_1RE0RB_0LA0RF_1LE--- hub D dir 1 pat 11 freq 733 halts 2 noret 0 maxcross 32
+1RB1RA_1RC0RE_0RD1LE_0LE---_1LF0LC_0RA1LC hub F dir -1 pat 11 freq 865 halts 40 noret 0 maxcross 8
+timeout: the monitored command dumped core
+1RB0LB_1RC1LC_1LD1RE_---0LA_1RE0RF_1RA0LF TIMEOUT
+1RB1RA_0RC1RC_1LD0LF_0LE1LE_1RA0LB_---0LC hub E dir -1 pat 11 freq 1529 halts 90 noret 0 maxcross 5
+1RB---_0RC0LA_1LD0RB_1LE1LD_1LF0LC_1LB1RE hub B dir -1 pat 11 freq 422 halts 0 noret 0 maxcross 64
+1RB0LB_1LC1RE_1LA1LD_0RB1LF_1LA0RC_---1LC hub C dir 1 pat 01 freq 1242 halts 57 noret 0 maxcross 10
+1RB1RF_1RC0RA_1LD1RB_1LE0LD_0RA0LB_0RB--- hub C dir 1 pat 11 freq 80 halts 59 noret 0 maxcross 227948
+1RB0RB_1RC0LE_1LD1LA_---0LC_1RF1LE_1RA0RA hub C dir 1 pat 11 freq 145 halts 44 noret 0 maxcross 298
+1RB1LE_1LB1LC_1RD0LE_---0RB_1RF1LA_0RA0RD hub E dir -1 pat 11 freq 273 halts 44 noret 0 maxcross 194
+1RB0RD_1LC1RE_0LD1LC_1RA0LA_1RF0RC_---1RA hub C dir -1 pat 11 freq 58 halts 104 noret 0 maxcross 24
+1RB0LC_0RC0RB_1LD0RE_0LE0LF_1LA0LB_0LC--- hub C dir 1 pat 00 freq 1241 halts 20 noret 0 maxcross 8
+1RB1RA_1LC0RA_1LD0LC_0LE0LB_1LF1RF_1LA--- hub B dir 1 pat 10 freq 608 halts 43 noret 0 maxcross 208
+1RB0RB_1RC1RA_0LD1LC_0RA1LE_1LF0LC_---1LA hub C dir 1 pat 11 freq 1044 halts 83 noret 0 maxcross 24
+1RB0LC_0RC0RF_1RD0RE_1LE0RA_0LA0LE_1LD--- hub A dir -1 pat 00 freq 1164 halts 20 noret 0 maxcross 8
+timeout: the monitored command dumped core
+1RB1LE_1RC0RB_1RD1LF_1LA0LC_1LD0LA_---0RE TIMEOUT
+1RB1RF_1LC1LF_---1LD_1LE0RA_1RE1LB_1RD0LD hub F dir -1 pat 11 freq 631 halts 0 noret 0 maxcross 10
+1RB0RA_1LC0RC_1LF0RD_1RA1LE_0LC---_1LD0LA hub C dir -1 pat 01 freq 542 halts 12 noret 0 maxcross 24
+1RB---_1RC1LE_0RD0RF_0RE0LA_1LF0LB_1LA1LD hub D dir 1 pat 01 freq 274 halts 160 noret 0 maxcross 34
+1RB1LD_1LC0RE_1LA0LD_0LB0LE_0RB0LF_1RE--- hub B dir 1 pat 01 freq 1909 halts 107 noret 0 maxcross 12
+1RB1RF_1LC0RE_1LE1LD_1RE0LC_1RA1RA_1RD--- hub B dir 1 pat 11 freq 54 halts 39 noret 0 maxcross 36
+1RB1RF_1LC0RD_1RE0LD_0RE0LF_0LB0RA_0LC--- hub B dir 1 pat 10 freq 23 halts 110 noret 0 maxcross 40
+1RB0LC_0RC0RB_1LD0RE_0LE0LF_1LA0LB_0RB--- hub C dir 1 pat 00 freq 994 halts 20 noret 0 maxcross 8
+1RB1LD_1RC0RA_1LA1RE_0LA0LB_0RB1RF_---1RD hub A dir -1 pat 01 freq 757 halts 96 noret 0 maxcross 38
+1RB---_0RC0LF_1LD0RE_1RC0LB_1RD1RA_1LB0LC hub C dir 1 pat 11 freq 552 halts 0 noret 0 maxcross 16
+1RB0RA_0RC0LE_0LD1RA_1LB0RF_0LD1LC_1RD--- hub C dir 1 pat 01 freq 1243 halts 69 noret 0 maxcross 24
+timeout: the monitored command dumped core
+1RB---_1LC0RB_0LD0LC_1RE1RB_1RD1LF_1LA0LE TIMEOUT
+1RB0RA_1LC0RA_0LD0LC_1RD1RE_1LF0LE_---0LB hub B dir 1 pat 10 freq 1315 halts 0 noret 0 maxcross 62
+1RB0LE_1LC0RD_0RA1LD_0LC1RA_1LF1LA_---1LA hub A dir -1 pat 11 freq 1889 halts 129 noret 0 maxcross 78
+1RB1LA_0LC0RC_1LE1RD_1RE1RC_1LF0LA_---1LE hub E dir 1 pat 11 freq 774 halts 30 noret 0 maxcross 200
+1RB0RE_1LC0LB_1RD0LB_1RF0LA_1RC---_0RA0LD hub B dir 1 pat 10 freq 548 halts 1 noret 0 maxcross 150
+1RB0RA_1LC0RE_0LD0LB_1LA1LF_1RA0LF_1LC--- hub A dir -1 pat 10 freq 595 halts 20 noret 0 maxcross 110
+1RB0LA_0RC---_1RD0LE_0LC0RE_1RF0RB_1LA1RD hub F dir 1 pat 10 freq 46 halts 0 noret 2 maxcross 641166
+1RB1LF_1LC0RD_---1LD_1RB1RE_1LA0LB_0LA0LE hub E dir 1 pat 10 freq 1408 halts 8 noret 0 maxcross 22
+1RB1RF_1RC0RF_0RD0LC_1LE1RA_1LC---_1RB0RE hub D dir 1 pat 01 freq 48 halts 231 noret 0 maxcross 66036
+1RB1LF_1LC1RB_1LE1LD_1LB0RD_1LF---_1LA0LA hub A dir -1 pat 11 freq 1152 halts 6 noret 0 maxcross 156
+1RB1RC_1LC0RC_0RA0LD_0LE---_0LF1LD_1LC1LE hub C dir -1 pat 10 freq 2134 halts 129 noret 0 maxcross 2
+1RB0LC_1LC0RE_1LD1LB_1LA1LD_1RF0RA_---1RE hub A dir -1 pat 11 freq 1211 halts 20 noret 0 maxcross 6
+1RB1RD_0LC1RA_1LA1LC_1RA1LE_1RF0LD_---0RE hub B dir 1 pat 11 freq 124 halts 57 noret 0 maxcross 80
+1RB1LF_0RC1RD_1LA1LD_1LE0RA_---1LC_0LA1LA hub A dir -1 pat 11 freq 1359 halts 25 noret 0 maxcross 8
+1RB1RE_1RC0RF_0LD---_1LE1LD_1RA0LB_0RE1RF hub E dir -1 pat 11 freq 475 halts 32 noret 0 maxcross 40
+1RB0RF_1RC0RA_1LD1RB_1LE0LD_1LB0LB_0RB--- hub C dir 1 pat 11 freq 53 halts 112 noret 1 maxcross 397838
+1RB0LE_0RC---_1RD0LA_1RE0RA_1LC0LF_0RC1LC hub D dir 1 pat 10 freq 735 halts 0 noret 0 maxcross 26
+1RB0LE_0LC0RA_1LE0RD_0RB---_0LF0LD_1LA0LF hub A dir -1 pat 10 freq 48 halts 1 noret 0 maxcross 22
+1RB0LB_0LC0RD_1LA1LB_0RE---_0RF1RD_1RB1RE hub B dir 1 pat 10 freq 1558 halts 129 noret 0 maxcross 2
+1RB0LC_1RC0RA_1LA0LD_1LE0RB_1RB1LF_0LA--- hub A dir -1 pat 10 freq 1373 halts 1 noret 0 maxcross 46
+timeout: the monitored command dumped core
+1RB---_1LC0RF_1LD0LC_0RE0LF_0RD1LA_1RB0LE TIMEOUT
+1RB0LD_1RC1RE_1LA0LD_1LB1LC_0RA1RF_1RA--- hub A dir -1 pat 11 freq 950 halts 156 noret 0 maxcross 4
+1RB1RF_1LC1RD_1LA1LC_1RA0RE_1RD1LA_---0LE hub A dir -1 pat 11 freq 1162 halts 81 noret 0 maxcross 12
+1RB0RE_1LC0LE_---1LD_1LE1LB_1RA0LF_0RD1LA hub D dir -1 pat 11 freq 428 halts 69 noret 0 maxcross 112
+timeout: the monitored command dumped core
+1RB0LB_1RC0LD_0LA1RD_1LC1LE_1LF0RE_1LD--- TIMEOUT
+1RB1LF_1RC1LD_1LB1LE_1LE0LD_0LA0RE_1RD--- hub A dir -1 pat 01 freq 721 halts 34 noret 0 maxcross 192
+1RB1RE_0LC0LF_0LA0LD_1LE1LC_1RA0LB_---0RE hub E dir -1 pat 10 freq 755 halts 53 noret 0 maxcross 90
+1RB1RF_1LC0RE_1RD0LC_0LB0RA_1LD1RD_1RB--- hub B dir -1 pat 01 freq 1261 halts 60 noret 0 maxcross 6
+1RB1RF_1LC0LB_1RE0LD_1LB0RF_0RA0RC_1RE--- hub B dir 1 pat 10 freq 596 halts 20 noret 0 maxcross 110
+1RB1LA_1LC0RA_0LF0LD_1RE1LD_1RE0RB_---0LC hub B dir 1 pat 01 freq 166 halts 129 noret 0 maxcross 374
+1RB1RC_1LC0LE_1RD1RC_1LB0RA_---0LF_1RD1LF hub D dir 1 pat 11 freq 752 halts 126 noret 0 maxcross 190
+timeout: the monitored command dumped core
+1RB1RA_1LC0RC_---0LD_0LE0RF_1RE0RA_0LF1LB TIMEOUT
+1RB0LD_1RC1RE_1LA0RA_1LE1LC_1RF1RC_---1RA hub C dir 1 pat 11 freq 861 halts 0 noret 0 maxcross 10
+1RB1RA_0LC1RF_0LD1LD_1LE1LC_0RB0RA_---1RE hub B dir 1 pat 11 freq 2121 halts 123 noret 0 maxcross 6
+1RB1RA_1RC---_1RD0LD_1LE1RF_0RA1LD_0RC0LC hub E dir -1 pat 11 freq 145 halts 142 noret 0 maxcross 166
+1RB0LE_0LC0RB_1RD1LD_1RA1LF_0LB1LE_---1LB hub B dir -1 pat 01 freq 29 halts 0 noret 1 maxcross 674592
+1RB0RE_1LC1RA_1LD0LC_1LA0LA_1RA0RF_0RA--- hub B dir 1 pat 11 freq 64 halts 112 noret 1 maxcross 397838
+1RB0RF_1LC1LF_1RD1LC_---1RE_0RC1RF_1RA0LB hub B dir 1 pat 11 freq 70 halts 22 noret 1 maxcross 16390
+1RB0RF_0LC1LB_1RD1LA_1RE0LC_0RA1RD_---0RC hub C dir -1 pat 01 freq 437 halts 50 noret 0 maxcross 24
+1RB1RA_1LC0LF_1RA1LD_1LB1LE_1LC0LC_---0RA hub A dir 1 pat 11 freq 704 halts 25 noret 3 maxcross 5376
+1RB1LC_1LA1LD_1LD0LC_0LE0RD_1RA1LF_1RC--- hub E dir -1 pat 01 freq 742 halts 34 noret 0 maxcross 192
+1RB1RF_0RC0LE_1RD0RF_1LB---_1LB1LE_1RA0LC hub B dir -1 pat 10 freq 356 halts 35 noret 0 maxcross 46
+1RB---_1RC0LF_1RD1RD_1RE1RA_1LF0RC_1LC1LB hub E dir 1 pat 11 freq 60 halts 39 noret 0 maxcross 36
+1RB0LE_1LC0RE_0RA0LD_1LA0LF_0LC0RA_0RE--- hub A dir -1 pat 10 freq 46 halts 0 noret 0 maxcross 54
+1RB0LC_1LA0RD_1RA0LA_1RE1RD_1RA1RF_1LC--- hub C dir -1 pat 01 freq 4413 halts 96 noret 0 maxcross 4
+1RB1RD_1LC1RA_---1LD_1LE0RA_1LF0LE_0RB0LB hub B dir 1 pat 10 freq 965 halts 45 noret 0 maxcross 162
+1RB1RE_1LC0RC_1RA1LD_1RB0LA_0LC1RF_---1RD hub D dir -1 pat 11 freq 1224 halts 40 noret 0 maxcross 36
+1RB0LC_1RC0RA_1LA0LD_1LE0RB_1LC1LF_0LA--- hub A dir -1 pat 10 freq 1612 halts 1 noret 0 maxcross 50
+1RB0RC_1LC0RD_0LD0LC_1RE0LA_0RA0RF_0RA--- hub D dir -1 pat 00 freq 1130 halts 24 noret 0 maxcross 8
+1RB0LA_1RC---_1RD1RA_1LE1RF_1LC1LE_0RC0RD hub D dir 1 pat 01 freq 31 halts 0 noret 0 maxcross 98314
+1RB0RE_1LC0RA_1LD0LC_0LE0LB_1RA1RF_0LC--- hub E dir -1 pat 01 freq 764 halts 117 noret 0 maxcross 8
+1RB1RA_1LC0RB_1LE0LD_0LB1LD_0RA0LF_---0RE hub A dir 1 pat 11 freq 617 halts 48 noret 0 maxcross 6
+1RB0LD_0RC1RA_1RD1RE_1LA0LE_0RA0RF_1RC--- hub C dir 1 pat 01 freq 550 halts 0 noret 0 maxcross 12
+1RB0LE_1RC0RE_1RD0RA_1RE1LC_0LA0RF_1LE--- hub A dir -1 pat 01 freq 414 halts 33 noret 0 maxcross 24
+1RB0RE_1LC1LD_0RA0LD_1LB0LA_1RF1RA_---1LB hub C dir -1 pat 11 freq 2347 halts 49 noret 0 maxcross 8
+1RB0LB_1LC0RE_1LA1LD_0LC---_0RB0RF_1RE1RB hub B dir 1 pat 10 freq 1906 halts 129 noret 0 maxcross 6
+1RB---_0RC0LA_1LD0RB_1LE0LF_1RC1LF_0LC0LB hub C dir 1 pat 01 freq 1596 halts 107 noret 0 maxcross 12
+1RB---_0RC1RD_1LA0LA_1LE0RB_1LF1LE_1LC0LD hub D dir 1 pat 11 freq 759 halts 71 noret 0 maxcross 12
+1RB0RF_1LC0RC_0LD1LC_1RE1LB_1RF---_1LE1RA hub C dir -1 pat 11 freq 758 halts 54 noret 0 maxcross 20
+1RB0LD_1LC0RA_1RA1LB_1LA1LE_1RF0LC_---0RE hub A dir -1 pat 10 freq 990 halts 19 noret 0 maxcross 40
+1RB0RB_1LC1RA_1LF0LD_0LE1LD_1LA1LC_---1LA hub B dir 1 pat 11 freq 1026 halts 43 noret 0 maxcross 8
+1RB1RE_1RC0RF_0LD---_1LE1LD_1RA0LB_0RE0RF hub E dir -1 pat 11 freq 465 halts 38 noret 0 maxcross 40
+1RB1RA_0LC0RE_1LF1LD_1LA0LA_1LC1RB_---1LC hub B dir 1 pat 11 freq 251 halts 26 noret 0 maxcross 12
+1RB1RC_1LC0RE_1LD0LB_1RA1LC_1RA0RF_---1RE hub D dir -1 pat 11 freq 887 halts 74 noret 0 maxcross 20
+1RB0LC_1RC1RA_0RD1LE_1RE1RF_1LC0RB_---1RD hub D dir 1 pat 01 freq 739 halts 124 noret 0 maxcross 20
+1RB1LA_1LC0RE_---0LD_1LA0LF_1RA1RE_1LA0LB hub A dir 1 pat 11 freq 252 halts 104 noret 0 maxcross 84
+1RB0LE_0LC0RF_1LD1LC_1RA0RD_0LA1LA_1RD--- hub A dir 1 pat 10 freq 781 halts 2 noret 0 maxcross 108
+1RB0RE_0LC1LE_0RD1LD_1RA1LF_1LC0RA_0LB--- hub B dir 1 pat 10 freq 800 halts 109 noret 0 maxcross 82
+1RB0RB_1LC1RE_1LF0LD_1RA1LD_1RC1RB_---1LC hub C dir 1 pat 11 freq 1123 halts 43 noret 0 maxcross 200
+1RB0RC_1LC0LD_1RA0LB_1LE0RA_1RD1LF_0LC--- hub C dir -1 pat 10 freq 1216 halts 1 noret 0 maxcross 90
+1RB0LD_0LB1RC_0RD---_1RE0RF_1LF0RA_0LA0LF hub A dir -1 pat 00 freq 1073 halts 24 noret 0 maxcross 12
+timeout: the monitored command dumped core
+1RB0LA_0RC1LF_0RD0LA_1LD0LE_1RB1LF_---1LA TIMEOUT
+1RB1LE_1RC1LD_1RD0LF_0LA0RD_---1LB_0LD1LF hub A dir -1 pat 00 freq 26 halts 0 noret 1 maxcross 609056
+1RB1RA_0LC0RA_1LF0LD_1LE0RC_1LB1LD_1RB--- hub B dir 1 pat 10 freq 354 halts 35 noret 0 maxcross 46
+timeout: the monitored command dumped core
+1RB1RA_1RC0RE_1RD1LB_0LE0RF_1RA0LD_1LD--- hub C dir 1 pat 11 freq 430 halts 1 noret 0 maxcross 76
+1RB1LC_0RC0RB_1LD0LA_1LE---_1LF0LA_1LA0LB TIMEOUT
+1RB1RA_1LC0RB_1LD0LB_1RA0LE_---1LF_1LB0LA hub A dir 1 pat 11 freq 875 halts 169 noret 0 maxcross 10
+1RB---_0RC0LA_1LD0RB_1LE0LB_1LF0LC_1LB1RE hub B dir -1 pat 11 freq 415 halts 0 noret 0 maxcross 86
+1RB0LD_0LC0RE_1LA0RD_0RB0LF_1RC1LA_0RB--- hub C dir 1 pat 10 freq 46 halts 103 noret 0 maxcross 24
+1RB0RF_0LC1RE_---1LD_1LE0LB_0RF0LD_1RD1RA hub D dir 1 pat 10 freq 957 halts 41 noret 0 maxcross 60
+1RB1LC_1LA1RE_0RD0LA_---1LB_1LD0RF_0RE1RB hub A dir -1 pat 11 freq 52 halts 157 noret 0 maxcross 24
+1RB0LC_0RC0RB_1LD0RE_0LE0LF_1LA0LB_1LA--- hub C dir 1 pat 00 freq 994 halts 21 noret 0 maxcross 8
+1RB1RA_1LC0RD_1LD1LB_1LE0LF_0RA---_0LB1RE hub D dir -1 pat 11 freq 291 halts 2 noret 0 maxcross 258
+1RB1RD_1LC0LE_1RA0LB_1RA1RF_0RA0RC_1RE--- hub B dir 1 pat 11 freq 1408 halts 1 noret 0 maxcross 8
+1RB0RF_1LC1RF_1RA0LD_0LC0RE_1LD---_0RC0RD hub C dir -1 pat 01 freq 1479 halts 107 noret 0 maxcross 12
+1RB0LE_1RC1RB_1RD0RA_0RE---_1LF1LA_1LA1LF hub A dir -1 pat 11 freq 971 halts 83 noret 0 maxcross 6
+1RB0LE_0RC0RA_1LC1RD_0LB0LE_1LA0LF_1LE--- hub A dir -1 pat 10 freq 1934 halts 6 noret 0 maxcross 6
+1RB0RC_1LC0RD_0LD0LC_1RE0LA_0RA0RF_0LA--- hub D dir -1 pat 00 freq 1176 halts 20 noret 0 maxcross 8
+timeout: the monitored command dumped core
+1RB1LA_1LC1RD_1LA0LC_1RE0RB_1RB0RF_0RB--- TIMEOUT
+1RB0RE_1LC0RE_1LA1LD_0LB1LF_1RC1RA_1LB--- hub A dir 1 pat 10 freq 950 halts 22 noret 0 maxcross 4
+1RB0LC_0RC0RB_1LD0RE_0LE0LF_1LA0LB_0RE--- hub C dir 1 pat 00 freq 1169 halts 20 noret 0 maxcross 8
+1RB1LA_1RC1RE_1RD0RD_1LA1RC_1RF0LE_1RA--- hub D dir 1 pat 11 freq 1149 halts 14 noret 0 maxcross 156
+1RB0RA_1RC1RD_1LD1LB_0RF1LE_1LE0LC_---1RA hub D dir -1 pat 10 freq 876 halts 32 noret 0 maxcross 236
+1RB0LE_1LC0RE_0RA0LD_1LA1LF_0LC0RA_0LE--- hub A dir -1 pat 10 freq 36 halts 0 noret 0 maxcross 40
+1RB0LC_1RC1RA_1RD0RF_0LE---_1LA1LE_0RA1RF hub A dir -1 pat 11 freq 421 halts 32 noret 0 maxcross 40
+1RB0LD_1RC0RD_1LA0RC_1RE1LB_1LF0LA_---0LE hub B dir -1 pat 10 freq 770 halts 152 noret 0 maxcross 32
+1RB0LC_0RC0RB_1LD0RE_0LE0LF_1LA0LB_1LC--- hub C dir 1 pat 00 freq 1179 halts 21 noret 0 maxcross 8
+1RB1LE_0RC0RB_1RD1RF_1LA0LE_0LD0LB_---0RD hub A dir -1 pat 10 freq 40 halts 64 noret 0 maxcross 22
+1RB0RA_0RC0LE_1LD1RF_1LB1RD_1LD1LE_---1RA hub B dir -1 pat 11 freq 31 halts 38 noret 2 maxcross 367264
+1RB1RF_1RC0LD_1LB1RA_1RE1LE_0RC0LB_0RB--- hub C dir 1 pat 11 freq 979 halts 7 noret 0 maxcross 50
+1RB1LC_1LA0RD_0LB1LF_1RE1LC_1LC0RB_0LA--- hub A dir -1 pat 10 freq 928 halts 3 noret 0 maxcross 58
+1RB0LF_0RC0LC_1LA1LD_1RE1LC_---1RA_0LC0RD hub C dir 1 pat 01 freq 1228 halts 18 noret 0 maxcross 16
+1RB0RE_1RC0RF_1LD1RA_1LB1LD_1RA1LB_---0LD hub B dir -1 pat 11 freq 1155 halts 81 noret 0 maxcross 12
+1RB0LE_1LC0RE_0RA0LD_1LA1LF_0LC0RE_0LA--- hub A dir -1 pat 10 freq 41 halts 0 noret 10 maxcross 742254
+1RB0LE_1LC0RE_0RA0LD_1LA1LF_0LC0RA_0LB--- hub A dir -1 pat 10 freq 36 halts 0 noret 0 maxcross 40
+1RB0LB_1RC1LD_1LD0RD_1LE0RC_1LF---_0LA1RF hub C dir 1 pat 00 freq 694 halts 88 noret 0 maxcross 30
+1RB1LC_1RC0RF_1RD0LB_1RE0LD_1LF---_0RA1LA hub A dir -1 pat 11 freq 719 halts 22 noret 0 maxcross 18
+1RB0LE_1RC1RB_1LD0RA_1LA1LC_0LC0LF_0RB--- hub C dir 1 pat 11 freq 542 halts 10 noret 0 maxcross 42
+1RB0RC_1LC0RD_0LD0LC_1RE0LA_0RA0RF_1LB--- hub D dir -1 pat 00 freq 1299 halts 20 noret 0 maxcross 8
+1RB0LC_0RC0RB_1LD0RE_0LE1LF_1LA0LB_1LD--- hub C dir 1 pat 00 freq 1013 halts 23 noret 0 maxcross 10
+1RB1RE_1LC0RA_1LD1LB_1LE0LF_1LA0LB_1LB--- hub A dir -1 pat 11 freq 468 halts 0 noret 0 maxcross 30
+timeout: the monitored command dumped core
+1RB1RF_1LC1RE_0LD0LC_1RD0RB_1RA0RB_1RA--- TIMEOUT
+1RB---_0RC0RD_1LD0RF_0LE0LC_1RA0LC_1RC0RA hub C dir 1 pat 10 freq 1283 halts 4 noret 0 maxcross 38
+1RB0LC_1LA0RE_0LD0LB_1RA1LD_0RC1RF_0RA--- hub B dir 1 pat 11 freq 873 halts 1 noret 0 maxcross 18
+1RB1LD_0RC0RF_1LC0LA_0LE1LD_1LA---_0RB0LF hub A dir -1 pat 10 freq 155 halts 38 noret 0 maxcross 252
+1RB---_1RC0LD_0LB0RE_1LB1LC_1RD1RF_1RD1RA hub B dir -1 pat 10 freq 223 halts 96 noret 0 maxcross 12
+1RB1LF_1LC0RD_0LD0LC_1RE0LA_0RA0RC_0RE--- hub D dir -1 pat 00 freq 1157 halts 1 noret 0 maxcross 8
+1RB1RE_1LC0RA_---1LD_1LA0LF_0LB0LC_1RB0LB hub B dir 1 pat 10 freq 415 halts 63 noret 0 maxcross 52
+1RB0LE_1LC0RA_1RD0RC_1LA0LD_1LB0LF_1LC--- hub A dir -1 pat 10 freq 606 halts 5 noret 0 maxcross 248
+1RB0LA_0LC0RA_1LA1LD_1LC0LE_1RF0LF_0RB--- hub E dir -1 pat 01 freq 552 halts 1 noret 0 maxcross 18
+1RB0LF_1LC1RA_0RD1LB_0LA0RE_1RC1RB_---0LD hub C dir 1 pat 10 freq 503 halts 128 noret 0 maxcross 32
+1RB0LC_0RC0RF_1RD0RE_1LE0RA_0LA0LE_1RE--- hub A dir -1 pat 00 freq 1180 halts 20 noret 0 maxcross 8
+1RB1RD_0LC1RA_1RA1LC_0RB1LE_1RF0LD_---0RE hub E dir -1 pat 10 freq 130 halts 195 noret 0 maxcross 644
+1RB0LC_0RC0RB_1LD0RE_0LE0LB_1LA1RF_0LD--- hub C dir 1 pat 00 freq 1193 halts 1 noret 0 maxcross 8
+1RB0LE_1LC0RE_0RA0LD_1LA1LF_0LC0RE_0LC--- hub A dir -1 pat 10 freq 46 halts 0 noret 10 maxcross 1368862
+1RB0LE_1RC0RF_0RD0RB_1RE0RC_1LA0LA_1RA--- hub E dir 1 pat 10 freq 1012 halts 1 noret 0 maxcross 114
+timeout: the monitored command dumped core
+1RB0RF_1LC1RE_0LD0LC_1RD0RB_1RA0RB_0LC--- TIMEOUT
+1RB1RD_1LC0RD_0LE1RD_1RA0RB_---1LF_1RA0LF hub F dir -1 pat 00 freq 1506 halts 174 noret 0 maxcross 96
+1RB1RA_1LC1LD_1LD0LB_1RE0RF_---1RD_1RA1RB hub A dir 1 pat 11 freq 103 halts 35 noret 0 maxcross 214
+1RB0LC_1LA1RF_1LD0LE_1RE0RA_1LC0RD_0RE--- hub E dir 1 pat 10 freq 1431 halts 1 noret 0 maxcross 90
+1RB0RE_1LC0RA_0LD1LB_1LA1LF_0LB0RD_0LB--- hub A dir -1 pat 10 freq 599 halts 0 noret 0 maxcross 24
+1RB0LE_0RC0RA_1RD1RB_0LA0RB_1LF---_1LD1LF hub A dir -1 pat 01 freq 913 halts 4 noret 0 maxcross 8
+1RB0LC_0RC0RB_1LD0RE_0LE1LF_1LA0LB_0RE--- hub C dir 1 pat 00 freq 1195 halts 24 noret 0 maxcross 12
+1RB0RB_1LC1RA_1LF0LD_0LE1LD_1RA1LC_---1LA hub B dir 1 pat 11 freq 1034 halts 41 noret 0 maxcross 8
+timeout: the monitored command dumped core
+1RB1LD_1RC0RB_1LA1LE_1LC0LA_1LF0RD_0LB--- TIMEOUT
+1RB0RF_1LC1RD_1LA1LC_1RA1RE_0RB0LD_---0LC hub A dir 1 pat 11 freq 604 halts 7 noret 0 maxcross 278
+1RB0LC_1LC0RB_0LE1LD_1LB1LA_0RA1LF_0LA--- hub B dir 1 pat 00 freq 28 halts 71 noret 0 maxcross 12
+timeout: the monitored command dumped core
+1RB0RF_1LC1RE_0LD0LC_1RD0RB_1RA0RB_1RC--- TIMEOUT
+1RB0RD_1LC0RA_1LF1LD_0RE0LC_---1LB_1RB1RC hub C dir -1 pat 01 freq 902 halts 114 noret 0 maxcross 14
+1RB0LC_0LC0RF_1RD1LC_0RA1LE_---0LD_1LF1LA hub D dir -1 pat 01 freq 1427 halts 8 noret 0 maxcross 8
+1RB1RF_1RC0RA_1LD1RE_1LE0LE_0RA0LD_0RB--- hub B dir 1 pat 10 freq 144 halts 0 noret 0 maxcross 948
+1RB1RF_1RC0RE_1LD0RB_1RE0LC_1RA0LE_0RC--- hub C dir 1 pat 10 freq 1410 halts 2 noret 0 maxcross 86
+1RB0RE_0RC---_1LD1LE_1LE1LD_1RF0LC_1RA1RF hub E dir -1 pat 11 freq 929 halts 83 noret 0 maxcross 6
+1RB0RA_1LC0RD_---0LD_1LE1LF_1RA1LB_1RC0LD hub D dir -1 pat 01 freq 797 halts 188 noret 0 maxcross 184
+1RB1LC_1LA0RD_1LB1LF_1LE1RE_0LA0RB_0LB--- hub A dir -1 pat 11 freq 914 halts 7 noret 0 maxcross 50
+1RB1LE_0LC0RF_1RD0LB_1RE1RD_1RA0RC_1LB--- hub C dir -1 pat 01 freq 423 halts 13 noret 0 maxcross 26
+1RB1LC_1RC0LF_0LD0RC_1RA1LE_---1LA_0LC1LF hub C dir -1 pat 01 freq 28 halts 0 noret 1 maxcross 674592
+1RB0RB_0LC1RA_1RD1LC_1LA1LE_1LF0LD_---0LA hub B dir 1 pat 11 freq 1374 halts 40 noret 0 maxcross 8
+timeout: the monitored command dumped core
+1RB---_1LC0LD_0RF0LD_0LE0RA_0LC1RA_1RC1RD TIMEOUT
+1RB1LA_1LA0RC_1RD1RC_1LE0RC_---0LF_1LE0LA hub C dir 1 pat 01 freq 275 halts 126 noret 0 maxcross 188
+1RB---_1RC1RE_1LD0LE_1RF0LC_0RD0RA_0RB1RD hub B dir 1 pat 01 freq 608 halts 0 noret 0 maxcross 12
+1RB0LC_0RC1RF_1RD0RE_1LE0RA_0LA0LE_1RB--- hub A dir -1 pat 00 freq 1025 halts 23 noret 0 maxcross 10
+1RB0LF_0RC1RD_0LD0RA_1RC0RE_1RF---_1LA0LB hub F dir 1 pat 10 freq 1168 halts 1 noret 0 maxcross 26
+timeout: the monitored command dumped core
+1RB0LA_1RC---_1RD1RA_0RE1LC_1LF0RF_1LD0RC TIMEOUT
+1RB0LC_1RC0RC_1LD0RB_1LA0LE_1LD1LF_1LD--- hub C dir 1 pat 10 freq 1620 halts 103 noret 0 maxcross 4
+1RB0LF_1LC1RC_0RA0LD_0LE1RE_0RF0LC_1RC--- hub B dir 1 pat 10 freq 47 halts 2 noret 0 maxcross 48
+1RB0RF_0LC---_1LD1LC_1RE0LA_1RA1RD_0RD1RF hub D dir -1 pat 11 freq 548 halts 32 noret 0 maxcross 40
+1RB---_1RC1RF_1LD1RA_1LB0LE_1LF1LF_0RB0LD hub B dir -1 pat 10 freq 1409 halts 90 noret 0 maxcross 7
+timeout: the monitored command dumped core
+1RB1RA_0LC0RF_1LD1LC_1RE1LB_---0RA_1RF0RD TIMEOUT
+1RB0RD_1LC0RA_1LA0LB_1RE0LC_1LC1RF_0RB--- hub B dir 1 pat 10 freq 932 halts 1 noret 0 maxcross 46
+1RB0RA_0RC0RE_1LD1LF_1LE0LC_1RA0LD_0RA--- hub C dir 1 pat 01 freq 765 halts 117 noret 0 maxcross 8
+1RB0RC_1LC0LD_1RA0LB_1LE0RA_1RA1LF_0LC--- hub C dir -1 pat 10 freq 918 halts 1 noret 0 maxcross 46
+1RB0RB_1LB0LC_1RD1LC_1RE0RA_0RF1RA_---1LB hub B dir 1 pat 11 freq 865 halts 2 noret 0 maxcross 114
+1RB0RF_1LC0RD_1LA0LD_1LE0RA_0LB---_0LB1RB hub A dir -1 pat 11 freq 771 halts 0 noret 0 maxcross 24
+1RB0RC_0LA0RA_0LD0RA_1LE---_0LF1LB_1LA1LD hub A dir -1 pat 10 freq 469 halts 16 noret 0 maxcross 250
+1RB1RE_1LC0RA_1RD0LB_1LB1RC_1LF0RD_---0LE hub B dir 1 pat 10 freq 872 halts 19 noret 0 maxcross 40
+1RB---_0RC1RA_1RD1RF_1LE0LF_1RB0LD_0RE0LC hub C dir 1 pat 01 freq 581 halts 4 noret 0 maxcross 28
+1RB1RF_1RC1LC_1LD0LE_---1LE_1RF0LB_0RA1RE hub E dir -1 pat 01 freq 443 halts 63 noret 0 maxcross 30
+1RB1LB_1LC1LA_1RD0LB_1RA1RE_1RF0RD_---1RD hub B dir -1 pat 11 freq 806 halts 134 noret 0 maxcross 4
+1RB1RF_1LC0LF_1RD0LB_0RA1RE_1RD---_0RC0LA hub B dir 1 pat 10 freq 600 halts 1 noret 0 maxcross 24
+1RB0LF_1RC1RA_0RD0RB_1LE---_0LA1LE_1RD1LA hub A dir -1 pat 01 freq 209 halts 91 noret 0 maxcross 14
+1RB0LC_1RC1RA_0LD0LF_0LB0LE_1LA1LD_---0RA hub A dir -1 pat 10 freq 902 halts 53 noret 0 maxcross 90
+1RB1LD_1RC1RE_0LA1LB_0LD1LC_1RF0RA_---0RC hub A dir -1 pat 01 freq 911 halts 21 noret 0 maxcross 8
+1RB1LD_1LC0RD_0LA0RB_0LE1LF_1RF0LC_0RB--- hub E dir -1 pat 01 freq 47 halts 8 noret 17 maxcross 1253558
+1RB0LA_1RC0RE_0LD0RF_1LA1LD_0RA1RE_---0LC hub A dir -1 pat 11 freq 664 halts 48 noret 0 maxcross 6
+1RB0RF_1RC0RD_1LD1LB_1RE0LC_1RA1RD_1RD--- hub C dir 1 pat 11 freq 450 halts 0 noret 0 maxcross 30
+timeout: the monitored command dumped core
+1RB1LE_0LC0LB_1RD1LC_1RD1RA_1RF0LA_---1RE TIMEOUT
+1RB1RD_1LC0RF_1LD0LB_1RE0RB_---1RA_0LA1RC hub F dir 1 pat 00 freq 486 halts 20 noret 0 maxcross 112
+1RB0RD_1LC0RA_1LA0LB_1RE0LC_1RA1RF_0RB--- hub B dir 1 pat 10 freq 1254 halts 1 noret 0 maxcross 50
+1RB0LC_0RC0RB_1LD0RE_0LE0LF_1LA0LB_0LE--- hub C dir 1 pat 00 freq 994 halts 24 noret 0 maxcross 8
+1RB0LC_0RC0RF_1RD0RE_1LE0RA_0LA0LE_0RA--- hub A dir -1 pat 00 freq 962 halts 20 noret 0 maxcross 8
+1RB0RA_1RC0RF_0RD1LE_0LE---_1LF1LE_1RA0LC hub E dir -1 pat 10 freq 476 halts 140 noret 21 maxcross 458
+1RB0LC_0RC1RF_1RD0RE_1LE0RA_0LA0LE_0RB--- hub A dir -1 pat 00 freq 1012 halts 23 noret 0 maxcross 8
+1RB0RB_1LC0LF_1RD0LB_1RE1RC_0RA---_1LA1RE hub B dir 1 pat 10 freq 866 halts 5 noret 0 maxcross 40
+1RB0LD_0RC---_1LD0RF_0LE0RA_0RA1LF_0LA1LB hub A dir -1 pat 01 freq 45 halts 8 noret 19 maxcross 590798
+1RB0LC_0RC0RF_1RD0RE_1LE0RA_0LA0LE_0LE--- hub A dir -1 pat 00 freq 1006 halts 20 noret 0 maxcross 8
+1RB0RC_1LC0RD_0LD0LC_1RE0LA_0RA1RF_1RE--- hub D dir -1 pat 00 freq 978 halts 23 noret 0 maxcross 10
+1RB0RF_1RC1LB_1LD1RE_1LB0LD_1RF0RC_1RA--- hub C dir 1 pat 11 freq 31 halts 34 noret 0 maxcross 254
+timeout: the monitored command dumped core
+1RB1RA_1LC1RE_---0LD_1LE1LD_0RA0LF_1LF0LB TIMEOUT
+1RB0LE_0RC0RD_1LC0RB_0RE1RD_1LF1LE_0LA--- hub A dir -1 pat 01 freq 203 halts 199 noret 0 maxcross 104
+1RB0RC_1LC0LD_1RA0LB_1LE0RA_1LB1LF_0LC--- hub C dir -1 pat 10 freq 939 halts 1 noret 0 maxcross 50
+1RB1LC_1LC0RD_0LE1LA_---1RA_1RF0LA_0RF0RB hub A dir -1 pat 11 freq 604 halts 104 noret 0 maxcross 494
+timeout: the monitored command dumped core
+1RB0RE_1RC---_0RD0RC_1LE1LF_1LD1RA_1RC0LF TIMEOUT
+1RB0RC_1LC0RD_0LD0LC_1RE0LA_0RA1RF_0RC--- hub D dir -1 pat 00 freq 978 halts 20 noret 0 maxcross 8
+1RB0LC_0RC0RF_1RD0RE_1LE0RA_0LA0LE_1RA--- hub A dir -1 pat 00 freq 1190 halts 21 noret 0 maxcross 8
+1RB1LD_1LC0RE_1LA1RC_0LC0LA_0RF0RC_---0RB hub A dir -1 pat 10 freq 34 halts 191 noret 0 maxcross 76
+1RB0RA_0RC0LB_1LD1RF_1LE1RA_1RD1RB_1LA--- hub C dir 1 pat 01 freq 723 halts 34 noret 0 maxcross 192
+1RB0RC_1LC1RE_1RA1LD_0LC0LA_1RF1RD_---0RD hub C dir -1 pat 01 freq 177 halts 113 noret 0 maxcross 36
+1RB1LF_0RC1RC_1LD0RD_0LE0LA_1RA0LB_---1LD hub E dir -1 pat 01 freq 1352 halts 8 noret 0 maxcross 136
+1RB0RE_1LC0RA_0LD0LB_1RE0LB_1RF---_0RB0RC hub B dir 1 pat 10 freq 1448 halts 4 noret 0 maxcross 38
+1RB---_1RC1RF_1LD1RE_1LB1LD_0RB0RC_1RA0LF hub C dir 1 pat 01 freq 43 halts 0 noret 0 maxcross 98314
+1RB0RE_1RC1RE_1LD1LC_0RB0LC_1RF0RB_---1RA hub C dir 1 pat 11 freq 666 halts 74 noret 0 maxcross 24
+1RB1LE_1RC1LF_0RD1RD_1LE0RE_0LA0LB_---1LE hub A dir -1 pat 01 freq 1292 halts 8 noret 0 maxcross 134
+1RB---_1LC0LD_1RD0LB_0RF1RE_1RF0RA_0LE0RC hub B dir 1 pat 10 freq 1246 halts 1 noret 0 maxcross 26
+1RB1RA_1LC0RD_1LD1LB_1LE0LF_0RA---_0LB1LF hub B dir 1 pat 11 freq 485 halts 32 noret 0 maxcross 40
+1RB0RC_1LC0RD_0LD0LC_1RE0LA_0RA0RF_0LB--- hub D dir -1 pat 00 freq 1009 halts 20 noret 0 maxcross 8
+1RB0LC_1LC0RE_1LD1LC_1LA1RD_---0RF_0LB0RD hub A dir -1 pat 11 freq 542 halts 36 noret 0 maxcross 190
+1RB1LA_1RC1RD_0LA0LD_1RE1LC_0RF0LF_---0RA hub C dir 1 pat 11 freq 620 halts 111 noret 0 maxcross 844
+1RB0RE_1LC1RD_1LD0LD_0RE0LC_1RA1RF_0RA--- hub A dir 1 pat 10 freq 138 halts 0 noret 0 maxcross 948
+1RB0LE_1RC---_0RD0RE_1LE0RB_0LA0LF_0RC0LD hub F dir -1 pat 00 freq 575 halts 168 noret 0 maxcross 10
+1RB0LE_1LC0RE_0RA0LD_1LA1LF_0LC0RE_1LA--- hub A dir -1 pat 10 freq 39 halts 9 noret 14 maxcross 659364
+1RB0LC_1RC0RF_1LA0LD_0LE0RA_0RB1LD_0LA--- hub A dir -1 pat 10 freq 139 halts 151 noret 0 maxcross 20
+1RB0LC_1LA0RD_0RB0LF_1RA1RE_1RC---_1LC0LB hub B dir 1 pat 11 freq 549 halts 0 noret 0 maxcross 16
+1RB1LA_1LC0RE_1LF1LD_0RB0LA_1RC1RE_---0LD hub A dir -1 pat 11 freq 344 halts 20 noret 0 maxcross 378
+1RB1LE_0RC0RA_0RD1RF_1LD1LA_0LA0LE_0LB--- hub B dir 1 pat 10 freq 468 halts 42 noret 0 maxcross 128
+1RB0RE_1LC0RA_1LA1LD_1LC1LF_0LC0LB_1LE--- hub A dir -1 pat 11 freq 1282 halts 1 noret 0 maxcross 8
+1RB0LE_0RC0RA_1RD1RF_1LA0LD_1LD0RF_1RB--- hub B dir 1 pat 10 freq 595 halts 7 noret 0 maxcross 58
+1RB1LC_0LC---_1RE1LD_1RD0LA_1RF0RC_0RA1RC hub C dir -1 pat 10 freq 1339 halts 24 noret 0 maxcross 8
+1RB0LB_1RC0LA_1LB0RD_1RE1RD_1RB1RF_1LA--- hub A dir -1 pat 01 freq 4342 halts 96 noret 0 maxcross 4
+1RB0LC_1RC1RE_1LA0LD_0RB0RA_1RB1RF_1RD--- hub C dir 1 pat 11 freq 1442 halts 1 noret 0 maxcross 8
+1RB0LC_1LA0RD_1LB1LF_0LA0RE_1RD0RA_1LD--- hub A dir -1 pat 11 freq 539 halts 0 noret 0 maxcross 16
+1RB1RD_1LC0LE_1RA0LB_1RB---_0LF0RC_0RA1LE hub C dir -1 pat 10 freq 137 halts 151 noret 0 maxcross 18
+1RB0RD_0LC0LF_1RD1LB_0RE---_1RA0LC_0LA1LF hub B dir 1 pat 11 freq 1066 halts 22 noret 0 maxcross 10
+timeout: the monitored command dumped core
+1RB1RF_1LC1RE_0LD0LC_1RD0RB_1RA0RB_1RE--- TIMEOUT
+1RB1RE_1LC0RA_0RD1LB_---1RC_1LF1RE_0LB0LE hub E dir 1 pat 11 freq 1301 halts 17 noret 0 maxcross 118
+1RB1LC_1LA0RE_0LD---_1LB1LD_1RB1RF_0LA0RB hub A dir -1 pat 11 freq 597 halts 8 noret 0 maxcross 114
+1RB0LD_0RC1RD_1LA1RA_1LE0LE_1RF0LA_0RA--- hub A dir -1 pat 01 freq 1911 halts 193 noret 0 maxcross 36
+1RB0LF_1RC0LB_1RD1RB_1RE1RF_1LA---_0RC1LA hub E dir 1 pat 11 freq 51 halts 24 noret 0 maxcross 8918
+1RB---_1RC0RA_1LD0RB_0LE0LC_1RE1LF_0RD0RB hub B dir 1 pat 01 freq 2213 halts 5 noret 0 maxcross 6
+1RB0LA_0LC0RD_0RE1LA_0RC1LB_1LE0LF_1RD--- hub A dir -1 pat 10 freq 682 halts 34 noret 0 maxcross 20
+1RB0LC_1LC0RE_1LD1LC_1LA1RD_1RF1RB_---0RB hub A dir -1 pat 11 freq 123 halts 50 noret 0 maxcross 102
+timeout: the monitored command dumped core
+1RB0LC_0RC0RF_1RD0LE_1LA1RA_1LC1RB_0RB--- TIMEOUT
+1RB0LB_1RC1LC_1LD1RE_---0LA_1LE0RF_1RA0LF hub A dir -1 pat 01 freq 332 halts 176 noret 0 maxcross 160
+timeout: the monitored command dumped core
+1RB1RF_1LC1RD_1RA1LD_1RE0LA_---0RC_0LC1RB TIMEOUT
+1RB1LB_1RC1LE_1RD0LF_0LA0RD_---1LD_0LD1LF hub A dir -1 pat 00 freq 26 halts 0 noret 1 maxcross 609056
+1RB---_0RC0RD_1LD1RB_0LE0LC_1RA0LF_1LD1LE hub D dir -1 pat 10 freq 101 halts 119 noret 0 maxcross 26
+1RB0RF_1RC0LE_1LD0LC_1RE0RD_1LB0RA_1RC--- hub E dir 1 pat 10 freq 584 halts 5 noret 0 maxcross 248
+1RB0RA_1LC0LE_1RA1LD_0LB1LF_1LD0RC_1LB--- hub B dir -1 pat 01 freq 727 halts 30 noret 0 maxcross 286
+1RB1LE_1LC0RA_0RF0LD_1LE1LA_1RC0LB_---1RC hub B dir 1 pat 10 freq 382 halts 45 noret 0 maxcross 1598
+1RB1RD_0LC1RA_0RA1LC_1RA1LE_1RF0LD_---0RE hub B dir 1 pat 11 freq 129 halts 22 noret 0 maxcross 94
+1RB0RF_1LC1RD_1LA1LC_1RA1RE_1RB0RB_---0LC hub A dir -1 pat 11 freq 1567 halts 23 noret 4 maxcross 6144
+1RB0LC_0RC0RB_1LD0RE_0LE1LF_1LA0LB_1LB--- hub C dir 1 pat 00 freq 1195 halts 23 noret 0 maxcross 8
+1RB0LB_0RC0LF_1LD1RE_0LA0RB_0RD0RF_0LA--- hub C dir 1 pat 01 freq 29 halts 224 noret 0 maxcross 76
+1RB0RE_1LC1RA_1LD0LC_0RE0LA_1RA1RF_0RA--- hub B dir 1 pat 11 freq 76 halts 59 noret 0 maxcross 227948
+1RB0LC_0RC1RF_1RD0RE_1LE0RA_0LA0LE_0LA--- hub A dir -1 pat 00 freq 1006 halts 21 noret 0 maxcross 8
+1RB0LC_0RC1RF_1RD0RE_1LE0RA_0LA0LE_1RE--- hub A dir -1 pat 00 freq 1207 halts 23 noret 0 maxcross 8
+1RB0LC_1RC1RE_1RD0RA_0LE0RF_1RA0LD_1LD--- hub C dir 1 pat 11 freq 719 halts 2 noret 0 maxcross 32
+1RB1RE_1LC0LE_1RD0LB_0RA1RC_0RC0RF_1RA--- hub B dir 1 pat 10 freq 511 halts 0 noret 0 maxcross 10
+1RB1LD_1RC0RC_1LD0RE_0LB0LA_0RF1LA_---1RC hub C dir 1 pat 01 freq 1040 halts 220 noret 0 maxcross 168
+1RB1RE_1LC1LD_---1LA_1LB1LE_0RF0RA_1LD1RF hub E dir 1 pat 10 freq 1494 halts 119 noret 0 maxcross 5
+timeout: the monitored command dumped core
+1RB1LA_1LC1RD_1LA0LC_1RE0RB_1RB0RF_1RC--- TIMEOUT
+1RB1LD_1RC0RC_1LD1RB_1LF0LE_0LA1LE_---1LB hub C dir 1 pat 11 freq 1025 halts 41 noret 0 maxcross 8
+1RB0RF_0LC---_1LD1LC_1RE0LA_1RA1RD_0RD0RF hub D dir -1 pat 11 freq 456 halts 38 noret 0 maxcross 40
+1RB1LA_1RC0RF_1RD---_0LE1RB_---0LA_1LD1RF hub F dir 1 pat 01 freq 194 halts 60 noret 0 maxcross 190
+1RB0RF_1LC0RA_0LD0LB_1RD1LE_0RC0RA_1RA--- hub B dir 1 pat 10 freq 1966 halts 6 noret 0 maxcross 6
+1RB1LB_0RC0LD_1LD1RE_1RC0LA_1RD1RF_0RD--- hub C dir 1 pat 11 freq 967 halts 7 noret 0 maxcross 50
+1RB0RC_1LC0RB_1RE1LD_0LB0LF_---0RA_1LB1LD hub B dir 1 pat 10 freq 566 halts 69 noret 0 maxcross 18
+timeout: the monitored command dumped core
+1RB0RF_1LC1RE_0LD0LC_1RD0RB_1RA0RB_0RB--- TIMEOUT
+1RB0RE_1RC0RC_1LD---_0LB1LE_1RF0LD_1RA1RF hub E dir -1 pat 11 freq 817 halts 71 noret 0 maxcross 12
+1RB0LE_1LC0RA_1LD0RC_1LE1LF_1LA0LC_0LA--- hub A dir -1 pat 10 freq 1301 halts 2 noret 0 maxcross 86
+1RB0LD_1RC---_0RD0RE_1LE0RF_0LA0LD_1RD0RB hub D dir 1 pat 10 freq 1281 halts 4 noret 0 maxcross 38
+1RB0LE_1LC0RE_0RA0LD_1LA1LF_0LC0RE_1LE--- hub A dir -1 pat 10 freq 33 halts 0 noret 19 maxcross 1184656
+1RB1RA_1LC0RD_1LD1LB_1LE0LF_0RA---_0LB0LF hub B dir 1 pat 11 freq 484 halts 38 noret 0 maxcross 40
+1RB0LC_0RC0RE_1RD1LF_1LE0RA_0LA0LE_0RB--- hub A dir -1 pat 00 freq 1204 halts 1 noret 0 maxcross 8
+1RB0LC_1RC1RA_1RD0RF_0LE---_1LA1LE_0RA0RF hub A dir -1 pat 11 freq 451 halts 38 noret 0 maxcross 40
+timeout: the monitored command dumped core
+1RB0LA_0RC0RB_1LD1LA_1LC1RE_1RF0RD_1LC--- TIMEOUT
+1RB0LC_1LA1RD_1LA1LF_0RE---_1RA1RE_0RB0LA hub B dir 1 pat 11 freq 593 halts 8 noret 0 maxcross 114
+1RB0LA_1RC1RA_1RD1RE_1LC---_0RB1LF_1RA0LE hub D dir 1 pat 11 freq 60 halts 24 noret 0 maxcross 9598
+1RB0LD_1LC1RE_1LF0RA_1LA1LD_1RC0RE_---1LC hub A dir -1 pat 11 freq 65 halts 99 noret 1 maxcross 160
+1RB0RA_1RC1RF_1LD0LC_1RA1LE_1RA0LC_---0RD hub C dir 1 pat 11 freq 194 halts 0 noret 0 maxcross 56874
+1RB0LC_1RC1RA_1RD0RF_0LE---_1LA1LE_0RA1LD hub A dir -1 pat 11 freq 620 halts 23 noret 0 maxcross 38
+1RB1LC_1RC---_1LD1LC_1RE0LC_1RF0RE_1RA0RD hub C dir -1 pat 10 freq 606 halts 138 noret 23 maxcross 240
+1RB1LB_1RC1LD_1LA1RE_1RD0LA_0RB0RF_0RA--- hub B dir 1 pat 10 freq 624 halts 1 noret 0 maxcross 54
+1RB0RB_1LC---_0LA1LD_1RE0LC_1RF1RE_1RA0RD hub D dir -1 pat 11 freq 835 halts 71 noret 0 maxcross 12
+1RB1LC_1LC0RF_0LF1LD_0LE---_1RF1LC_1LE0RA hub E dir -1 pat 10 freq 973 halts 3 noret 0 maxcross 58
+1RB0LC_1LA0RD_0LD1LF_0RE0RA_1LB1RE_0LB--- hub A dir -1 pat 11 freq 1001 halts 1 noret 0 maxcross 18
+1RB0RE_1LC0RA_1LA1LD_1LA---_0RF0LB_0LD1RE hub B dir 1 pat 10 freq 132 halts 151 noret 0 maxcross 18
+1RB0RD_1LC1RE_1LD0LC_0LE0LC_0RA0RF_1RA--- hub B dir 1 pat 10 freq 57 halts 15 noret 2 maxcross 558084
+1RB0LD_0RC0LE_1RD1RA_0RE1RF_1LF0RC_0LA--- hub D dir 1 pat 10 freq 629 halts 76 noret 0 maxcross 188
+1RB1LB_1LC0LD_---1LD_1RE0LA_0RF1RD_1RA1RE hub D dir -1 pat 01 freq 439 halts 63 noret 0 maxcross 30
+1RB0RE_1LC1LF_1RA1LD_0LB---_1RF1LE_0LB0RA hub B dir 1 pat 10 freq 1458 halts 90 noret 0 maxcross 7
+1RB---_0LC0RB_1RA1LD_1LE1LF_1LB0LF_0RC0LA hub C dir -1 pat 01 freq 39 halts 231 noret 0 maxcross 66036
+1RB0LF_0LC0RE_0RA1LD_1LB0LD_0RA1RC_1LA--- hub C dir -1 pat 01 freq 1217 halts 69 noret 0 maxcross 24
+1RB1RA_1LC0LF_1RA1LD_1LB1LE_0LC0RD_---0RA hub B dir -1 pat 11 freq 640 halts 7 noret 0 maxcross 278
+1RB---_1LC0LC_1RD1LB_1LE1RD_0LA1LF_1LD0RF hub C dir -1 pat 11 freq 1044 halts 6 noret 0 maxcross 176
+1RB---_0LC0RB_1RA1LD_0RD1LE_1LF0LA_1LB0LE hub C dir -1 pat 01 freq 39 halts 231 noret 0 maxcross 66288
+1RB1LA_1LC0RE_1LF1LD_1RE0LC_1LB1RA_---0LA hub A dir -1 pat 11 freq 1130 halts 12 noret 0 maxcross 50
+1RB0LF_1RC0RB_0RD0RA_1RE0LD_1LF---_1LA1LF hub A dir -1 pat 11 freq 578 halts 118 noret 34 maxcross 398
+1RB1RF_1RC0RB_0RD1LF_1LE1RE_1LA---_1RA0LC hub D dir 1 pat 01 freq 213 halts 6 noret 0 maxcross 26
+1RB0RE_1LC0RD_1LD0LD_1RA0LC_1RA1RF_1RA--- hub D dir -1 pat 10 freq 1522 halts 103 noret 0 maxcross 4
+1RB0LF_1RC0RB_1LD0RA_0LE0LC_1LB1LF_1LD--- hub B dir -1 pat 10 freq 595 halts 20 noret 0 maxcross 110
+1RB0RA_0LC0RE_1LE1LD_0LE---_1LF0LC_1RA1LE hub F dir -1 pat 11 freq 64 halts 59 noret 0 maxcross 227948
+1RB1RF_1LC---_1LE1RD_1RA0RC_0LF0LA_0LD0RB hub D dir -1 pat 00 freq 285 halts 121 noret 0 maxcross 28
+1RB0RC_1LC1RF_1RE0LD_1LC1LA_---1RD_0RB0RA hub A dir -1 pat 10 freq 1654 halts 8 noret 0 maxcross 22
+1RB0RA_1RC0RC_1LD0LE_1RA1LC_1LC0LF_0LC--- hub D dir -1 pat 11 freq 52 halts 112 noret 1 maxcross 397838
+1RB1RE_1LC1LA_1RA0LD_1LC0LE_0LF0RA_---1RC hub B dir 1 pat 10 freq 858 halts 47 noret 0 maxcross 14
+1RB0LC_0RC0RB_1LD0RE_0LE1LF_1LA0LB_0LD--- hub C dir 1 pat 00 freq 1000 halts 23 noret 0 maxcross 8
+1RB0LD_0RC1RA_1RD1RB_1RE1LE_1LF0LA_---1LA hub A dir -1 pat 01 freq 394 halts 63 noret 0 maxcross 30
+1RB0LE_0RC1RC_0RD1LA_1LD0LA_1LF1LC_---0LA hub C dir -1 pat 10 freq 524 halts 43 noret 0 maxcross 10
+1RB0LC_1RC0RA_1LD1LA_1RE1LD_---1RF_0RD1RA hub B dir 1 pat 10 freq 53 halts 47 noret 0 maxcross 24528
+1RB0RC_1LC0RD_0LD0LC_1RE0LA_0RA1RF_0RE--- hub D dir -1 pat 00 freq 1158 halts 23 noret 0 maxcross 8
+timeout: the monitored command dumped core
+timeout: the monitored command dumped core
+1RB1LC_1LC0RD_0LE1LA_0RF1RA_1LA0LA_---0RB TIMEOUT
+1RB---_1LC1RE_0LD0LC_1RD0RB_1RF0RB_0LF1RA TIMEOUT
+1RB0RE_1LC---_0RA0LD_1LC1LD_1RF0LA_1RC1RE hub C dir -1 pat 10 freq 314 halts 35 noret 0 maxcross 46
+1RB1RD_1LC0RD_1RF1RB_1LE0RA_0LB0LE_---0RC hub B dir 1 pat 10 freq 731 halts 10 noret 0 maxcross 346
+1RB0LE_0RC0RA_1LD0LC_1LA0LB_1RA1LF_---0LC hub C dir 1 pat 01 freq 989 halts 72 noret 0 maxcross 272
+1RB0LC_0RC1RF_1RD0RE_1LE0RA_0LA0LE_0RE--- hub A dir -1 pat 00 freq 1025 halts 20 noret 0 maxcross 8
+1RB1RC_1LC0RE_1LD0LB_1RA1LC_1RA1RF_---1RD hub D dir -1 pat 11 freq 867 halts 35 noret 0 maxcross 14
+1RB0LD_0RC1RA_1LD1RC_1LE0RF_---1LA_1LF0LA hub C dir 1 pat 01 freq 630 halts 199 noret 0 maxcross 24
+1RB1LE_1RC1RA_0LD1RB_1LE1LD_1RF0LA_---0RE hub A dir -1 pat 01 freq 128 halts 30 noret 0 maxcross 18
+1RB1RE_1LC0LD_1RA0LD_1LA1LB_0RC1RF_1RC--- hub B dir -1 pat 10 freq 940 halts 22 noret 0 maxcross 4
+1RB1RA_1LC1LB_1RE0LD_1RA0LB_---0RF_1RC0RA hub C dir -1 pat 11 freq 179 halts 25 noret 0 maxcross 194
+1RB1RD_1LC---_1RF0LD_0RE1LC_1RA1RF_1RE0LF hub B dir 1 pat 11 freq 55 halts 24 noret 0 maxcross 8918
+1RB0RA_1LC0RD_0LD0LB_1RA0LE_1LF---_0RA1LB hub C dir -1 pat 10 freq 421 halts 172 noret 47 maxcross 410
+1RB0LF_1RC1RB_1RD0RA_1RE0RE_1LF---_0LD1LA hub A dir -1 pat 11 freq 853 halts 71 noret 0 maxcross 12
+1RB0RD_1RC0RE_1RD1LB_0LE0RF_1RA0LD_1LD--- hub C dir 1 pat 11 freq 420 halts 1 noret 0 maxcross 82
+1RB1LA_1LC0RE_---0LD_1RE0LF_1RA1RE_1LA0LB hub A dir 1 pat 11 freq 243 halts 102 noret 0 maxcross 84
+1RB0RA_1RC0RF_1RD1LE_1RE---_1LF1LE_1RA0LE hub F dir -1 pat 11 freq 626 halts 141 noret 30 maxcross 216
+1RB0LF_1LC1RF_---1LD_0LE0LB_0RA0LA_0RA1RB hub B dir 1 pat 10 freq 757 halts 14 noret 0 maxcross 8
+1RB0LD_0LC0RE_1LA0RD_0RB0LD_1RC1RF_1RA--- hub C dir 1 pat 10 freq 28 halts 0 noret 19 maxcross 1102826
+1RB1RA_1LC0RC_1RE0LD_0RE0LF_1RA---_1RB1LF hub B dir 1 pat 11 freq 752 halts 39 noret 0 maxcross 194
+1RB0LD_1LC1RD_0LE1LA_0RB1RD_---0LF_1RA1LF hub B dir 1 pat 01 freq 1002 halts 96 noret 0 maxcross 190
+1RB0LD_1RC1RF_1LA0RA_0LA0LE_1LD1LA_0RB--- hub A dir -1 pat 10 freq 1900 halts 129 noret 0 maxcross 6
+1RB0RA_1LC0RA_0LF0LD_1LE---_0LC0LB_1LA0RE hub B dir 1 pat 10 freq 745 halts 89 noret 0 maxcross 888
+1RB0RF_1RC1RE_0LD---_1LE1LD_1RF0RF_0RA0LB hub D dir -1 pat 11 freq 519 halts 63 noret 0 maxcross 18
+1RB1RC_1RC1RB_1LD0RA_1LE1LD_1LF0LC_0LA--- hub C dir 1 pat 11 freq 946 halts 83 noret 0 maxcross 6
+timeout: the monitored command dumped core
+1RB---_1RC0RD_1RD1RA_1LE1RB_0LF0LE_1RF0RD TIMEOUT
+1RB0RF_1RC1RF_1LD0LE_---1LC_1RA1LE_1LC1RB hub C dir 1 pat 11 freq 1087 halts 28 noret 0 maxcross 200
+1RB0RC_1LC0RD_0LD0LC_1RE0LA_0LE1RF_0RA--- hub D dir -1 pat 00 freq 998 halts 24 noret 0 maxcross 12
+1RB0RE_1LC0RA_0LD1LB_1LA1LE_0LB0LF_1LD--- hub A dir -1 pat 10 freq 591 halts 0 noret 0 maxcross 10
+1RB0LE_1LB1RC_0RF0RD_1RE0LA_1LA1RE_---0RB hub E dir 1 pat 11 freq 1081 halts 103 noret 0 maxcross 104
+1RB0RC_1LC0RE_0LD0LB_1RA1LE_1LB1RF_---0RD hub D dir -1 pat 01 freq 39 halts 70 noret 0 maxcross 524288
+1RB0LF_0LC1LB_0RD1LA_1RE0RA_---1RD_1RC1LF hub B dir 1 pat 10 freq 628 halts 101 noret 0 maxcross 10
+1RB1LC_1LA---_1LD0LA_1RE0LE_0RF1RE_1LB1RD hub E dir 1 pat 11 freq 1550 halts 54 noret 0 maxcross 20
+1RB0LF_0RC0RB_1LC1LD_1RE0RD_---0RA_1LA0LF hub A dir -1 pat 10 freq 1314 halts 0 noret 0 maxcross 62
+1RB1RA_1RC1LB_1LD0RA_---0LE_1LC0LF_1RE0LB hub C dir 1 pat 11 freq 544 halts 13 noret 0 maxcross 192
+1RB1LC_1LA1RD_1LA0LA_1LD0RE_0RF1RB_---0RC hub A dir -1 pat 11 freq 91 halts 134 noret 0 maxcross 10
+1RB1RD_1LC0LC_1RD1LB_1RF0RE_0RA1RE_---1RB hub C dir -1 pat 11 freq 1025 halts 43 noret 0 maxcross 8
+1RB1RD_1LC0RD_1RE0LD_0RE0LF_0LB0RA_0LC--- hub B dir 1 pat 10 freq 25 halts 109 noret 0 maxcross 20
+1RB0LD_0RC1RA_1RD1RF_1LA0LE_0RA0LC_0RA--- hub C dir 1 pat 01 freq 581 halts 2 noret 0 maxcross 28
+timeout: the monitored command dumped core
+1RB1RF_1LC0RB_1RD0LC_1LE1RA_0RC1LB_---1RE TIMEOUT
+1RB1RF_1LC1LF_0RE1LD_0LB1LD_---1RC_1RA0RD hub B dir -1 pat 01 freq 169 halts 116 noret 0 maxcross 14
+1RB---_1RC1RB_1LD0RB_1LE0LD_0LF0LC_1LA1RA hub B dir 1 pat 10 freq 645 halts 92 noret 4 maxcross 392
+1RB1RE_1RC0LD_1LB---_1RA1LD_1RA0RF_1RE0LC hub C dir 1 pat 11 freq 337 halts 53 noret 0 maxcross 102
+1RB1RC_1LC1LC_1RE0LD_1LB1RF_---1RA_0RD1RD hub D dir 1 pat 11 freq 1378 halts 109 noret 0 maxcross 12
+timeout: the monitored command dumped core
+1RB1LB_1LC0RE_0LE0LD_0LC---_1LA0RF_1RE1LC TIMEOUT
+1RB1RF_0LC0RF_1RD1LC_---0LE_0RC1LF_1RA0LE hub E dir -1 pat 01 freq 208 halts 13 noret 0 maxcross 10
+1RB1RA_1LC0RE_1LE0LD_0LB1LB_1RA0LF_1LD--- hub E dir -1 pat 11 freq 436 halts 0 noret 0 maxcross 16
+1RB0LD_1LC0RE_---1LD_1LE1LA_1RA0LF_1LC1RE hub A dir -1 pat 10 freq 465 halts 18 noret 0 maxcross 20
+1RB0RE_1LC1RD_1LA0LC_0RA1RF_1RD0LB_1RA--- hub B dir 1 pat 10 freq 653 halts 24 noret 0 maxcross 286
+1RB0LF_1LC0RC_1RA1LD_0RB0LE_1LC0LB_---1LA hub A dir 1 pat 10 freq 1093 halts 36 noret 0 maxcross 10
+1RB1RF_1LC0LB_1RE1LD_1RE0LB_1RA0RE_---0RC hub B dir 1 pat 11 freq 332 halts 0 noret 0 maxcross 56874
+timeout: the monitored command dumped core
+1RB1RF_1LC1RE_0LD0LC_1RD0RB_1RA0RB_1RC--- TIMEOUT
+1RB1RE_0LC1RF_---1LD_1LE0LD_1LA1LB_1RF0RA hub B dir 1 pat 10 freq 842 halts 32 noret 0 maxcross 236
+timeout: the monitored command dumped core
+1RB0LB_1RC1LE_1LD0RF_---1LB_0LA0LC_1LB1RA TIMEOUT
+1RB0RA_1LC1RA_0LD1LD_0LE0LC_1LA0LF_---1LC hub A dir -1 pat 10 freq 1090 halts 38 noret 0 maxcross 108
+1RB0LD_1RC1RA_1LD0RB_1LE1LA_1RF0RC_---1RE hub C dir 1 pat 11 freq 986 halts 34 noret 0 maxcross 8
+1RB1RA_1RC0RF_1RD0RD_1LE---_0LC1LF_1RA0LE hub F dir -1 pat 11 freq 803 halts 71 noret 0 maxcross 12
+1RB0RC_1LC1LA_1RD0LB_1RE1RC_1RA0RF_1RC--- hub A dir 1 pat 11 freq 462 halts 0 noret 0 maxcross 50
+1RB0LC_0RC0RB_1LD0RE_0LE0LF_1LA0LB_1LB--- hub C dir 1 pat 00 freq 1169 halts 20 noret 0 maxcross 8
+1RB0RB_1LC1RA_0LE1LD_0RE1LF_---1LA_1LD0LC hub B dir 1 pat 11 freq 1296 halts 55 noret 0 maxcross 4
+1RB0RB_1LC0LE_1RD1LB_1RA0RD_1LB0LF_0LB--- hub C dir -1 pat 11 freq 52 halts 112 noret 1 maxcross 397838
+1RB---_1RC0LE_0LD0RF_1LB0RE_0RC0LE_1RD1RA hub D dir 1 pat 10 freq 26 halts 0 noret 19 maxcross 1102826
+1RB0RB_1LC1RA_0LF0LD_1LE1RB_1RA1LC_---1LA hub B dir 1 pat 11 freq 787 halts 36 noret 0 maxcross 6
+1RB0RD_1LC0RA_1LA0LB_1RE0LC_1LD1RF_0RB--- hub B dir 1 pat 10 freq 1390 halts 1 noret 0 maxcross 90
+1RB1RE_1RC0RF_0LD---_1LE1LD_1RA0LB_0RE1LC hub C dir 1 pat 11 freq 443 halts 2 noret 0 maxcross 254
+1RB1RB_1LC0RE_---1LD_0RA1LB_1RA1LF_0LE1LE hub E dir -1 pat 11 freq 1384 halts 109 noret 0 maxcross 12
+1RB1LA_0LC0RE_1LD1LB_1RE1LF_1RC0RA_0RC--- hub C dir 1 pat 10 freq 1270 halts 90 noret 0 maxcross 8
+timeout: the monitored command dumped core
+1RB1LD_1RC1RF_1LA1RD_1RE0LB_---0RA_0LA1RC TIMEOUT
+1RB1LE_1RC0RD_1LD0RE_0LA0LC_1LC1RF_---0RA hub A dir -1 pat 01 freq 38 halts 70 noret 0 maxcross 524288
+1RB0LC_0RC0RB_1LD0RE_0LE1LF_1LA0LB_0LB--- hub C dir 1 pat 00 freq 1013 halts 20 noret 0 maxcross 8
+1RB0LE_0RC1RA_1RD0RF_0LE1LD_1RA1LC_---0RE hub E dir -1 pat 01 freq 427 halts 50 noret 0 maxcross 24
+1RB1RF_1RC0RF_0RD0LC_1LE1RA_1LC---_0LD0RE hub D dir 1 pat 01 freq 48 halts 231 noret 0 maxcross 66036
+1RB0LC_1LA1RE_1LD1RE_1RE0LA_0RA1RF_0RB--- hub B dir 1 pat 10 freq 970 halts 3 noret 0 maxcross 58
+1RB1LA_1RC0LD_1LB0RE_0LA0LC_0RD1RF_0RB--- hub C dir 1 pat 11 freq 883 halts 1 noret 0 maxcross 18
+1RB0LF_1RC0RB_0RD0RA_1RE1LE_1RF---_1LA1LF hub A dir -1 pat 11 freq 692 halts 118 noret 31 maxcross 300
+timeout: the monitored command dumped core
+1RB0LA_0RC0RB_1LD1LA_1LC1RE_1RF0RD_1LA--- TIMEOUT
+1RB0LD_0RC0RF_1LD0RB_1LE---_0LA0LB_0LE0RA hub F dir 1 pat 00 freq 656 halts 168 noret 0 maxcross 10
+1RB0RA_1LC0RD_0LD0LB_1RA0LE_1LF---_0RD1LB hub C dir -1 pat 10 freq 816 halts 216 noret 26 maxcross 162
+1RB0RB_0LC0RA_1LE1LD_0LE---_1LF0LC_1RA1LB hub C dir -1 pat 01 freq 140 halts 0 noret 0 maxcross 1192
+1RB1LD_1RC0LA_0RD1RB_1RE0RF_0LA1LE_---0RA hub A dir -1 pat 01 freq 403 halts 50 noret 0 maxcross 24
+1RB0LC_0RC1RF_1RD0RE_1LE0RA_0LA0LE_1LD--- hub A dir -1 pat 00 freq 1180 halts 20 noret 0 maxcross 8
+1RB0LF_1LC1RA_0RE0RD_---1LE_1LF1RC_1LC1LA hub B dir 1 pat 11 freq 789 halts 13 noret 0 maxcross 94
+1RB1LB_1RC0RD_0LA1RE_0RF1LC_1LA0RB_---1LC hub A dir -1 pat 01 freq 662 halts 27 noret 0 maxcross 10
+timeout: the monitored command dumped core
+1RB1RD_0RC0RD_0LD1LE_1LC0RB_1LF---_1LA0LE TIMEOUT
+timeout: the monitored command dumped core
+1RB1LD_1RC0RB_1LA1RC_1LE0LA_1LF---_1LC--- TIMEOUT
+timeout: the monitored command dumped core
+1RB1LA_1LC1RD_1LA0LC_1RE0RB_1RF1RC_1RA--- TIMEOUT
+1RB1LC_1LA0RE_0LD---_1RE0LF_1RF0RD_1LD0LB hub D dir -1 pat 10 freq 1310 halts 1 noret 0 maxcross 90
+1RB0RD_0RC1RE_1RD0LA_1LE1LC_1RF0LD_---0RA hub C dir 1 pat 01 freq 734 halts 16 noret 0 maxcross 7
+1RB1RA_1RC1LB_1LD0RA_1LB0LE_1LF1LD_---0LD hub C dir 1 pat 11 freq 124 halts 50 noret 0 maxcross 100
+1RB1LC_1RC0LD_1LA0RB_1LB1LE_1RF0LA_---0RE hub B dir -1 pat 10 freq 808 halts 19 noret 0 maxcross 40
+1RB0RC_1LC0RD_0LD0LC_1RE0LA_0RA1RF_0LD--- hub D dir -1 pat 00 freq 1130 halts 21 noret 0 maxcross 8
+1RB---_0RC1RC_1RD0LE_1RE0RB_1LF0RA_1LC1LF hub E dir 1 pat 11 freq 431 halts 0 noret 0 maxcross 16
+1RB0LD_1LC1RE_1LA1RC_1RA0LC_0RF---_0LD1RB hub C dir 1 pat 11 freq 1277 halts 22 noret 0 maxcross 22
+1RB0LC_0RC0RB_1LD0RE_0LE0LF_1LA0LB_0RA--- hub C dir 1 pat 00 freq 1078 halts 20 noret 0 maxcross 8
+1RB0RC_1LC0RD_0LD0LC_1RE0LA_0RA0RF_1RD--- hub D dir -1 pat 00 freq 1196 halts 21 noret 0 maxcross 8
+1RB1RD_1LC0LC_0RD0LB_1RF0LE_0RD---_0RA1RC hub B dir 1 pat 10 freq 473 halts 16 noret 0 maxcross 250
+1RB0LC_0RC0RF_1RD0RE_1LE0RA_0LA0LE_0LD--- hub A dir -1 pat 00 freq 1090 halts 20 noret 0 maxcross 8
+1RB1LD_0RC0LF_1LD1RE_0LA0RB_0RD1RB_0LD--- hub C dir 1 pat 01 freq 30 halts 1 noret 0 maxcross 20
+1RB0LC_1LC0RF_1LD1RC_1LA0RE_1LB1RD_---0RD hub D dir 1 pat 10 freq 473 halts 99 noret 0 maxcross 50
+1RB1LE_0RC---_1RD0LA_1RE0RB_0LA0LF_0LD1LF hub E dir 1 pat 11 freq 956 halts 22 noret 0 maxcross 10
+1RB1RC_1LC1LE_1RA1RD_0RF0RE_1LA0LB_---1RA hub B dir -1 pat 01 freq 1314 halts 34 noret 0 maxcross 6
+timeout: the monitored command dumped core
+1RB1LD_1LC0RC_0RF1RA_0LE1LA_1RC0LA_---0RB TIMEOUT
+1RB1RD_1LC0RF_0LA0RA_1LE1RA_---1LB_0RA0LD hub A dir -1 pat 01 freq 1133 halts 18 noret 0 maxcross 16
+1RB1RE_1LC0RF_1LA0LD_1LE1LC_0RA0LC_1RA--- hub A dir -1 pat 10 freq 1274 halts 90 noret 0 maxcross 8
+1RB1RE_1LC1LB_1LE0LD_1LE1LC_0RF1RA_---1RA hub E dir -1 pat 11 freq 1414 halts 134 noret 0 maxcross 4
+1RB1LF_1LC0RD_---1LA_0LA0RE_1LA1RA_1LB0LD hub A dir -1 pat 11 freq 1688 halts 136 noret 0 maxcross 14
+1RB1LD_0LC1RC_1RA1RD_1LE0RB_---1LF_0LC0LA hub C dir -1 pat 01 freq 748 halts 41 noret 0 maxcross 74
+1RB1LD_0RC1RC_1RD0RE_0LA0LF_0RF---_1RA1LA hub C dir 1 pat 01 freq 446 halts 54 noret 0 maxcross 42
+1RB1LD_0RC1LE_1RD0LA_1RE0RF_1LF0LC_---1LB hub A dir -1 pat 00 freq 607 halts 133 noret 0 maxcross 60
+1RB1LF_1RC0RA_0RD1RA_1RE1LA_0LA---_1RF0LD hub A dir -1 pat 10 freq 1383 halts 24 noret 0 maxcross 8
+1RB0RE_0LC0RF_1LD1LC_1RA0LD_0RD1RE_---0LB hub D dir -1 pat 11 freq 594 halts 48 noret 0 maxcross 6
+1RB0RD_1LC1LB_---1LD_1RA0RE_1RD0LF_1LE0LD hub B dir 1 pat 11 freq 714 halts 0 noret 0 maxcross 28
+1RB1RC_1LC0RE_1LD0LB_1RA1LC_1RA0RF_---0RC hub D dir -1 pat 11 freq 921 halts 46 noret 0 maxcross 16
+1RB1RE_1RC0RF_1LD1RA_1LB1LD_1RC0RC_---0LD hub B dir -1 pat 11 freq 1127 halts 23 noret 4 maxcross 6144
+1RB0RD_1RC1LE_1LD---_1RF0LE_1LD1LE_1RA0RF hub D dir -1 pat 11 freq 632 halts 132 noret 32 maxcross 384
+1RB1LA_1LC1RD_1LA0LC_1RE0RB_1RF0LE_1RA--- hub A dir 1 pat 11 freq 25 halts 265 noret 0 maxcross 256
+1RB0LB_0RC0LD_1LD1RE_0LA0RF_1RB0RD_0RB--- hub C dir 1 pat 01 freq 29 halts 141 noret 144 maxcross 14
+1RB0LA_0RC---_0RD0RF_1LD0LE_0LA1LE_1RA0RE hub D dir 1 pat 00 freq 136 halts 1 noret 273 maxcross 682
+1RB0LA_0RC0RF_0RD0RA_1LD0LE_0LA1LE_---1LB hub D dir 1 pat 00 freq 157 halts 0 noret 273 maxcross 200
+1RB---_0RC0RB_1LD1LE_1LC1RF_1RB0LE_1RA0RD hub B dir 1 pat 00 freq 1346 halts 1 noret 273 maxcross 16
+1RB0LA_0RC---_0RD0RF_1LD0LE_0LA1LE_0RA0LA hub D dir 1 pat 00 freq 123 halts 2 noret 273 maxcross 308
+1RB0LF_1RC1RB_0RD0RC_1LE1LF_1LD---_0LB1LA hub C dir 1 pat 00 freq 714 halts 9 noret 273 maxcross 9
+1RB0RF_1LC---_1RD0LC_0RE0RD_1LF1LC_1LE1RA hub E dir 1 pat 00 freq 1340 halts 0 noret 274 maxcross 44
+1RB0RF_1LC---_1LF1LD_1RE0LD_0RC0RE_1LC1RA hub C dir 1 pat 00 freq 1357 halts 1 noret 273 maxcross 38
+1RB0LA_1RC---_0LD1RD_0RB0RE_0RF0LD_1LF0LA hub F dir 1 pat 00 freq 10700 halts 2 noret 274 maxcross 94
+1RB1RF_0RC1RD_1LC1LA_0LE1RE_1RA0RB_---0LC hub C dir 1 pat 00 freq 5755 halts 2 noret 274 maxcross 108
