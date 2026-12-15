@@ -7,7 +7,7 @@ set -euo pipefail
 # Usage:
 #   ./scripts/new_problem.sh <slug> <LeanLib> "<Display Title>" "<TM Spec>"
 # Example:
-#   ./scripts/new_problem.sh holdout-183 Holdout183 "BB(6) Holdout #183" "1RB..."
+#   ./scripts/new_problem.sh m-1RB1LF_1LC1RD M1RB1LF1LC1RD "BB(6) m-1RB1LF_1LC1RD" "1RB1LF_1LC1RD_1RA1LA_0RA0RE_0RC---_1RF0LC"
 #   ./scripts/new_problem.sh antihydra Antihydra "Antihydra (BB(6))" "1RB1RA_0LC1LE_1LD1LC_1LA0LB_1LF1RE_---0RA"
 
 if [[ $# -lt 4 ]]; then

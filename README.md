@@ -6,9 +6,10 @@ A reproducible **Lean 4 (`v4.35.0-rc4`) + Nix + computational testbed** monorepo
 
 ## Start Here (Humans & AI Agents)
 
-- **[`AGENTS.md`](./AGENTS.md)** — Mandatory operational rules for AI agents (branching, worktrees, directory/Lean isolation, zero-`sorry` discipline, epistemic rigor).
-- **[`CONTRIBUTING.md`](./CONTRIBUTING.md)** — Full step-by-step workflow for starting a new problem, sharing the 7.7 GB Lean cache across git worktrees, and avoiding merge conflicts.
-- **[`PROBLEMS.md`](./PROBLEMS.md)** — Live coordination ledger of active, open, and resolved problems with their branches and Lean libraries.
+- **[`AGENTS.md`](./AGENTS.md)** — Mandatory operational rules for AI agents (canonical naming, branch hygiene, worktrees, directory/Lean isolation, zero-`sorry` discipline, epistemic rigor).
+- **[`CONTRIBUTING.md`](./CONTRIBUTING.md)** — Full step-by-step workflow for starting a new problem or search campaign, sharing the 7.7 GB Lean cache across git worktrees, and avoiding merge conflicts.
+- **[`PROBLEMS.md`](./PROBLEMS.md)** — Live coordination ledger of all single-machine investigations, multi-machine sweeps/deciders, and unclaimed targets.
+- **[`hpc/README.md`](./hpc/README.md)** — UW Hyak Klone HPC workflow, cluster etiquette, and turnkey Slurm decider jobs.
 
 ---
 
@@ -20,24 +21,24 @@ A reproducible **Lean 4 (`v4.35.0-rc4`) + Nix + computational testbed** monorepo
 ./scripts/verify_all.sh
 
 # Verify a single problem quickly:
-./scripts/verify_all.sh --problem holdout-623
+./scripts/verify_all.sh --problem m-1RB1LF_1LC1RD
 
 # Fast single-file Lean typecheck during proof development:
-./scripts/check_lean.sh formal/Holdout623/Parity.lean
+./scripts/check_lean.sh formal/M1RB1LF1LC1RD/MacroRules.lean
 ```
 
 ### 2. Start a New Problem in Parallel (Worktree + Scaffold)
 ```bash
-# Create an isolated branch & git worktree off main:
-git worktree add ../bb-antihydra -b bb6/antihydra main
-cd ../bb-antihydra
+# Create an isolated canonical branch & git worktree off main:
+git worktree add ../bb-m-1RB1LA_1LC1RD -b bb6/m-1RB1LA_1LC1RD main
+cd ../bb-m-1RB1LA_1LC1RD
 
 # Initialize upstream/cryptids and share the precompiled .lake cache (~7.7 GB):
 ./scripts/setup_worktree.sh
 
 # Scaffold problems/<slug>/ and formal/<LeanLib>(.lean):
-./scripts/new_problem.sh antihydra Antihydra "Antihydra (BB(6))" \
-  "1RB1RA_0LC1LE_1LD1LC_1LA0LB_1LF1RE_---0RA"
+./scripts/new_problem.sh m-1RB1LA_1LC1RD M1RB1LA1LC1RD "BB(6) m-1RB1LA_1LC1RD" \
+  "1RB1LA_1LC1RD_1LA0LC_1RE0RB_1RB0RF_0RB---"
 ```
 
 ---
@@ -46,31 +47,31 @@ cd ../bb-antihydra
 
 | Path | Purpose |
 |---|---|
-| `AGENTS.md`, `CLAUDE.md`, `CONTRIBUTING.md`, `PROBLEMS.md` | Multi-agent collaboration rules, workflow guide, and problem registry |
+| `AGENTS.md`, `CLAUDE.md`, `CONTRIBUTING.md`, `PROBLEMS.md` | Multi-agent collaboration rules, canonical naming/branch guide, and problem registry |
 | `upstream/cryptids/` | Read-only pinned `google-deepmind/cryptids` submodule (`ab67d842db2f8a93efec9419fcdcb9ed19f495df`) |
-| `formal/` | Shared Lake workspace (`BusyBeaverResearch`) with `Shared` + one `[[lean_lib]]` per problem |
-| `problems/<slug>/` | Problem-scoped `README.md`, `HANDOFF.md`, `problem.env`, `verify.sh`, `journal/`, and `experiments/` |
+| `formal/` | Shared Lake workspace (`BusyBeaverResearch`) with `Shared` + one `[[lean_lib]]` per formalized problem |
+| `problems/m-<prefix>/` | Single-machine `README.md`, `HANDOFF.md`, `journal/`, `experiments/` (+ `problem.env`/`verify.sh` when Lean-formalized) |
+| `problems/search-<slug>/` | Multi-machine survey & structural-screening reports |
 | `problems/_template/` | Starter template copied by `./scripts/new_problem.sh` |
+| `hpc/` | UW Hyak Klone HPC guide and turnkey C++/Slurm decider packages (`hpc/jobs/<snake_slug>/`) |
 | `scripts/` | `verify_all.sh`, `check_lean.sh`, `setup_worktree.sh`, `new_problem.sh` |
 | `flake.nix`, `flake.lock` | Reproducible Nix devShell (`elan`, Python `sympy`/`z3`/`gmpy2`/`numpy`, `gcc`, `rustc`, `z3`) |
 
 ---
 
-## Current Verified Research on `main`
+## Verified Research Consolidated on `main` (2026-12-14)
 
-- **[BB(6) Holdout `#623` & Sibling `#568` (+ `#746`, `#644`)](./problems/holdout-623/README.md)** — `OPEN`
-  - **20 Lean 4 modules** (`formal/Holdout623/` + `formal/Holdout623.lean`), **189 `#print axioms`-audited theorems** (all in `{propext, Classical.choice, Quot.sound}`), kernel-replayed via `leanchecker`, plus 12 independent Python verification suites.
-  - Establishes universal parity shields, closed-form Era-Return acceleration, harmless-underflow self-healing, rational Böttcher conjugacy, exact Perron–Frobenius Gauss eigenfunctions, unconditional impossibility of Two-DFA CTL / modular / `AffRLE`-ray / straddling-2D-cone invariants, full `#568` blank-tape bisimulation, and exact halting target characterizations for `#746` and `#644`.
+All active research and **307 `#print axioms`-audited Lean 4 theorems** (kernel-replayed via `leanchecker`, all strictly within `{propext, Classical.choice, Quot.sound}`) are consolidated on `main`:
 
-## Current Holdouts and Active Research Branches
-
-[OBSERVATION] Coordination snapshot: **2026-12-10**. The entries below remain open; finite searches and QAOA cut recovery do not resolve a Turing machine. Branch-specific results are available through the links below and have not all been merged into `main`.
-
-| Holdout / workstream | Status | Branch and latest notes | Current focus |
+| Workstream | Status | Lean Theorems | Highlights |
 |---|---|---|---|
-| **#623**, with siblings **#568, #746, #644** | `OPEN` | [Verified work on main](./problems/holdout-623/README.md) | Continue from the reductions, partial formalization, and invariant obstructions summarized above. |
-| **#183** — `1RB0LE_1RC1RB_1RD0RA_0RE---_1LF1LA_1LA1LF` | `IN-PROGRESS` | [`bb6/holdout-183`](https://github.com/mm-nair/Busy_Beaver/tree/bb6/holdout-183) · [Handoff](https://github.com/mm-nair/Busy_Beaver/blob/bb6/holdout-183/problems/holdout-183/HANDOFF.md) · [Preflight report](https://github.com/mm-nair/Busy_Beaver/blob/bb6/holdout-183/problems/holdout-183/PREFLIGHT_REPORT.md) | Classical block dynamics and CTL/CEGAR analysis; offline Heron QAOA preparation has passed seven gates. No live QPU job submitted. |
-| **Odometer stack-digit holdout** — `1RB1RF_1LC0RE_1RD0LC_0LB0RA_1LD1RD_1RB---` | `IN-PROGRESS` | [`bb6/m-1RB1RF_1LC0RE`](https://github.com/mm-nair/Busy_Beaver/tree/bb6/m-1RB1RF_1LC0RE) · [Handoff](https://github.com/mm-nair/Busy_Beaver/blob/bb6/m-1RB1RF_1LC0RE/problems/m-1RB1RF_1LC0RE/HANDOFF.md) | Digit-stack reduction, collision dynamics, and exceptional branches after the proposed gap congruences failed. |
-| **Certified-acceleration deep search** — multiple BB(6) holdouts | `IN-PROGRESS` | [`bb6/accel-deep-search`](https://github.com/mm-nair/Busy_Beaver/tree/bb6/accel-deep-search) · [Research overview](https://github.com/mm-nair/Busy_Beaver/blob/bb6/accel-deep-search/problems/accel-deep-search/README.md) | Deep searches using certified acceleration maps and FAR sibling-certificate transfer. |
+| **[`m-1RB0RE_1LC0RA`](./problems/m-1RB0RE_1LC0RA/README.md)** (`#431` Junk-Stack Bouncer) | `IN-PROGRESS` | **28** (`M1RB0RE`) | Primary pure-combinatorial non-halt target; 13 Lean modules closing the `y=2` stack/level invariant. |
+| **[`m-1RB1LF_1LC1RD`](./problems/m-1RB1LF_1LC1RD/README.md)** (`#10` + twin `#72`) | `IN-PROGRESS` | **6** (`M1RB1LF1LC1RD`) | Nested-token macro stack; audited `BusyBeaver.Cert` absorb/merge lemmas + Python `Cert` mirror & SAT CTL suite. |
+| **[`holdout-623`](./problems/holdout-623/README.md)** (`#623`, `#568`, `#746`, `#644`) | `OPEN` | **189** (`Holdout623`) | Parity shield, Era-Return map, Böttcher/telescoping, Two-DFA CTL / AffRLE / cone impossibilities, `#568` bisimulation. |
+| **[`accel-deep-search`](./problems/accel-deep-search/README.md)** (SOBC & 515 holdouts) | `OPEN` | **47** (`AccelDeepSearch`) | Exact halting criteria for S2 (`#391`) & S4 (`#660`), Lean proof SOBC survives eras 1–2 (`> 10^(2.9×10^23)` steps). |
+| **[`holdout-116`](./problems/holdout-116/README.md)** (`#116`) | `OPEN` | **35** (`Holdout116`) | Exact `isHalt_iff_odd_chain_start` reduction across 5 Lean modules. |
+| **[`m-1RB1RF_1LC0RE`](./problems/m-1RB1RF_1LC0RE/README.md)** (Odometer Stack-Digit) | `OPEN` | **2** (`Odom1RB1RF`) | Digit-stack equivalence + arbitrarily delayed halting; gap-congruence falsified at interaction 124,075. |
+| **[`m-1RB0LB_1RC0LA_1LB0RD`](./problems/m-1RB0LB_1RC0LA_1LB0RD/README.md)** (`#318` + twin `#140`) | `OPEN` | — *(research)* | Confirmed unbounded-depth recursive stack cryptid (`m = 3 -> 5 -> 7 -> ... -> 136+`) with live raw-TM halting/wall-breaking hazards. |
+| **[`search-bb6-survey-151-510`](./problems/search-bb6-survey-151-510/README.md)** & **[`hpc/jobs/`](./hpc/README.md)** | `OPEN` | — *(sweeps/HPC)* | 359-machine structural screen (identifying iterated lexicographic counter `#167`) + verified C++ mega/macro-RLE deciders (`1.72×10^14` exact steps on `#269`). |
 
-Check [`PROBLEMS.md`](./PROBLEMS.md) and the linked handoffs before starting or duplicating work. Antihydra remains an unclaimed example in the registry, not an active investigation.
+See [`PROBLEMS.md`](./PROBLEMS.md) for the complete registry, aliases, and unclaimed targets. The only non-`main` branch retained on `origin` is the archived QAOA preflight study [`origin/bb6/holdout-183`](https://github.com/mm-nair/Busy_Beaver/tree/bb6/holdout-183).

@@ -6,20 +6,32 @@ Follow these rules strictly so all agents can work in parallel without stepping 
 
 ---
 
-## 1. Branch & Worktree Isolation (Mandatory)
+## 1. Branch, Naming & Worktree Isolation (Mandatory)
 
 1. **Never commit research-in-progress directly to `main`.** `main` is the always-verified trunk.
-2. **One problem per branch.** Use the standard branch naming scheme:
-   - Numbered BB(6) holdout: `bb6/holdout-<id>` (e.g., `bb6/holdout-623`, `bb6/holdout-183`)
-   - Unnumbered BB(6) holdout: `bb6/m-<tm-prefix>` (e.g., `bb6/m-1RB1RF_1LC0RE`)
-   - Named cryptid: `bb6/<name>` (e.g., `bb6/antihydra`, `bb6/bigfoot`)
-   - Other BB($n$) target: `bb<n>/<slug>`
-   - Shared tooling, docs, or `formal/Shared/` lemmas: `infra/<slug>` or `shared/<slug>`
-3. **Check [`PROBLEMS.md`](./PROBLEMS.md) and `git branch -a` before starting** so two agents do not duplicate the same machine unintentionally. If collaborating on the same machine, coordinate via its branch and `problems/<slug>/HANDOFF.md`.
-4. **Use git worktrees for concurrent agents — and run `./scripts/setup_worktree.sh` immediately** after creating a worktree:
+2. **One workstream per branch, using the unified canonical naming scheme:**
+
+   | Workstream | Branch Pattern | Directory | Lean Library (if formalized) |
+   |---|---|---|---|
+   | Single BB($n$) machine (or twin pair) | `bb<n>/m-<prefix>` | `problems/m-<prefix>/` | `M<Prefix>` (`---` $\to$ `HHH`, no `_`) |
+   | Famous named cryptid | `bb<n>/<name>` | `problems/<name>/` | `<Name>` (e.g., `Antihydra`) |
+   | Multi-machine sweep, survey, or decider | `search/<slug>` | `problems/search-<slug>/` and/or `hpc/jobs/<snake_slug>/` | `Search<Name>` (optional) |
+   | Reusable Lean lemmas (`formal/Shared/`) | `shared/<slug>` | `formal/Shared/` | `Shared` |
+   | Tooling, CI, scripts, docs, guidelines | `infra/<slug>` | repo scripts/docs | — |
+   | Off-main archived side-quest | `archive/<slug>` | branch-only | — |
+
+   - **How to pick `<prefix>` for `m-<prefix>`**: Use the first 2 rows of standard TM text (`RowA_RowB`, e.g., `m-1RB1LF_1LC1RD`, Lean lib `M1RB1LF1LC1RD`). Extend to 3 rows (`RowA_RowB_RowC`, e.g., `m-1RB0LB_1RC0LA_1LB0RD`) whenever the 2-row prefix collides with another holdout in `BB6_holdouts_515.txt`.
+   - **No new `holdout-<number>` branches or slugs**: Numeric indices conflict across `bbchallenge`, `cryptids`, `BB6_holdouts_515.txt`, and `BB6_unsolved_511.txt`. Record all numeric aliases and twin IDs in [`PROBLEMS.md`](./PROBLEMS.md) and `problems/<slug>/journal/problem.md`.
+   - **Grandfathered legacy names**: Already-merged `holdout-623` (`Holdout623`), `holdout-116` (`Holdout116`), `accel-deep-search` (`AccelDeepSearch`), `m-1RB1RF_1LC0RE` (`Odom1RB1RF`), `m-1RB0RE_1LC0RA` (`M1RB0RE`), and archived branch `origin/bb6/holdout-183` are intentionally preserved so existing Lean proofs and links remain stable.
+3. **Branch lifecycle hygiene (keep `git branch -a` clean)**:
+   - **Delete merged branches immediately** (both local and `origin`) once merged into `main`.
+   - **Never push empty placeholder branches** (0 commits ahead of `main`); record unclaimed targets in [`PROBLEMS.md`](./PROBLEMS.md) (`UNCLAIMED`) instead.
+   - **Never push tool/harness-prefixed branches** (`t3/*`, `codex/*`, `claude/*`) to `origin`; rename to a canonical prefix above before pushing.
+4. **Check [`PROBLEMS.md`](./PROBLEMS.md) and `git branch -a` before starting** so two agents do not duplicate the same machine unintentionally. If collaborating on the same machine, coordinate via its branch and `problems/<slug>/HANDOFF.md`.
+5. **Use git worktrees for concurrent agents — and run `./scripts/setup_worktree.sh` immediately** after creating a worktree:
    ```bash
-   git worktree add ../bb-holdout-183 -b bb6/holdout-183 main
-   cd ../bb-holdout-183
+   git worktree add ../bb-m-1RB1LF_1LC1RD -b bb6/m-1RB1LF_1LC1RD main
+   cd ../bb-m-1RB1LF_1LC1RD
    ./scripts/setup_worktree.sh
    ```
    `setup_worktree.sh` initializes `upstream/cryptids` locally and symlinks the main checkout's precompiled `upstream/cryptids/.lake` cache (~7.7 GB of Mathlib + Cryptids `.olean`s), avoiding 20+ minute rebuilds and multi-GB disk duplication.

@@ -40,22 +40,31 @@ Busy_Beaver/
 
 ---
 
-## 2. Branching Strategy
+## 2. Branching & Naming Strategy
 
-| Branch Pattern | Purpose | Example |
-|---|---|---|
-| `main` | Always-verified shared trunk (all checks pass) | `main` |
-| `bb6/holdout-<id>` | Numbered BB(6) holdout from `cryptids` / `bbchallenge` | `bb6/holdout-623`, `bb6/holdout-183` |
-| `bb6/m-<tm-prefix>` | Unnumbered BB(6) holdout identified by TM prefix | `bb6/m-1RB1RF_1LC0RE` |
-| `bb6/<cryptid-name>` | Named BB(6) cryptid | `bb6/antihydra`, `bb6/bigfoot` |
-| `bb<n>/<slug>` | Problems from other BB($n$) classes | `bb7/hydra-like`, `bb5/archive` |
-| `shared/<slug>` | Reusable Lean lemmas in `formal/Shared/` | `shared/rle-tactics` |
-| `infra/<slug>` | Repo tooling, scripts, or documentation | `infra/ci-verify` |
+Every workstream uses one deterministic, list-independent naming convention:
 
-### Branch Discipline
-1. Always branch new problem work off up-to-date `main`.
-2. Keep one branch focused on **one problem** (or tightly coupled sibling pair, e.g., `#623` + bisimilar `#568`). If you pivot to a different holdout, **switch to or create a new branch** for that holdout rather than mixing machines on the same branch.
-3. Merge verified milestones back to `main` via clean PRs or fast-forward/merge commits only after `./scripts/verify_all.sh` passes completely.
+| Branch Pattern | Directory | Lean Library | Purpose | Example |
+|---|---|---|---|---|
+| `main` | — | — | Always-verified shared trunk (all checks pass) | `main` |
+| `bb<n>/m-<prefix>` | `problems/m-<prefix>/` | `M<Prefix>` (`---` $\to$ `HHH`, no `_`) | Single BB($n$) machine (or twin pair); use 2 rows `RowA_RowB`, or 3 rows if 2 rows collide | `bb6/m-1RB1LF_1LC1RD`, `bb6/m-1RB0LB_1RC0LA_1LB0RD` |
+| `bb<n>/<cryptid>` | `problems/<cryptid>/` | `<Cryptid>` | Famous universally-named cryptid | `bb6/antihydra`, `bb6/bigfoot` |
+| `search/<slug>` | `problems/search-<slug>/` and/or `hpc/jobs/<snake_slug>/` | `Search<Name>` *(optional)* | Multi-machine sweeps, surveys, or batch/HPC decider engines | `search/bb6-survey-151-510`, `search/bb6-macro-rle-decider` |
+| `shared/<slug>` | `formal/Shared/` | `Shared` | Reusable cross-problem Lean lemmas | `shared/rle-tactics` |
+| `infra/<slug>` | scripts / docs | — | Repo tooling, scripts, or documentation | `infra/ci-verify` |
+| `archive/<slug>` | branch-only | — | Off-main archived experiments / side-quests | `archive/qaoa-study` |
+
+> **Why `m-<prefix>` instead of `holdout-<number>`?** Different datasets (`bbchallenge`, `upstream/cryptids`, `BB6_holdouts_515.txt`, `BB6_unsolved_511.txt`) assign conflicting numbers to the same machine (for instance, `1RB0LB_1RC0LA_1LB0RD_1RE1RD_1RB1RF_1LA---` is ID `318` in `BB6_holdouts_515` and line `315` in `BB6_unsolved_511`). Naming by canonical TM prefix eliminates numbering collisions forever. Record all numeric aliases and twins in [`PROBLEMS.md`](./PROBLEMS.md) and `problems/<slug>/journal/problem.md`.
+>
+> **Grandfathered legacy names**: Already-merged `holdout-623`, `holdout-116`, `accel-deep-search`, `m-1RB1RF_1LC0RE` (`Odom1RB1RF`), `m-1RB0RE_1LC0RA` (`M1RB0RE`), and archived remote branch `origin/bb6/holdout-183` are kept as-is to avoid breaking audited Lean proofs and external links.
+
+### Branch Lifecycle & Hygiene
+1. Always branch new work off up-to-date `main`.
+2. Keep one branch focused on **one machine** (or tightly coupled twin pair) or **one multi-machine search campaign**. Never mix unrelated machines on the same branch.
+3. Merge verified milestones back to `main` only after `./scripts/verify_all.sh` passes completely.
+4. **Delete branches immediately after merging** (`git branch -d <branch>` and `git push origin --delete <branch>`). `origin` should only ever contain `main`, actively-developed unmerged work, and explicit `ARCHIVED` branches.
+5. **Never push empty placeholder branches** (0 commits ahead of `main`) — list unclaimed targets in [`PROBLEMS.md`](./PROBLEMS.md) instead.
+6. **Never push tool/harness-generated branch names** (`t3/*`, `codex/*`, `claude/*`) to `origin`; rename to a canonical prefix above before pushing.
 
 ---
 
@@ -65,8 +74,8 @@ When multiple agents run simultaneously on the same machine, **never share one w
 
 ```bash
 # From the main checkout:
-git worktree add ../bb-holdout-183 -b bb6/holdout-183 main
-cd ../bb-holdout-183
+git worktree add ../bb-m-1RB1LF_1LC1RD -b bb6/m-1RB1LF_1LC1RD main
+cd ../bb-m-1RB1LF_1LC1RD
 
 # Initialize upstream/cryptids and symlink the 7.7 GB .lake cache:
 ./scripts/setup_worktree.sh
@@ -74,7 +83,8 @@ cd ../bb-holdout-183
 
 When the branch is merged and no longer needed:
 ```bash
-git worktree remove ../bb-holdout-183
+git worktree remove ../bb-m-1RB1LF_1LC1RD
+git branch -d bb6/m-1RB1LF_1LC1RD
 ```
 
 ---
