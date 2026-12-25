@@ -292,7 +292,7 @@ def run_sat(solver: str, cnf_path: str, timeout: int):
     if "cadical" in os.path.basename(solver):
         cmd = [solver, "-q", "-t", str(timeout), cnf_path]
     try:
-        r = subprocess.run(cmd, capture_output=True, text=True, timeout=timeout + 30)
+        r = subprocess.run(cmd, stdout=subprocess.PIPE, stderr=subprocess.PIPE, universal_newlines=True, timeout=timeout + 30)
         out = r.stdout
     except subprocess.TimeoutExpired:
         return "TIMEOUT", None

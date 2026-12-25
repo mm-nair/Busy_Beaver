@@ -61,7 +61,7 @@ echo "Running Pushdown post* n=7 across all 511 unsolved BB(6) holdouts..."
     --threads "${SLURM_CPUS_PER_TASK}"
 
 TAG="pds_n7_${SLURM_JOB_ID}"
-cp "${SCR_DIR}/out/pds_summary.tsv" "${RES_DIR}/${TAG}_summary.tsv"
+cp "${SCR_DIR}/out/summary_pds.tsv" "${RES_DIR}/${TAG}_summary.tsv"
 tar -czf "${RES_DIR}/${TAG}.tar.gz" -C "${SCR_DIR}/out" .
 
 echo ""

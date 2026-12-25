@@ -68,7 +68,7 @@ export OMP_PLACES=cores
     --dfa-shard "${SHARD_ID}" --dfa-nshards "${N_SHARDS}" \
     --threads "${SLURM_CPUS_PER_TASK}"
 
-cp "${SCR_DIR}/out/pds_summary.tsv" "${RES_DIR}/shard_${SHARD_ID}_summary.tsv"
+cp "${SCR_DIR}/out/summary_pds.tsv" "${RES_DIR}/shard_${SHARD_ID}_summary.tsv"
 if ls "${SCR_DIR}/out/proofs/"*.json >/dev/null 2>&1; then
     tar -czf "${RES_DIR}/shard_${SHARD_ID}_proofs.tar.gz" -C "${SCR_DIR}/out" proofs
 fi
